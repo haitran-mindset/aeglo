@@ -97,3 +97,7 @@ Encrypted backup/new/merge restore preserves definitions and versions; cross-vau
 ## Trash retention
 
 Delete moves an item to encrypted Trash and starts a 30-day deadline. Restore clears that deadline; trashing again later starts a new one. Favorites or repeated Trash actions do not extend it. Delete permanently requires master-password verification. At or after 30 days, cleanup removes the item and its saved versions while the vault is unlocked, or during the next unlock. Locked vaults are not decrypted for cleanup. Legacy Trash uses its previous update timestamp as the initial deadline anchor. Independently retained backups may still contain deleted items; database deletion is not physical erasure.
+
+## Language and date format
+
+Aeglo uses English throughout the interface. Settings → General → Date format offers English (local time) and ISO 8601. English mode keeps your device's timezone while using English month names and time markers, even if the browser language is Vietnamese. ISO mode also applies to item timelines, Security Activity, integrity-check timestamps and backup status. Changing the display format does not translate or modify stored item values.

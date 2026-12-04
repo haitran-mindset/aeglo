@@ -73,3 +73,7 @@ Item details → Vault Timeline lists encrypted previous versions and restores a
 Settings → Custom Item Templates manages reusable field names and text/secret/URL/date types. Choose Custom secret → Item template when creating an instance. Template edits/deletion do not automatically alter existing items. Encrypted backups preserve definitions and histories; Aeglo JSON preserves item histories and instance fields, while CSV preserves neither history nor definitions.
 
 Delete moves an item to encrypted Trash. Restore before 30 days or Delete permanently with password verification. Expired Trash is cleaned while unlocked or on the next unlock; changing a favorite or re-trashing the same item does not reset its deadline. Deleting database records does not erase older backups or guarantee physical erasure. Developer remains available in the category filter/sidebar; its popup shortcut is removed.
+
+## Interface language
+
+The interface and project documentation use English. Dates use English labels in the local timezone, or ISO 8601 when selected in Settings. The stored `locale` preference remains compatible and is displayed as English (local time). User-entered item values are preserved without translation. Version 0.2.1 provides the English presentation update.

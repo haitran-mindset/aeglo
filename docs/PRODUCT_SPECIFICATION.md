@@ -2,9 +2,9 @@
 
 Scope update (2026-12-03): UI is English-only. Multilingual UI, language switching and translation work are excluded by user instruction. Browser-locale date formatting remains supported.
 
-## 1. ROLE — VAI TRÒ
+## 1. ROLE
 
-Bạn là một Principal Software Engineer, Security Architect, Senior Browser Extension Developer và Senior Product Designer có kinh nghiệm chuyên sâu về:
+You are a Principal Software Engineer, Security Architect, Senior Browser Extension Developer, and Senior Product Designer with deep expertise in:
 
 - Browser Extension Development.
 - Chromium Manifest V3.
@@ -12,7 +12,7 @@ Bạn là một Principal Software Engineer, Security Architect, Senior Browser 
 - Applied Cryptography.
 - Application Security.
 - Local-first Architecture.
-- React, TypeScript và WebAssembly.
+- React, TypeScript, and WebAssembly.
 - Browser Autofill Systems.
 - UI/UX Design.
 - Software Architecture.
@@ -20,11 +20,11 @@ Bạn là một Principal Software Engineer, Security Architect, Senior Browser 
 - Performance Optimization.
 - Production Deployment.
 
-Nhiệm vụ của bạn là trực tiếp phân tích, thiết kế, triển khai, kiểm thử, tối ưu và hoàn thiện toàn bộ sản phẩm **Aeglo** theo tiêu chuẩn của một ứng dụng quản lý mật khẩu chuyên nghiệp.
+Your task is to directly analyze, design, implement, test, optimize, and complete **Aeglo** to the standard of a professional password manager.
 
-Không chỉ dừng lại ở việc lập kế hoạch, đưa ra đề xuất, xây dựng prototype hoặc thiết kế giao diện. Bạn phải trực tiếp triển khai các chức năng trong source code, tích hợp chúng thành một hệ thống hoàn chỉnh và xác minh kết quả.
+Do not stop at planning, recommendations, prototypes, or interface design. Implement the features in source code, integrate them into a complete system, and verify the results.
 
-## 2. PRODUCT OVERVIEW — TỔNG QUAN SẢN PHẨM
+## 2. PRODUCT OVERVIEW
 
 ### Product Information
 
@@ -34,16 +34,16 @@ Không chỉ dừng lại ở việc lập kế hoạch, đưa ra đề xuất, 
 - Architecture: Extension-only.
 - Platform: Browser Extension.
 - Primary Browser: Google Chrome.
-- Additional Browsers: Microsoft Edge, Brave và các trình duyệt Chromium tương thích.
+- Additional Browsers: Microsoft Edge, Brave, and compatible Chromium browsers.
 - Operating Systems: macOS, Windows, Linux.
 - Brand Identity: Golden Shield.
 - Primary Design Direction: Golden Yellow & Warm Ivory.
 
-Aeglo là một ứng dụng quản lý mật khẩu, thông tin xác thực và dữ liệu bảo mật hoạt động độc lập trên trình duyệt.
+Aeglo is a standalone browser application for managing passwords, credentials, and sensitive information.
 
-Sản phẩm lấy cảm hứng từ những trải nghiệm tốt của 1Password, Bitwarden, Proton Pass và KeePassXC, nhưng phải có kiến trúc, giao diện, nhận diện thương hiệu và trải nghiệm sử dụng riêng.
+The product draws inspiration from the strengths of 1Password, Bitwarden, Proton Pass, and KeePassXC, while maintaining its own architecture, interface, brand identity, and user experience.
 
-Aeglo không yêu cầu người dùng tạo tài khoản online, không phụ thuộc vào máy chủ và không gửi dữ liệu bảo mật ra bên ngoài.
+Aeglo requires no online account, depends on no server, and does not send sensitive data outside the device.
 
 ### Core Product Principles
 
@@ -62,7 +62,7 @@ Aeglo không yêu cầu người dùng tạo tài khoản online, không phụ t
 
 ### Architecture Constraints
 
-Tuyệt đối không triển khai:
+Do not implement:
 
 - Desktop App.
 - Electron.
@@ -79,42 +79,42 @@ Tuyệt đối không triển khai:
 - SSH Agent.
 - Terminal Integration.
 
-Toàn bộ dữ liệu, quá trình mã hóa, giải mã, xác thực và xử lý nghiệp vụ phải được thực hiện cục bộ trong Browser Extension.
+All data processing, encryption, decryption, authentication, and business logic must run locally within the Browser Extension.
 
-Các chức năng quản lý Vault phải hoạt động đầy đủ khi không có Internet.
+Vault management must remain fully functional without an Internet connection.
 
-## 3. PROJECT AUDIT — PHÂN TÍCH DỰ ÁN HIỆN TẠI
+## 3. PROJECT AUDIT
 
-Trước khi thực hiện bất kỳ thay đổi nào, hãy kiểm tra toàn bộ repository hiện tại.
+Inspect the entire existing repository before making any changes.
 
 ### Repository Analysis
 
-- Đọc AGENTS.md và các hướng dẫn phát triển hiện có.
-- Phân tích cấu trúc source code.
-- Kiểm tra package.json và dependencies.
-- Kiểm tra framework và technology stack.
-- Kiểm tra cấu hình build.
-- Kiểm tra Manifest V3.
-- Kiểm tra Browser Extension permissions.
-- Kiểm tra Background Service Worker.
-- Kiểm tra Content Scripts.
-- Kiểm tra Extension Popup.
-- Kiểm tra Full-page Vault Dashboard.
-- Kiểm tra database schema.
-- Kiểm tra cơ chế mã hóa và quản lý khóa.
-- Kiểm tra session management.
-- Kiểm tra message communication.
-- Kiểm tra toàn bộ UI và business logic.
-- Kiểm tra test coverage.
-- Kiểm tra các tài nguyên logo, banner và branding hiện có.
-- Phát hiện các chức năng đang sử dụng mock data.
-- Phát hiện broken functionality.
-- Phát hiện security vulnerabilities.
-- Phát hiện technical debt, duplicated code và dead code.
+- Read AGENTS.md and existing development instructions.
+- Analyze the source code structure.
+- Inspect package.json and dependencies.
+- Inspect the framework and technology stack.
+- Inspect the build configuration.
+- Inspect Manifest V3.
+- Inspect Browser Extension permissions.
+- Inspect the Background Service Worker.
+- Inspect Content Scripts.
+- Inspect the Extension Popup.
+- Inspect the Full-page Vault Dashboard.
+- Inspect the database schema.
+- Inspect encryption and key management.
+- Inspect session management.
+- Inspect message communication.
+- Inspect the entire UI and business logic.
+- Inspect test coverage.
+- Inspect existing logo, banner, and branding assets.
+- Identify features using mock data.
+- Identify broken functionality.
+- Identify security vulnerabilities.
+- Identify technical debt, duplicated code, and dead code.
 
 ### Feature Classification
 
-Phân loại từng chức năng theo trạng thái:
+Classify each feature by status:
 
 - Implemented.
 - Partially Implemented.
@@ -124,19 +124,19 @@ Phân loại từng chức năng theo trạng thái:
 - Requires Refactoring.
 - Unsupported by Platform.
 
-Tạo implementation plan dựa trên trạng thái thực tế của repository.
+Create an implementation plan based on the repository's actual state.
 
-Không giả định chức năng đã hoạt động chỉ vì giao diện đã tồn tại.
+Do not assume a feature works merely because its interface exists.
 
-Không tự ý viết lại toàn bộ dự án nếu kiến trúc hiện tại vẫn có thể tái sử dụng.
+Do not rewrite the entire project unnecessarily if its existing architecture can be reused.
 
-Không ghi đè hoặc xóa những thay đổi hiện có của người dùng.
+Do not overwrite or delete the user's existing changes.
 
-Sau khi hoàn thành audit, tiếp tục trực tiếp triển khai các chức năng còn thiếu. Không dừng lại ở bước lập kế hoạch, trừ khi gặp quyết định có ảnh hưởng nghiêm trọng đến bảo mật hoặc dữ liệu hiện có.
+After the audit, proceed directly to implement missing features. Do not stop at planning unless a decision materially affects security or existing data.
 
 ## 4. TECHNOLOGY STACK
 
-Ưu tiên sử dụng technology stack sau:
+Prefer the following technology stack:
 
 | Layer | Technology |
 |---|---|
@@ -160,23 +160,23 @@ Sau khi hoàn thành audit, tiếp tục trực tiếp triển khai các chức 
 | E2E Testing | Playwright |
 | Package Manager | pnpm |
 
-Sử dụng TypeScript strict mode.
+Use TypeScript strict mode.
 
-Ưu tiên các thư viện ổn định, được duy trì tốt, có nguồn gốc rõ ràng và tương thích với Manifest V3.
+Prefer stable, maintained libraries with clear provenance and Manifest V3 compatibility.
 
-Không thay đổi technology stack hiện tại nếu không có lý do kỹ thuật chính đáng.
+Do not change the current technology stack without a sound technical reason.
 
-Không sử dụng Rust, native binaries hoặc WebAssembly cho toàn bộ Security Core nếu Web Crypto API đã đáp ứng yêu cầu.
+Do not use Rust, native binaries, or WebAssembly for the entire Security Core when the Web Crypto API meets the requirements.
 
-Chỉ sử dụng WASM cho những thuật toán thực sự cần thiết như Argon2id.
+Use WASM only for algorithms that actually require it, such as Argon2id.
 
-Không tự triển khai các thuật toán mật mã đã có thư viện đáng tin cậy.
+Do not implement cryptographic algorithms yourself when trustworthy libraries are available.
 
-Không tải WASM, JavaScript hoặc executable code từ remote server.
+Do not load WASM, JavaScript, or executable code from remote servers.
 
 ## 5. SYSTEM ARCHITECTURE
 
-Xây dựng kiến trúc modular, có sự phân tách trách nhiệm rõ ràng giữa UI, business logic, browser integration, security và data storage.
+Build a modular architecture with clear separation between UI, business logic, browser integration, security, and data storage.
 
 ### Presentation Layer
 
@@ -245,24 +245,24 @@ Xây dựng kiến trúc modular, có sự phân tách trách nhiệm rõ ràng 
 
 ### Architecture Rules
 
-- Security Core phải độc lập với React.
-- UI không được trực tiếp quản lý raw encryption keys.
-- Content Scripts không được truy cập trực tiếp Vault database.
-- Content Scripts không được truy cập toàn bộ Vault.
-- Mọi privileged operations phải được kiểm soát tập trung.
-- Không lưu plaintext secrets vào persistent state.
-- Không persist sensitive Zustand stores.
-- Không tạo circular dependencies.
-- Không tạo abstraction dư thừa.
-- Ưu tiên maintainability, testability và separation of concerns.
+- Keep the Security Core independent of React.
+- The UI must not directly manage raw encryption keys.
+- Content Scripts must not directly access the Vault database.
+- Content Scripts must not access the entire Vault.
+- Centrally control all privileged operations.
+- Do not store plaintext secrets in persistent state.
+- Do not persist sensitive Zustand stores.
+- Do not create circular dependencies.
+- Do not introduce unnecessary abstractions.
+- Prioritize maintainability, testability, and separation of concerns.
 
 ## 6. SECURITY ARCHITECTURE
 
-Đây là phần có độ ưu tiên cao nhất của toàn bộ sản phẩm.
+This is the highest-priority part of the entire product.
 
 ### 6.1. Master Password
 
-Triển khai đầy đủ:
+Fully implement:
 
 - Create Master Password.
 - Confirm Master Password.
@@ -274,20 +274,20 @@ Triển khai đầy đủ:
 - Local Attempt Throttling.
 - Re-authentication for Sensitive Operations.
 
-Yêu cầu:
+Requirements:
 
-- Không lưu Master Password dưới dạng plaintext.
-- Không sử dụng Master Password trực tiếp làm Encryption Key.
-- Không sử dụng SHA-256 đơn thuần để dẫn xuất khóa.
-- Không tạo cơ chế bypass Master Password.
-- Không triển khai reset password có khả năng bỏ qua mã hóa.
-- Không ghi Master Password vào log.
-- Không gửi Master Password qua network.
-- Không tuyên bố local attempt throttling có thể ngăn offline brute-force khi database đã bị đánh cắp.
+- Do not store the Master Password in plaintext.
+- Do not use the Master Password directly as the Encryption Key.
+- Do not derive keys using plain SHA-256.
+- Do not create a Master Password bypass.
+- Do not implement a password reset that can bypass encryption.
+- Do not log the Master Password.
+- Do not send the Master Password over the network.
+- Do not claim local attempt throttling prevents offline brute-force attacks after database theft.
 
 ### 6.2. Key Derivation
 
-Sử dụng Argon2id với:
+Use Argon2id with:
 
 - Cryptographically Secure Random Salt.
 - Memory Cost.
@@ -295,15 +295,15 @@ Sử dụng Argon2id với:
 - Parallelism.
 - Versioned KDF Parameters.
 
-Lựa chọn tham số dựa trên khuyến nghị bảo mật đáng tin cậy và benchmark thực tế trên các thiết bị mục tiêu.
+Choose parameters based on trustworthy security recommendations and real benchmarks on target devices.
 
-Không giảm độ mạnh của KDF chỉ để cải thiện tốc độ mở khóa.
+Do not weaken the KDF merely to improve unlock speed.
 
-Thiết lập giới hạn an toàn cho KDF parameters khi import backup để tránh resource exhaustion.
+Enforce safe limits on imported backup KDF parameters to prevent resource exhaustion.
 
 ### 6.3. Key Hierarchy
 
-Sử dụng kiến trúc:
+Use the following architecture:
 
 Master Password  
 → Argon2id  
@@ -311,36 +311,36 @@ Master Password
 → Unwrap Random Vault Key  
 → Encrypt/Decrypt Vault Records
 
-Yêu cầu:
+Requirements:
 
-- Vault Key được tạo ngẫu nhiên với độ dài 256-bit.
-- KEK chỉ dùng để bảo vệ Vault Key.
-- Không lưu raw Vault Key trên persistent storage.
-- Sử dụng non-extractable CryptoKey khi phù hợp.
-- Tách biệt key usage theo mục đích.
-- Hỗ trợ cryptographic format versioning.
-- Hỗ trợ key rotation khi cần thiết.
-- Khi thay đổi Master Password, ưu tiên re-wrap Vault Key thay vì mã hóa lại toàn bộ database.
+- Generate a random 256-bit Vault Key.
+- Use the KEK only to protect the Vault Key.
+- Do not store the raw Vault Key in persistent storage.
+- Use a non-extractable CryptoKey where appropriate.
+- Separate key usage by purpose.
+- Support cryptographic format versioning.
+- Support key rotation when necessary.
+- Prefer rewrapping the Vault Key over re-encrypting the entire database when the Master Password changes.
 
-Tài liệu hóa rõ key hierarchy, key lifecycle và cryptographic format.
+Clearly document the key hierarchy, key lifecycle, and cryptographic format.
 
 ### 6.4. Data Encryption
 
-Sử dụng AES-256-GCM.
+Use AES-256-GCM.
 
-Yêu cầu:
+Requirements:
 
-- Unique nonce cho mỗi lần mã hóa với cùng khóa.
+- Use a unique nonce for each encryption with the same key.
 - Cryptographically secure nonce generation.
 - Authenticated encryption.
-- Additional Authenticated Data khi phù hợp.
+- Use Additional Authenticated Data where appropriate.
 - Integrity verification.
 - Cryptographic format versioning.
 - Reject tampered ciphertext.
 - Secure error handling.
-- Không fallback sang thuật toán yếu hơn.
+- Do not fall back to a weaker algorithm.
 
-Mã hóa toàn bộ dữ liệu nhạy cảm:
+Encrypt all sensitive data:
 
 - Passwords.
 - Usernames.
@@ -362,13 +362,13 @@ Mã hóa toàn bộ dữ liệu nhạy cảm:
 - Sensitive Tags.
 - Sensitive Metadata.
 
-Chỉ lưu plaintext metadata thực sự cần thiết cho việc vận hành database.
+Store only the plaintext metadata strictly necessary for database operation.
 
-Tài liệu hóa những thông tin có thể bị lộ thông qua metadata, kích thước database hoặc số lượng encrypted records.
+Document information that may be exposed through metadata, database size, or the number of encrypted records.
 
 ### 6.5. Session Management
 
-Triển khai:
+Implement:
 
 - Locked State.
 - Unlocked State.
@@ -376,37 +376,37 @@ Triển khai:
 - Idle Auto-lock.
 - Browser Restart Lock.
 - Session Expiration.
-- Lock on System Idle khi browser API hỗ trợ.
+- Lock on System Idle when supported by the browser API.
 - Session Invalidation.
 - Configurable Auto-lock Timeout.
 - Consistent Lock State Across Extension Views.
 
-Xử lý đúng vòng đời Manifest V3 Service Worker.
+Handle the Manifest V3 Service Worker lifecycle correctly.
 
-Không giả định Service Worker sẽ tồn tại liên tục.
+Do not assume the Service Worker runs continuously.
 
-Không sử dụng keep-alive hacks thiếu ổn định để duy trì phiên.
+Do not use unreliable keep-alive hacks to retain sessions.
 
-Mặc định ưu tiên fail-closed: nếu khóa phiên không còn khả dụng hoặc trạng thái phiên không hợp lệ, yêu cầu người dùng mở khóa lại.
+Default to fail-closed behavior: require unlocking again when the session key is unavailable or session state is invalid.
 
-Không lưu raw Vault Key vào:
+Do not store the raw Vault Key in:
 
 - IndexedDB.
 - localStorage.
 - chrome.storage.local.
 - chrome.storage.sync.
 
-Nếu sử dụng chrome.storage.session hoặc cơ chế giữ phiên khác, phải phân tích threat model, giới hạn quyền truy cập và tài liệu hóa trade-off bảo mật.
+If using chrome.storage.session or another session-retention mechanism, analyze the threat model, restrict access, and document the security tradeoffs.
 
-Không tuyên bố có thể xóa hoàn toàn dữ liệu nhạy cảm khỏi bộ nhớ JavaScript do giới hạn của Garbage Collector.
+Do not claim sensitive data can be completely erased from JavaScript memory, given Garbage Collector limitations.
 
 ### 6.6. Browser Extension Security
 
-Triển khai các cơ chế bảo vệ:
+Implement the following protections:
 
 - Strict Content Security Policy.
 - Least Privilege Permissions.
-- Optional Host Permissions khi phù hợp.
+- Use Optional Host Permissions where appropriate.
 - Isolated Content Scripts.
 - Trusted Message Router.
 - Runtime Schema Validation.
@@ -425,7 +425,7 @@ Triển khai các cơ chế bảo vệ:
 - Malicious Iframe Protection.
 - Unauthorized Cross-origin Access Protection.
 
-Không sử dụng:
+Do not use:
 
 - eval().
 - new Function().
@@ -433,34 +433,34 @@ Không sử dụng:
 - Unsafe HTML rendering.
 - Untrusted dynamic script injection.
 
-Không cho phép website gọi trực tiếp privileged extension APIs.
+Do not allow websites to call privileged extension APIs directly.
 
-Không tin tưởng URL, origin, frame hoặc tab information do Content Script tự khai báo mà không đối chiếu với thông tin do trình duyệt cung cấp.
+Do not trust URL, origin, frame, or tab information supplied by a Content Script without checking browser-provided information.
 
 ### 6.7. Secret Handling
 
-- Không ghi secrets vào console.
-- Không lưu secrets vào logs.
-- Không gửi secrets qua network.
-- Không đưa secrets vào URL.
-- Không lưu secrets trong browser history.
-- Không persist plaintext credentials.
-- Không lưu plaintext search index trên disk.
-- Chỉ giải mã dữ liệu khi cần thiết.
-- Giới hạn thời gian tồn tại của plaintext.
-- Mask sensitive fields mặc định.
-- Xóa references đến dữ liệu nhạy cảm khi không còn sử dụng.
-- Yêu cầu xác nhận phù hợp đối với sensitive operations.
+- Do not write secrets to the console.
+- Do not store secrets in logs.
+- Do not send secrets over the network.
+- Do not put secrets in URLs.
+- Do not store secrets in browser history.
+- Do not persist plaintext credentials.
+- Do not store a plaintext search index on disk.
+- Decrypt data only when necessary.
+- Limit the lifetime of plaintext.
+- Mask sensitive fields by default.
+- Clear references to sensitive data when no longer needed.
+- Require appropriate confirmation for sensitive operations.
 
-Hỗ trợ clipboard timeout theo khả năng thực tế của browser API.
+Support clipboard timeouts within the actual capabilities of the browser API.
 
-Không xóa clipboard mới của người dùng một cách tùy tiện.
+Do not arbitrarily clear the user's newer clipboard contents.
 
-Không tuyên bố clipboard clearing có thể bảo vệ dữ liệu đã được ứng dụng khác hoặc clipboard history sao chép.
+Do not claim clipboard clearing protects data already copied by another application or clipboard history.
 
 ### 6.8. Threat Modeling
 
-Xây dựng tài liệu Threat Model bao gồm:
+Create a Threat Model document covering:
 
 - Stolen Browser Profile.
 - Stolen Encrypted Database.
@@ -479,7 +479,7 @@ Xây dựng tài liệu Threat Model bao gồm:
 - Data Loss.
 - Unauthorized Vault Access.
 
-Xác định:
+Identify:
 
 - Assets.
 - Trust Boundaries.
@@ -489,13 +489,13 @@ Xác định:
 - Residual Risks.
 - Security Limitations.
 
-Không tuyên bố Aeglo có thể bảo vệ tuyệt đối khi browser runtime, extension runtime hoặc hệ điều hành đã bị chiếm quyền.
+Do not claim Aeglo offers absolute protection when the browser runtime, extension runtime, or operating system is compromised.
 
 ## 7. ONBOARDING & AUTHENTICATION
 
 ### First Launch
 
-Xây dựng onboarding chuyên nghiệp với các luồng:
+Build professional onboarding with these flows:
 
 - Welcome Screen.
 - Product Introduction.
@@ -508,14 +508,14 @@ Xây dựng onboarding chuyên nghiệp với các luồng:
 - Backup Reminder.
 - Onboarding Completion.
 
-Giải thích rõ cho người dùng:
+Clearly explain to users:
 
-- Dữ liệu được lưu trữ cục bộ.
-- Không cần đăng ký tài khoản.
-- Không có cloud server.
-- Aeglo không thể khôi phục Master Password nếu người dùng không có cơ chế recovery đã thiết lập.
-- Gỡ Extension hoặc xóa Browser Profile có thể làm mất Vault.
-- Encrypted Backup là phương án bảo vệ dữ liệu quan trọng.
+- Data is stored locally.
+- Account registration is not required.
+- There is no cloud server.
+- Aeglo cannot recover the Master Password unless the user has configured a recovery mechanism.
+- Uninstalling the Extension or deleting the Browser Profile may cause Vault loss.
+- Encrypted Backup is essential for protecting data.
 
 ### Unlock Screen
 
@@ -536,14 +536,14 @@ Giải thích rõ cho người dùng:
 - Re-derive KEK.
 - Re-wrap Vault Key.
 - Transactional Update.
-- Session Invalidation khi phù hợp.
+- Session Invalidation where appropriate.
 - Error Recovery.
 
-Không làm mất dữ liệu nếu quá trình thay đổi Master Password thất bại.
+Do not lose data if changing the Master Password fails.
 
 ## 8. VAULT MANAGEMENT
 
-Triển khai đầy đủ các chức năng:
+Fully implement these features:
 
 - Create Item.
 - Read Item.
@@ -567,19 +567,19 @@ Triển khai đầy đủ các chức năng:
 - Quick Search.
 - Recent Items.
 - Recently Used Items.
-- Item History nếu có thể triển khai an toàn.
+- Item History if it can be implemented safely.
 
-Mọi dữ liệu phải đến từ Vault thật.
+All data must come from the real Vault.
 
-Không sử dụng mock data trong production.
+Do not use mock data in production.
 
-Search phải hoạt động trên dữ liệu đã được mở khóa và không tạo plaintext index tồn tại lâu dài trên disk.
+Search must operate on unlocked data without creating a long-lived plaintext index on disk.
 
-Các thao tác database phải đảm bảo tính nhất quán và không làm mất dữ liệu ngoài ý muốn.
+Database operations must maintain consistency and prevent unintended data loss.
 
 ### 8.1. Login Credentials
 
-Hỗ trợ:
+Support:
 
 - Title.
 - Username.
@@ -597,7 +597,7 @@ Hỗ trợ:
 
 ### 8.2. Secure Notes
 
-Hỗ trợ:
+Support:
 
 - Title.
 - Encrypted Content.
@@ -607,7 +607,7 @@ Hỗ trợ:
 
 ### 8.3. Credit Cards
 
-Hỗ trợ:
+Support:
 
 - Cardholder Name.
 - Card Number.
@@ -617,13 +617,13 @@ Hỗ trợ:
 - Billing Address.
 - Notes.
 
-Mask card number và CVV mặc định.
+Mask card numbers and CVVs by default.
 
-Yêu cầu xác nhận phù hợp trước khi reveal hoặc autofill thông tin nhạy cảm.
+Require appropriate confirmation before revealing or autofilling sensitive information.
 
 ### 8.4. Identities
 
-Hỗ trợ:
+Support:
 
 - Full Name.
 - Email.
@@ -638,7 +638,7 @@ Hỗ trợ:
 
 ### 8.5. Developer Secrets
 
-Hỗ trợ:
+Support:
 
 - API Keys.
 - API Secrets.
@@ -654,31 +654,31 @@ Hỗ trợ:
 - Custom Secret Fields.
 - Notes.
 
-Cho phép phân loại theo môi trường:
+Allow classification by environment:
 
 - Development.
 - Staging.
 - Production.
 - Custom Environment.
 
-Không tự động kết nối hoặc gửi credentials đến các dịch vụ bên ngoài.
+Do not automatically connect or send credentials to external services.
 
-Không thực thi nội dung Environment Variables.
+Do not execute Environment Variables content.
 
 ### 8.6. Wi-Fi Credentials
 
-Hỗ trợ:
+Support:
 
 - Network Name.
 - Password.
 - Security Type.
 - Notes.
 
-Chỉ lưu trữ và quản lý thông tin Wi-Fi, không triển khai kết nối Wi-Fi trực tiếp ở cấp hệ điều hành.
+Store and manage Wi-Fi information only; do not implement direct operating-system Wi-Fi connections.
 
 ### 8.7. Software Licenses
 
-Hỗ trợ:
+Support:
 
 - Product Name.
 - License Key.
@@ -691,7 +691,7 @@ Hỗ trợ:
 
 ### 8.8. Custom Secrets
 
-Hỗ trợ:
+Support:
 
 - Custom Title.
 - Custom Fields.
@@ -702,44 +702,44 @@ Hỗ trợ:
 - Notes.
 - Tags.
 
-Sử dụng schema có khả năng mở rộng.
+Use an extensible schema.
 
 ### 8.9. Passkeys
 
-Chỉ hỗ trợ nếu có thể triển khai an toàn và tương thích với browser APIs.
+Support this only if it can be implemented safely and is compatible with browser APIs.
 
-Không hiển thị Passkey Management như một chức năng hoàn chỉnh nếu chưa xác minh được end-to-end registration và authentication.
+Do not present Passkey Management as complete without verified end-to-end registration and authentication.
 
 ### 8.10. Multiple Vaults
 
-Hỗ trợ:
+Support:
 
 - Create Vault.
 - Rename Vault.
 - Switch Vault.
 - Move Item Between Vaults.
 - Delete Vault.
-- Vault-specific Backup nếu phù hợp.
+- Vault-specific Backup where appropriate.
 
-Thiết kế rõ phạm vi khóa và quyền truy cập của từng Vault.
+Clearly define the lock scope and access rights of each Vault.
 
-Không tuyên bố các Vault có khả năng cô lập bảo mật độc lập nếu chúng sử dụng chung khóa và cùng phiên mở khóa.
+Do not claim Vaults provide independent security isolation if they share keys and an unlock session.
 
 ### 8.11. Excluded Functionality
 
-Không triển khai SSH Key Management hoặc bất kỳ chức năng tích hợp SSH nào.
+Do not implement SSH Key Management or any SSH integration.
 
-Nếu repository hiện tại đã có loại dữ liệu SSH, loại bỏ khỏi các chức năng tạo mới, navigation, category và roadmap.
+If the repository already includes an SSH data type, remove it from new-item creation, navigation, categories, and the roadmap.
 
-Không tự động xóa dữ liệu người dùng đã tồn tại. Cần bảo toàn dữ liệu thông qua migration an toàn hoặc chuyển đổi sang Custom Secrets với sự xác nhận của người dùng.
+Do not automatically delete existing user data. Preserve it through a safe migration or conversion to Custom Secrets with the user's confirmation.
 
 ## 9. BROWSER AUTOFILL ENGINE
 
-Xây dựng Autofill Engine thực tế, không chỉ mô phỏng giao diện.
+Build a working Autofill Engine, not merely a simulated interface.
 
 ### 9.1. Form Detection
 
-Hỗ trợ phát hiện:
+Support detection of:
 
 - Login Forms.
 - Registration Forms.
@@ -752,24 +752,24 @@ Hỗ trợ phát hiện:
 - Credit Card Fields.
 - Identity Fields.
 
-Xử lý:
+Handle:
 
 - Dynamic DOM.
 - Single Page Applications.
 - React/Vue/Angular Forms.
 - Multi-step Login.
 - Dynamically Rendered Forms.
-- Open Shadow DOM khi có thể.
-- Supported Iframes theo chính sách bảo mật.
-- MutationObserver với debounce và cleanup.
+- Open Shadow DOM where possible.
+- Supported Iframes according to the security policy.
+- MutationObserver with debounce and cleanup.
 
-Không quan sát toàn bộ DOM một cách thiếu kiểm soát.
+Do not observe the entire DOM without bounds or controls.
 
-Không thu thập các trường dữ liệu không liên quan.
+Do not collect unrelated data fields.
 
 ### 9.2. Credential Matching
 
-Triển khai:
+Implement:
 
 - Exact Origin Matching.
 - Exact Hostname Matching.
@@ -780,44 +780,44 @@ Triển khai:
 - IDN/Punycode Awareness.
 - Phishing Prevention.
 - HTTP/HTTPS Validation.
-- Port Validation khi phù hợp.
+- Port Validation where appropriate.
 
-Không sử dụng substring matching đơn giản để xác thực domain.
+Do not validate domains using simple substring matching.
 
-Mặc định không autofill credentials vào:
+By default, do not autofill credentials into:
 
-- Website HTTP không an toàn.
-- Website có domain không phù hợp.
+- Insecure HTTP websites.
+- Websites with a nonmatching domain.
 - Cross-origin iframe.
-- Website giả mạo.
-- Hidden hoặc suspicious input fields.
+- Impersonation websites.
+- Hidden or suspicious input fields.
 
 ### 9.3. Autofill Workflow
 
-1. Content Script phát hiện form phù hợp.
-2. Gửi yêu cầu đến Background Service Worker.
-3. Xác minh sender, tab, frame và origin.
-4. Kiểm tra trạng thái Vault.
-5. Tìm các tài khoản phù hợp.
-6. Hiển thị Account Selection.
-7. Người dùng chủ động xác nhận Autofill.
-8. Chỉ giải mã credential được lựa chọn.
-9. Trả về dữ liệu tối thiểu cần thiết.
-10. Kiểm tra lại navigation state và target origin.
-11. Điền dữ liệu vào form.
-12. Giải phóng references đến dữ liệu nhạy cảm khi không còn cần thiết.
+1. The Content Script detects a suitable form.
+2. It sends a request to the Background Service Worker.
+3. Validate the sender, tab, frame, and origin.
+4. Check the Vault state.
+5. Find matching accounts.
+6. Display Account Selection.
+7. The user explicitly confirms Autofill.
+8. Decrypt only the selected credential.
+9. Return only the minimum necessary data.
+10. Recheck navigation state and the target origin.
+11. Fill the form.
+12. Release references to sensitive data when no longer needed.
 
-Không tự động submit form.
+Do not submit forms automatically.
 
-Không trả về toàn bộ Vault cho Content Script.
+Do not return the entire Vault to a Content Script.
 
-Không tự động autofill khi website vừa được tải nếu chưa có chính sách an toàn và sự đồng ý rõ ràng của người dùng.
+Do not autofill on page load without a safe policy and the user's explicit consent.
 
 ### 9.4. Inline Autofill UI
 
-Triển khai:
+Implement:
 
-- Aeglo Shield Icon trong input phù hợp.
+- An Aeglo Shield Icon inside suitable inputs.
 - Credential Dropdown.
 - Account Selection.
 - Search Matching Accounts.
@@ -829,29 +829,29 @@ Triển khai:
 - Responsive Positioning.
 - Viewport Boundary Handling.
 
-Inline UI phải được cô lập style khỏi website bằng Shadow DOM hoặc giải pháp phù hợp.
+Isolate inline UI styles from the website using Shadow DOM or an appropriate alternative.
 
-Không coi Shadow DOM là một security boundary tuyệt đối.
+Do not treat Shadow DOM as an absolute security boundary.
 
-Các thao tác đặc biệt nhạy cảm phải được xác nhận trong trusted extension UI.
+Confirm especially sensitive operations in trusted extension UI.
 
 ### 9.5. Browser Integration
 
-Hỗ trợ:
+Support:
 
-- Autofill từ Extension Popup.
-- Autofill từ Inline UI.
+- Autofill from the Extension Popup.
+- Autofill from Inline UI.
 - Context Menu Actions.
 - Configurable Keyboard Shortcuts.
 - Current Website Matching.
 - Multiple Account Selection.
 - Permission Request Flow.
 
-Không yêu cầu quyền truy cập website rộng hơn mức thực sự cần thiết.
+Do not request broader website access than actually necessary.
 
 ## 10. AUTO-SAVE & PASSWORD UPDATE
 
-Triển khai:
+Implement:
 
 - Detect New Login.
 - Detect Registration.
@@ -865,18 +865,18 @@ Triển khai:
 - Cancel Save.
 - Edit Before Saving.
 
-Yêu cầu:
+Requirements:
 
-- Không ghi lại keystrokes.
-- Không thu thập toàn bộ nội dung form.
-- Chỉ xử lý các trường cần thiết trong luồng phù hợp.
-- Không lưu credentials khi người dùng chưa xác nhận.
-- Không tự động ghi đè mật khẩu cũ.
-- Không persist plaintext credentials để chờ xử lý qua nhiều phiên.
-- Không gửi credentials đến external services.
-- Không coi mọi form submission là đăng nhập thành công.
+- Do not record keystrokes.
+- Do not collect entire form contents.
+- Process only the necessary fields in the appropriate workflow.
+- Do not save credentials without user confirmation.
+- Do not overwrite an old password automatically.
+- Do not persist plaintext credentials for pending processing across sessions.
+- Do not send credentials to external services.
+- Do not treat every form submission as a successful login.
 
-Xử lý an toàn:
+Safely handle:
 
 - Form Submission.
 - SPA Navigation.
@@ -888,7 +888,7 @@ Xử lý an toàn:
 
 ## 11. PASSWORD GENERATOR
 
-Xây dựng Password Generator chuyên nghiệp.
+Build a professional Password Generator.
 
 ### Random Password
 
@@ -920,19 +920,19 @@ Xây dựng Password Generator chuyên nghiệp.
 
 ### Security Requirements
 
-- Sử dụng crypto.getRandomValues().
-- Sử dụng sampling tránh modulo bias.
-- Không sử dụng Math.random().
-- Không gửi generated passwords ra network.
-- Không lưu plaintext generator history.
-- Hiển thị strength và entropy estimate một cách hợp lý.
-- Không đưa ra entropy estimate sai lệch đối với mật khẩu do người dùng tự nhập.
+- Use crypto.getRandomValues().
+- Use sampling that avoids modulo bias.
+- Do not use Math.random().
+- Do not send generated passwords over the network.
+- Do not store plaintext generator history.
+- Display reasonable strength and entropy estimates.
+- Do not provide misleading entropy estimates for user-entered passwords.
 
-Nếu hỗ trợ Generator History, phải mã hóa dữ liệu và cho phép người dùng xóa lịch sử.
+If Generator History is supported, encrypt it and allow users to delete it.
 
 ## 12. TOTP AUTHENTICATOR
 
-Triển khai:
+Implement:
 
 - TOTP Secret Management.
 - Base32 Secret Parsing.
@@ -941,28 +941,28 @@ Triển khai:
 - Manual Secret Entry.
 - 6-digit OTP.
 - 8-digit OTP.
-- SHA-1, SHA-256 và SHA-512 theo cấu hình hợp lệ.
+- SHA-1, SHA-256, and SHA-512 according to valid configuration.
 - Configurable Time Period.
 - Countdown Timer.
 - Copy OTP.
 - OTP Autofill.
 - TOTP Account Search.
 
-Tuân thủ RFC 6238 và các test vectors liên quan.
+Follow RFC 6238 and its associated test vectors.
 
-TOTP Secrets phải được mã hóa trong Vault.
+Encrypt TOTP Secrets in the Vault.
 
-Không gửi TOTP Secrets đến external services.
+Do not send TOTP Secrets to external services.
 
-QR Code phải được xử lý cục bộ.
+Process QR codes locally.
 
-Giải thích cho người dùng rằng lưu mật khẩu và TOTP trong cùng Vault làm giảm mức độ độc lập giữa hai yếu tố xác thực nếu Vault bị chiếm quyền.
+Explain that storing passwords and TOTP in the same Vault reduces the independence of the two authentication factors if the Vault is compromised.
 
 ## 13. PASSKEY MANAGEMENT
 
-Nghiên cứu khả năng hỗ trợ Passkey theo browser APIs và platform restrictions hiện hành.
+Investigate Passkey support under current browser APIs and platform restrictions.
 
-Nếu khả thi và an toàn, triển khai:
+If feasible and safe, implement:
 
 - Passkey Registration.
 - Passkey Authentication.
@@ -974,25 +974,25 @@ Nếu khả thi và an toàn, triển khai:
 - Passkey Listing.
 - Passkey Deletion.
 
-Tuân thủ WebAuthn/FIDO2 requirements.
+Follow WebAuthn/FIDO2 requirements.
 
-Không triển khai cơ chế giả lập WebAuthn thiếu an toàn.
+Do not implement unsafe WebAuthn emulation.
 
-Không bypass User Verification.
+Do not bypass User Verification.
 
-Không can thiệp trái phép vào WebAuthn workflow.
+Do not interfere with WebAuthn workflows without authorization.
 
-Không tuyên bố hỗ trợ Passkey nếu chưa kiểm thử thành công registration và authentication end-to-end.
+Do not claim Passkey support without successful end-to-end registration and authentication tests.
 
-Nếu browser APIs không cho phép triển khai an toàn trong kiến trúc Extension-only, ghi nhận blocker, tài liệu hóa giới hạn và không đưa chức năng chưa hoàn chỉnh vào production UI.
+If browser APIs cannot support a safe Extension-only implementation, record the blocker, document the limitations, and keep incomplete functionality out of production UI.
 
-Không bổ sung Desktop App hoặc Native Daemon để giải quyết giới hạn này.
+Do not add a Desktop App or Native Daemon to work around this limitation.
 
 ## 14. SECURITY DASHBOARD
 
-Xây dựng Security Dashboard lấy cảm hứng từ mục đích của Watchtower nhưng có giao diện và cách trình bày riêng của Aeglo.
+Build a Security Dashboard inspired by Watchtower's purpose, with Aeglo's own interface and presentation.
 
-Triển khai:
+Implement:
 
 - Overall Vault Health.
 - Weak Password Detection.
@@ -1008,31 +1008,31 @@ Triển khai:
 - Security Recommendations.
 - Actionable Security Issues.
 
-Toàn bộ security analysis mặc định thực hiện offline.
+Run all security analysis offline by default.
 
-Không gửi password hoặc password hash đến external services.
+Do not send passwords or password hashes to external services.
 
-Không triển khai fake breach detection.
+Do not implement fake breach detection.
 
-Không hiển thị fake security metrics.
+Do not display fake security metrics.
 
-Nếu sử dụng Security Score:
+If using a Security Score:
 
-- Xây dựng scoring model minh bạch.
-- Giải thích cách tính.
-- Sử dụng dữ liệu thật.
-- Cho phép truy cập danh sách vấn đề tương ứng.
-- Không coi Security Score là chứng nhận bảo mật.
+- Use a transparent scoring model.
+- Explain how it is calculated.
+- Use real data.
+- Provide access to the corresponding list of issues.
+- Do not treat the Security Score as a security certification.
 
-Không coi tuổi của mật khẩu là lý do bắt buộc phải thay đổi nếu không có dấu hiệu rủi ro.
+Do not require password changes based on age alone without evidence of risk.
 
-Không khẳng định tài khoản chưa từng bị rò rỉ chỉ vì local audit không phát hiện vấn đề.
+Do not claim an account has never been breached merely because a local audit found no issues.
 
 ## 15. IMPORT, EXPORT & DATA PORTABILITY
 
 ### 15.1. Import
 
-Hỗ trợ các định dạng:
+Support these formats:
 
 - Aeglo Encrypted Backup.
 - 1Password supported export formats.
@@ -1042,9 +1042,9 @@ Hỗ trợ các định dạng:
 - Firefox Password CSV.
 - Generic CSV.
 
-Chỉ công bố hỗ trợ định dạng đã được triển khai và kiểm thử thực tế.
+Advertise only formats that have actually been implemented and tested.
 
-KeePass KDBX, 1PUX và các định dạng phức tạp khác chỉ được hỗ trợ khi có parser phù hợp và đã xác minh compatibility.
+Support KeePass KDBX, 1PUX, and other complex formats only with a suitable parser and verified compatibility.
 
 ### 15.2. Import Workflow
 
@@ -1059,14 +1059,14 @@ KeePass KDBX, 1PUX và các định dạng phức tạp khác chỉ được h�
 - Transactional Import.
 - Import Summary.
 
-Hỗ trợ conflict resolution:
+Support conflict resolution:
 
 - Skip Duplicate.
 - Keep Both.
 - Update Existing Item.
 - Cancel Import.
 
-Xử lý:
+Handle:
 
 - Malicious Files.
 - Malformed JSON.
@@ -1076,13 +1076,13 @@ Xử lý:
 - Unsupported Formats.
 - Partial Import Failures.
 
-Không thực thi nội dung từ imported files.
+Do not execute content from imported files.
 
-Không lưu plaintext import files trong persistent storage.
+Do not store plaintext import files in persistent storage.
 
 ### 15.3. Export
 
-Hỗ trợ:
+Support:
 
 - Encrypted Aeglo Vault.
 - JSON Export.
@@ -1090,25 +1090,25 @@ Hỗ trợ:
 - Export Selected Items.
 - Export Entire Vault.
 
-Encrypted Export phải là lựa chọn mặc định.
+Make Encrypted Export the default choice.
 
-Plaintext Export phải yêu cầu:
+Plaintext Export must require:
 
-- Cảnh báo rõ ràng.
-- Xác nhận chủ động.
-- Re-authentication phù hợp.
+- A clear warning.
+- Explicit confirmation.
+- Appropriate reauthentication.
 
-Giải thích rằng plaintext export nằm ngoài phạm vi bảo vệ của Aeglo.
+Explain that plaintext exports are outside Aeglo's protection.
 
-Phòng tránh CSV formula injection.
+Prevent CSV formula injection.
 
-Không làm sai lệch dữ liệu gốc trong quá trình export mà không có chính sách xử lý rõ ràng.
+Do not alter original data during export without a clear handling policy.
 
 ## 16. ENCRYPTED BACKUP & RECOVERY
 
-Đây là chức năng bắt buộc, có độ ưu tiên tương đương Vault Management.
+This is mandatory and has the same priority as Vault Management.
 
-Triển khai:
+Implement:
 
 - Create Encrypted Backup.
 - Restore Encrypted Backup.
@@ -1120,9 +1120,9 @@ Triển khai:
 - Merge Restore.
 - Replace Vault Restore.
 - Backup Compatibility.
-- Recovery Key nếu có thiết kế bảo mật phù hợp.
+- A Recovery Key if supported by a suitable security design.
 
-Backup file phải chứa đầy đủ thông tin cần thiết để khôi phục:
+A backup file must contain everything necessary for recovery:
 
 - Format Version.
 - KDF Parameters.
@@ -1133,29 +1133,29 @@ Backup file phải chứa đầy đủ thông tin cần thiết để khôi ph�
 - Authentication Information.
 - Integrity Verification Information.
 
-Không lưu raw Vault Key hoặc Master Password trong backup.
+Do not store a raw Vault Key or Master Password in backups.
 
-Không ghi đè Vault hiện tại trước khi xác minh backup thành công.
+Do not overwrite the current Vault before successfully verifying the backup.
 
-Restore phải có tính transactional.
+Restore must be transactional.
 
-Cần bảo vệ dữ liệu hiện tại nếu restore thất bại.
+Protect current data if restore fails.
 
-Phát hiện và từ chối backup đã bị sửa đổi trái phép.
+Detect and reject tampered backups.
 
-Không tuyên bố hỗ trợ automatic filesystem backup nếu browser APIs không cho phép thực hiện ổn định.
+Do not claim automatic filesystem backup support if browser APIs cannot provide it reliably.
 
-Không đánh dấu backup thành công chỉ vì người dùng đã nhấn nút Download nếu chưa có bằng chứng phù hợp.
+Do not mark a backup as successful merely because the user clicked Download without appropriate evidence.
 
 ## 17. UI/UX DESIGN — BRAND IDENTITY
 
-Thiết kế Aeglo như một sản phẩm bảo mật cao cấp, có bản sắc riêng, không sử dụng generic AI-generated UI.
+Design Aeglo as a premium security product with a distinct identity, avoiding generic AI-generated UI.
 
-Nếu môi trường có UI/UX Design Skill, Frontend Design Skill hoặc các design tools phù hợp, hãy sử dụng chúng để phân tích, thiết kế và hoàn thiện toàn bộ giao diện.
+If UI/UX Design Skills, Frontend Design Skills, or suitable design tools are available, use them to analyze, design, and complete the interface.
 
-Ưu tiên sử dụng logo, banner, icons và UI reference hiện có trong repository.
+Prefer existing repository logos, banners, icons, and UI references.
 
-Không tự ý thay đổi nhận diện thương hiệu đã được lựa chọn.
+Do not arbitrarily change the selected brand identity.
 
 ### Brand Direction
 
@@ -1165,7 +1165,7 @@ Không tự ý thay đổi nhận diện thương hiệu đã được lựa ch�
 - Design Language: Warm, Premium, Minimal, Secure.
 - Primary Color: Golden Yellow.
 - Background: Warm Ivory.
-- Typography: Geist hoặc Inter.
+- Typography: Geist or Inter.
 - Visual Personality: Calm, Trustworthy, Distinctive.
 
 ### Suggested Design Tokens
@@ -1184,12 +1184,12 @@ Không tự ý thay đổi nhận diện thương hiệu đã được lựa ch�
 | Dark Background | #171717 |
 | Dark Surface | #222222 |
 
-Có thể tinh chỉnh màu sắc để đảm bảo accessibility và đồng nhất với UI reference hiện tại.
+Colors may be refined to ensure accessibility and consistency with current UI references.
 
 ### Design Requirements
 
-- Có bản sắc thương hiệu rõ ràng.
-- Sáng tạo nhưng không gây khó khăn khi sử dụng.
+- A clear brand identity.
+- Creative without making the product difficult to use.
 - Compact Layout.
 - Strong Typography Hierarchy.
 - Consistent Spacing.
@@ -1206,38 +1206,38 @@ Có thể tinh chỉnh màu sắc để đảm bảo accessibility và đồng n
 
 ### Avoid Generic AI Design
 
-Không sử dụng:
+Do not use:
 
 - Generic SaaS Dashboard.
 - Excessive Gradients.
 - Excessive Glassmorphism.
 - Excessive Glow Effects.
 - Excessive Rounded Cards.
-- Quá nhiều card lồng nhau.
-- Decorative Elements không có mục đích.
+- Excessive nested cards.
+- Decorative elements without a purpose.
 - Fake Charts.
 - Fake Metrics.
 - Placeholder UI.
 - Excessive Animations.
 - Inconsistent Icons.
-- Giao diện sao chép trực tiếp từ các Password Manager khác.
+- Interfaces copied directly from other password managers.
 
-Sử dụng hình ảnh tấm khiên vàng và banner hiện có của Aeglo một cách có chủ đích.
+Use Aeglo's existing golden shield and banner imagery deliberately.
 
-Giao diện phải tạo cảm giác được thiết kế riêng cho sản phẩm, không phải một template được tạo tự động.
+The interface should feel designed specifically for the product rather than generated from a template.
 
 ## 18. EXTENSION POPUP
 
-Extension Popup là giao diện được sử dụng thường xuyên nhất của Aeglo.
+The Extension Popup is Aeglo's most frequently used interface.
 
-Thiết kế compact, trực quan, ưu tiên thao tác nhanh.
+Use a compact, intuitive design that prioritizes quick actions.
 
-Kích thước đề xuất:
+Suggested dimensions:
 
-- Width: khoảng 380–400px.
-- Height: phù hợp với giới hạn browser popup.
-- Nội dung có khả năng scroll.
-- Header và Navigation ổn định khi cần thiết.
+- Width: approximately 380–400px.
+- Height: within browser popup limits.
+- Scrollable content.
+- A stable header and navigation where necessary.
 
 ### 18.1. Header
 
@@ -1250,20 +1250,20 @@ Kích thước đề xuất:
 
 ### 18.2. Vault Status Banner
 
-Sử dụng banner thương hiệu màu vàng và hình ảnh tấm khiên Aeglo theo UI reference hiện tại.
+Use the golden brand banner and Aeglo shield imagery from the current UI reference.
 
-Hiển thị:
+Display:
 
 - Vault Locked/Unlocked.
 - Auto-lock Information.
 - Local Vault Status.
 - Quick Lock Action.
 
-Banner phải gọn, không chiếm quá nhiều không gian.
+Keep the banner compact so it does not consume excessive space.
 
-Không sử dụng hình ảnh chứa sẵn text cho nội dung cần thay đổi theo trạng thái.
+Do not use images with embedded text for content that must change with application state.
 
-Không hiển thị trạng thái bảo mật giả.
+Do not display fake security states.
 
 ### 18.3. Search
 
@@ -1281,39 +1281,39 @@ Không hiển thị trạng thái bảo mật giả.
 - Matching Accounts.
 - Account Selector.
 - Autofill Button.
-- Add Credential nếu chưa có tài khoản.
+- Add Credential when no account is available.
 
-Không tải favicon từ third-party services theo cách làm lộ danh sách website trong Vault.
+Do not fetch favicons from third-party services in a way that exposes the Vault's website list.
 
-Autofill chỉ được bật khi tài khoản phù hợp với website hiện tại và vượt qua security validation.
+Enable Autofill only when the account matches the current website and passes security validation.
 
 ### 18.5. Categories
 
-Hiển thị các category chính:
+Display the main categories:
 
 - Passwords.
 - Notes.
 - Cards.
 - Identities.
 
-Số lượng item phải được lấy từ Vault thật.
+Read item counts from the real Vault.
 
-Các category khác có thể truy cập thông qua Full Vault hoặc All Items để giữ Popup gọn gàng.
+Keep the Popup compact by making other categories accessible through Full Vault or All Items.
 
 ### 18.6. Recent Items
 
-Hiển thị:
+Display:
 
 - Website Icon.
 - Item Title.
-- Username hoặc Domain.
+- Username or Domain.
 - Last Used Information.
 - Quick Actions.
 - Favorite Action.
 - Copy Action.
-- Autofill nếu domain phù hợp.
+- Autofill when the domain matches.
 
-Không hiển thị plaintext passwords trong danh sách.
+Do not show plaintext passwords in lists.
 
 ### 18.7. Bottom Navigation
 
@@ -1323,15 +1323,15 @@ Không hiển thị plaintext passwords trong danh sách.
 - Security.
 - Settings.
 
-Navigation phải có active state rõ ràng.
+Navigation must have a clear active state.
 
-Central Add Button phải mở menu tạo item thật.
+The central Add Button must open a working item-creation menu.
 
-Không để Navigation che khuất nội dung.
+Do not let navigation obscure content.
 
 ### 18.8. Popup States
 
-Thiết kế đầy đủ:
+Fully design:
 
 - First Launch.
 - Locked Vault.
@@ -1348,13 +1348,13 @@ Thiết kế đầy đủ:
 - Import Completed.
 - Session Expired.
 
-Mọi trạng thái phải hoạt động với business logic thật.
+All states must work with real business logic.
 
 ## 19. FULL-PAGE VAULT DASHBOARD
 
-Xây dựng giao diện quản lý Vault toàn màn hình trong một extension tab.
+Build full-screen Vault management in an extension tab.
 
-Không triển khai dưới dạng website trên remote server.
+Do not implement it as a website hosted on a remote server.
 
 ### Main Layout
 
@@ -1385,7 +1385,7 @@ Không triển khai dưới dạng website trên remote server.
 - Security.
 - Settings.
 
-Chỉ hiển thị Passkeys nếu chức năng đã được triển khai và xác minh.
+Display Passkeys only if the feature has been implemented and verified.
 
 ### Item List
 
@@ -1415,8 +1415,8 @@ Chỉ hiển thị Passkeys nếu chức năng đã được triển khai và x�
 - Archive.
 - Delete.
 - Created/Updated Information.
-- TOTP Countdown nếu phù hợp.
-- Security Recommendations nếu có.
+- TOTP Countdown where appropriate.
+- Security Recommendations if available.
 
 ### Dashboard Requirements
 
@@ -1428,7 +1428,7 @@ Chỉ hiển thị Passkeys nếu chức năng đã được triển khai và x�
 - Accessible Dialogs.
 - Clear Destructive Action Confirmation.
 
-Không sao chép trực tiếp giao diện của 1Password hoặc Bitwarden.
+Do not copy the 1Password or Bitwarden interface directly.
 
 ## 20. SETTINGS
 
@@ -1445,7 +1445,7 @@ Không sao chép trực tiếp giao diện của 1Password hoặc Bitwarden.
 - Change Master Password.
 - Auto-lock Timeout.
 - Lock on Browser Restart.
-- Lock on System Idle khi hỗ trợ.
+- Lock on System Idle where supported.
 - Clipboard Timeout.
 - Security Preferences.
 - Recovery Settings.
@@ -1473,7 +1473,7 @@ Không sao chép trực tiếp giao diện của 1Password hoặc Bitwarden.
 - Backup Information.
 - Delete Vault.
 
-Delete Vault phải yêu cầu xác nhận rõ ràng và re-authentication phù hợp.
+Delete Vault must require explicit confirmation and appropriate reauthentication.
 
 ### About
 
@@ -1484,15 +1484,15 @@ Delete Vault phải yêu cầu xác nhận rõ ràng và re-authentication phù 
 - Release Notes.
 - Local-first Architecture Information.
 
-Mọi Settings phải có persistence thực tế và ảnh hưởng đúng đến hành vi ứng dụng.
+All Settings must be genuinely persisted and correctly affect application behavior.
 
-Không tạo settings chỉ để hiển thị giao diện.
+Do not create settings that exist only as interface elements.
 
 ## 21. LOCAL DATABASE & DATA INTEGRITY
 
-Thiết kế database schema có khả năng mở rộng.
+Design an extensible database schema.
 
-Các nhóm dữ liệu dự kiến:
+Expected data groups:
 
 - vaults
 - encrypted_items
@@ -1505,7 +1505,7 @@ Các nhóm dữ liệu dự kiến:
 - preferences
 - schema_metadata
 
-Chỉ tạo những bảng thực sự cần thiết.
+Create only tables that are actually needed.
 
 ### Database Requirements
 
@@ -1520,17 +1520,17 @@ Chỉ tạo những bảng thực sự cần thiết.
 - Migration Recovery.
 - Concurrent Operation Handling.
 
-Không tự động xóa database khi migration thất bại.
+Do not automatically delete the database when migration fails.
 
-Không làm mất dữ liệu hiện có khi cập nhật phiên bản.
+Do not lose existing data during version updates.
 
-Không sử dụng plaintext fallback khi mã hóa hoặc giải mã thất bại.
+Do not fall back to plaintext when encryption or decryption fails.
 
-Không tuyên bố permanent deletion đồng nghĩa với việc dữ liệu vật lý đã được xóa hoàn toàn khỏi thiết bị.
+Do not claim permanent deletion means physical data has been completely erased from the device.
 
 ## 22. SOURCE CODE ORGANIZATION
 
-Ưu tiên cấu trúc modular tương tự:
+Prefer a modular structure such as:
 
 ```text
 aeglo/
@@ -1590,15 +1590,15 @@ aeglo/
 └── package.json
 ```
 
-Điều chỉnh theo cấu trúc thực tế của repository.
+Adapt this to the repository's actual structure.
 
-Không bắt buộc di chuyển source code đang hoạt động tốt chỉ để khớp với cấu trúc đề xuất.
+Do not move working source code merely to match the suggested structure.
 
-Không tạo folder, service hoặc abstraction không có mục đích sử dụng.
+Do not create folders, services, or abstractions without an actual use.
 
 ## 23. PERFORMANCE OPTIMIZATION
 
-Tối ưu:
+Optimize:
 
 - Popup Startup Time.
 - Vault Unlock Performance.
@@ -1612,29 +1612,29 @@ Tối ưu:
 - Service Worker Lifecycle.
 - UI Rendering.
 
-Sử dụng:
+Use:
 
 - Lazy Loading.
 - Code Splitting.
 - Debouncing.
 - Efficient Rendering.
-- Virtualized Lists khi cần.
+- Virtualized Lists when needed.
 - Batched Database Operations.
 - Efficient DOM Observation.
 - Resource Cleanup.
 - Selective State Subscriptions.
 
-Không tạo plaintext cache lâu dài để tăng tốc.
+Do not create long-lived plaintext caches to improve speed.
 
-Không hy sinh độ mạnh của cryptographic parameters để cải thiện performance.
+Do not weaken cryptographic parameters to improve performance.
 
-Không thực hiện expensive operations trên mỗi lần render.
+Do not perform expensive operations on every render.
 
-Benchmark bằng synthetic test data hoặc dữ liệu thử nghiệm không chứa credentials thật.
+Benchmark using synthetic or test data without real credentials.
 
 ## 24. ERROR HANDLING & ACCESSIBILITY
 
-Mọi chức năng phải có các trạng thái phù hợp:
+Provide appropriate states for every feature:
 
 - Loading State.
 - Success State.
@@ -1645,9 +1645,9 @@ Mọi chức năng phải có các trạng thái phù hợp:
 - Retry Mechanism.
 - Confirmation State.
 
-Không hiển thị raw exception chứa dữ liệu nhạy cảm.
+Do not display raw exceptions containing sensitive data.
 
-Sử dụng typed errors và user-friendly error messages.
+Use typed errors and user-friendly error messages.
 
 ### Accessibility Requirements
 
@@ -1658,16 +1658,16 @@ Sử dụng typed errors và user-friendly error messages.
 - Screen Reader Support.
 - Accessible Dialogs.
 - Reduced Motion.
-- WCAG AA Contrast khi áp dụng.
+- WCAG AA Contrast where applicable.
 - Visible Focus Indicators.
 
-Không chỉ dựa vào màu sắc để truyền đạt trạng thái.
+Do not communicate state through color alone.
 
 ## 25. TESTING STRATEGY
 
 ### 25.1. Unit Tests
 
-Kiểm thử:
+Test:
 
 - Encryption.
 - Decryption.
@@ -1690,7 +1690,7 @@ Kiểm thử:
 
 ### 25.2. Integration Tests
 
-Kiểm thử:
+Test:
 
 - Create Vault.
 - Unlock Vault.
@@ -1711,7 +1711,7 @@ Kiểm thử:
 
 ### 25.3. Security Tests
 
-Kiểm thử:
+Test:
 
 - Wrong Master Password.
 - Tampered Ciphertext.
@@ -1738,9 +1738,9 @@ Kiểm thử:
 
 ### 25.4. End-to-End Tests
 
-Sử dụng Playwright hoặc giải pháp tương thích với Chromium extensions.
+Use Playwright or an equivalent compatible with Chromium extensions.
 
-Kiểm thử:
+Test:
 
 - First-time Onboarding.
 - Create and Unlock Vault.
@@ -1764,11 +1764,11 @@ Kiểm thử:
 - Light/Dark Theme.
 - Browser Restart.
 
-Sử dụng local test websites và synthetic credentials.
+Use local test websites and synthetic credentials.
 
-Không sử dụng tài khoản hoặc mật khẩu thật trong automated tests.
+Do not use real accounts or passwords in automated tests.
 
-Không đánh dấu PASS cho test chưa được chạy.
+Do not mark tests PASS unless they have actually run.
 
 ## 26. BROWSER COMPATIBILITY
 
@@ -1783,11 +1783,11 @@ Không đánh dấu PASS cho test chưa được chạy.
 - Firefox.
 - Safari.
 
-Không tuyên bố tương thích với browser chưa được kiểm thử.
+Do not claim compatibility with untested browsers.
 
-Tạo Browser API Adapter để giảm phụ thuộc vào các browser-specific APIs khi phù hợp.
+Create a Browser API Adapter to reduce dependence on browser-specific APIs where appropriate.
 
-Tài liệu hóa những khác biệt về:
+Document differences in:
 
 - Manifest.
 - Service Worker Lifecycle.
@@ -1799,11 +1799,11 @@ Tài liệu hóa những khác biệt về:
 - Passkey Support.
 - Extension Packaging.
 
-Không làm giảm chất lượng phiên bản Chromium hiện tại chỉ để hỗ trợ các browser khác chưa nằm trong phạm vi phát hành.
+Do not degrade the current Chromium version to support browsers outside the release scope.
 
 ## 27. PRODUCTION READINESS
 
-Chuẩn bị đầy đủ:
+Prepare all of the following:
 
 - Production Build.
 - Manifest Validation.
@@ -1822,13 +1822,13 @@ Chuẩn bị đầy đủ:
 - License Information.
 - Chrome Web Store Packaging.
 
-Kiểm tra Chrome Web Store policies và Manifest V3 requirements hiện hành trước khi phát hành.
+Check current Chrome Web Store policies and Manifest V3 requirements before release.
 
-Không yêu cầu permissions không cần thiết.
+Do not request unnecessary permissions.
 
-Không sử dụng remote hosted code.
+Do not use remotely hosted code.
 
-Không đưa vào production package:
+Exclude the following from production packages:
 
 - Development-only Scripts.
 - Test Credentials.
@@ -1836,15 +1836,15 @@ Không đưa vào production package:
 - Debug Secrets.
 - Unnecessary Dependencies.
 - Development Endpoints.
-- Experimental Features chưa hoàn chỉnh.
+- Incomplete experimental features.
 
-Kiểm tra production bundle để phát hiện dữ liệu nhạy cảm hoặc cấu hình không phù hợp.
+Inspect the production bundle for sensitive data or inappropriate configuration.
 
-Không tự động publish Extension khi chưa được người dùng cho phép.
+Do not publish the Extension automatically without the user's authorization.
 
 ## 28. IMPLEMENTATION ROADMAP
 
-Triển khai theo thứ tự ưu tiên sau.
+Implement in the following priority order.
 
 ### Phase 1 — Project Audit & Security Foundation
 
@@ -1911,7 +1911,7 @@ Triển khai theo thứ tự ưu tiên sau.
 - Database Migration.
 - Recovery Workflow.
 
-Encrypted Backup cơ bản phải được hoàn thành sớm cùng Security Foundation và Vault Management để bảo vệ dữ liệu trong quá trình phát triển. Phase này hoàn thiện toàn bộ trải nghiệm backup và restore.
+Complete basic Encrypted Backup early, alongside Security Foundation and Vault Management, to protect data during development. This phase completes the entire backup and restore experience.
 
 ### Phase 7 — Advanced Features
 
@@ -1920,7 +1920,7 @@ Encrypted Backup cơ bản phải được hoàn thành sớm cùng Security Fou
 - Custom Secret Types.
 - Advanced Search.
 - Advanced Security Recommendations.
-- Passkey Management nếu khả thi và an toàn.
+- Passkey Management if feasible and safe.
 
 ### Phase 8 — Security Hardening & Release
 
@@ -1933,9 +1933,9 @@ Encrypted Backup cơ bản phải được hoàn thành sớm cùng Security Fou
 - Release Documentation.
 - Chrome Web Store Package.
 
-Hoàn thành và xác minh từng phase trước khi chuyển sang phase tiếp theo.
+Complete and verify each phase before proceeding to the next.
 
-Các phase là thứ tự triển khai, không phải lý do để bỏ qua các chức năng bắt buộc.
+Phases define implementation order; they do not justify skipping mandatory functionality.
 
 ## 29. FEATURE PRIORITY
 
@@ -1969,51 +1969,51 @@ Các phase là thứ tự triển khai, không phải lý do để bỏ qua các
 | Security Hardening | Mandatory |
 | Production Testing | Mandatory |
 
-P0 là các chức năng nền tảng cần hoàn thành trước.
+P0 features are foundations that must be completed first.
 
-P1 và P2 là thứ tự ưu tiên triển khai, không đồng nghĩa với việc được phép tạo placeholder hoặc bỏ qua chức năng mà không ghi nhận.
+P1 and P2 define implementation priority; they do not permit placeholders or skipping features without recording the omission.
 
 ## 30. AGENT EXECUTION RULES
 
-Trong toàn bộ quá trình triển khai, tuân thủ các nguyên tắc:
+Follow these principles throughout implementation:
 
-1. Luôn đọc source code trước khi sửa.
-2. Không giả định chức năng đã hoạt động chỉ vì có UI.
-3. Không tạo fake functionality.
-4. Không sử dụng mock data trong production.
-5. Không để button không hoạt động.
-6. Không sử dụng TODO thay thế chức năng bắt buộc.
-7. Không hardcode credentials.
-8. Không hardcode encryption keys.
-9. Không bỏ qua security validation.
-10. Không sử dụng insecure fallback.
-11. Không tắt TypeScript strict mode để tránh lỗi.
-12. Không sử dụng any một cách tùy tiện.
-13. Không bỏ qua test đang thất bại.
-14. Không vô hiệu hóa lint rules chỉ để build thành công.
-15. Không tạo duplicated business logic.
-16. Không thêm dependency nếu không thực sự cần thiết.
-17. Không phá vỡ dữ liệu hoặc chức năng hiện tại.
-18. Không thực hiện destructive Git commands.
-19. Không tự động commit, push hoặc publish.
-20. Không tuyên bố chức năng hoàn thành khi chưa được xác minh.
-21. Không mở rộng kiến trúc sang native hoặc cloud.
-22. Không triển khai chức năng nằm ngoài product scope.
-23. Không thay đổi branding hiện tại nếu chưa có lý do chính đáng.
-24. Không đưa secrets vào logs hoặc debugging output.
-25. Không dừng lại sau khi lập implementation plan.
+1. Always read the source code before editing it.
+2. Do not assume a feature works merely because it has a UI.
+3. Do not create fake functionality.
+4. Do not use mock data in production.
+5. Do not leave nonfunctional buttons.
+6. Do not substitute TODOs for mandatory functionality.
+7. Do not hardcode credentials.
+8. Do not hardcode encryption keys.
+9. Do not skip security validation.
+10. Do not use insecure fallbacks.
+11. Do not disable TypeScript strict mode to avoid errors.
+12. Do not use any indiscriminately.
+13. Do not ignore failing tests.
+14. Do not disable lint rules merely to make the build pass.
+15. Do not duplicate business logic.
+16. Do not add dependencies unless actually needed.
+17. Do not break existing data or functionality.
+18. Do not perform destructive Git operations.
+19. Do not automatically commit, push, or publish.
+20. Do not claim completion without verification.
+21. Do not expand the architecture to native or cloud components.
+22. Do not implement features outside the product scope.
+23. Do not change the existing branding without a sound reason.
+24. Do not expose secrets in logs or debugging output.
+25. Do not stop after creating an implementation plan.
 
-Khi gặp lỗi, hãy phân tích root cause và sửa triệt để thay vì chỉ xử lý triệu chứng.
+When an error occurs, analyze its root cause and fix it thoroughly instead of treating only the symptoms.
 
-Khi gặp browser limitations, hãy ghi nhận blocker, đề xuất giải pháp an toàn và tiếp tục các chức năng độc lập khác.
+When encountering browser limitations, record the blocker, propose a safe solution, and continue other independent features.
 
-Ưu tiên theo thứ tự:
+Prioritize in this order:
 
 Security → Correctness → Data Integrity → Reliability → User Experience → Performance → Maintainability.
 
 ## 31. CONTINUOUS VERIFICATION
 
-Sau mỗi nhóm thay đổi, thực hiện các lệnh kiểm tra phù hợp với repository:
+After each group of changes, run the verification commands appropriate to the repository:
 
 ```bash
 pnpm lint
@@ -2023,9 +2023,9 @@ pnpm test:e2e
 pnpm build
 ```
 
-Nếu repository chưa có các scripts tương ứng, bổ sung cấu hình phù hợp.
+If corresponding scripts do not exist, add suitable configuration.
 
-Thực hiện:
+Perform:
 
 - Dependency Audit.
 - Production Bundle Inspection.
@@ -2035,19 +2035,19 @@ Thực hiện:
 - Browser Compatibility Testing.
 - Visual Verification.
 
-Kiểm tra Extension thực tế trên Chromium bằng unpacked extension hoặc automated browser tests.
+Test the actual Extension on Chromium using an unpacked extension or automated browser tests.
 
-Kiểm tra toàn bộ UI flows.
+Check all UI flows.
 
-Sử dụng screenshots để xác minh giao diện nếu môi trường cho phép.
+Use screenshots to verify the interface when the environment permits.
 
-Không đánh dấu PASS đối với test chưa chạy.
+Do not mark unrun tests PASS.
 
-Nếu môi trường không hỗ trợ browser testing, ghi rõ những chức năng chưa được xác minh.
+If browser testing is unavailable, explicitly list the unverified features.
 
 ## 32. DEVELOPMENT TRACKING
 
-Tạo và duy trì các tài liệu:
+Create and maintain these documents:
 
 - docs/PRODUCT_SPECIFICATION.md
 - docs/IMPLEMENTATION_PLAN.md
@@ -2063,7 +2063,7 @@ Tạo và duy trì các tài liệu:
 
 ### Feature Matrix
 
-FEATURE_MATRIX.md phải theo dõi:
+FEATURE_MATRIX.md must track:
 
 - Feature Name.
 - Priority.
@@ -2076,9 +2076,9 @@ FEATURE_MATRIX.md phải theo dõi:
 
 ### Development Progress
 
-Cập nhật tiến độ sau mỗi phase.
+Update progress after each phase.
 
-Ghi nhận:
+Record:
 
 - Completed Tasks.
 - Remaining Tasks.
@@ -2089,58 +2089,58 @@ Ghi nhận:
 - Known Issues.
 - Blockers.
 
-Đảm bảo các phiên Codex tiếp theo có thể tiếp tục công việc mà không mất context.
+Ensure subsequent Codex sessions can continue work without losing context.
 
-Không tạo tài liệu trùng lặp hoặc tài liệu không phản ánh trạng thái thực tế của source code.
+Do not create duplicate documents or documents that misrepresent the source code's actual state.
 
 ## 33. DEFINITION OF DONE
 
-Aeglo chỉ được xem là hoàn thành khi:
+Aeglo is complete only when:
 
-- Tất cả core features hoạt động với dữ liệu thật.
-- Không cần Backend Server.
-- Không cần Desktop App.
-- Không cần Native Daemon.
-- Không cần tài khoản online.
-- Không phụ thuộc Cloud.
-- Các chức năng cục bộ hoạt động offline.
-- Vault được mã hóa đúng thiết kế.
-- Key Management được kiểm thử.
-- Session Management hoạt động đúng.
-- Không lưu plaintext secrets trên persistent storage.
-- Không gửi secrets ra network.
-- Vault CRUD hoạt động đầy đủ.
-- Autofill hoạt động trên các website được hỗ trợ.
-- Auto-save hoạt động.
-- Password Update hoạt động.
-- Password Generator hoạt động.
-- TOTP hoạt động.
-- Security Dashboard sử dụng dữ liệu thật.
-- Developer Secrets hoạt động.
-- Import/Export hoạt động.
-- Encrypted Backup và Restore được kiểm thử.
-- Database Migrations bảo toàn dữ liệu.
-- UI hoàn chỉnh và nhất quán với thương hiệu Aeglo.
-- Không còn broken buttons.
-- Không còn placeholder features trong production UI.
-- Không còn mock data trong production.
-- Unit Tests đạt yêu cầu.
-- Integration Tests đạt yêu cầu.
-- Security Tests đạt yêu cầu.
-- E2E Tests đạt yêu cầu hoặc có blocker được ghi nhận rõ.
-- TypeScript không có lỗi.
-- Production Build thành công.
-- Extension package sẵn sàng cho quá trình review trước khi phát hành.
+- All core features work with real data.
+- No Backend Server is needed.
+- No Desktop App is needed.
+- No Native Daemon is needed.
+- No online account is needed.
+- There is no cloud dependency.
+- Local features work offline.
+- The Vault is encrypted according to the design.
+- Key Management is tested.
+- Session Management works correctly.
+- No plaintext secrets are stored persistently.
+- No secrets are sent over the network.
+- Vault CRUD works fully.
+- Autofill works on supported websites.
+- Auto-save works.
+- Password Update works.
+- Password Generator works.
+- TOTP works.
+- The Security Dashboard uses real data.
+- Developer Secrets work.
+- Import/Export works.
+- Encrypted Backup and Restore are tested.
+- Database Migrations preserve data.
+- The UI is complete and consistent with Aeglo's brand.
+- No broken buttons remain.
+- No placeholder features remain in production UI.
+- No mock data remains in production.
+- Unit Tests pass.
+- Integration Tests pass.
+- Security Tests pass.
+- E2E Tests pass or have explicitly recorded blockers.
+- TypeScript reports no errors.
+- The Production Build succeeds.
+- The Extension package is ready for pre-release review.
 
-Các tính năng phụ thuộc vào browser APIs như Passkey chỉ được xem là hoàn thành khi đã được triển khai an toàn và xác minh thực tế. Nếu không khả thi, phải được tài liệu hóa và loại khỏi production UI.
+Features dependent on browser APIs, such as Passkeys, are complete only after safe implementation and real verification. If infeasible, document the limitation and exclude the feature from production UI.
 
-Production-ready không đồng nghĩa với đã được chứng nhận an toàn.
+Production readiness does not imply security certification.
 
-Cần independent security review trước khi khuyến nghị người dùng lưu trữ dữ liệu bảo mật thực tế.
+Independent security review is required before recommending storage of real sensitive information.
 
 ## 34. FINAL DELIVERY REPORT
 
-Sau khi hoàn thành, cung cấp báo cáo gồm:
+After completion, provide a report covering:
 
 1. Executive Summary.
 2. Repository Audit Results.
@@ -2162,7 +2162,7 @@ Sau khi hoàn thành, cung cấp báo cáo gồm:
 18. Installation Instructions.
 19. Recommended Next Steps.
 
-Phân biệt rõ:
+Clearly distinguish:
 
 - Implemented and Verified.
 - Implemented but Not Fully Verified.
@@ -2170,39 +2170,39 @@ Phân biệt rõ:
 - Blocked by Platform.
 - Requires Independent Security Review.
 
-Không sử dụng các tuyên bố như “100% secure” hoặc “fully production-ready” nếu chưa có đủ bằng chứng.
+Do not use claims such as “100% secure” or “fully production-ready” without sufficient evidence.
 
 ## 35. START IMPLEMENTATION
 
-Bắt đầu ngay bằng việc kiểm tra toàn bộ repository hiện tại của Aeglo.
+Start immediately by inspecting the entire current Aeglo repository.
 
-Đọc AGENTS.md, tài liệu dự án, source code, cấu hình build, UI reference và branding assets.
+Read AGENTS.md, project documentation, source code, build configuration, UI references, and branding assets.
 
-Sau đó:
+Then:
 
-1. Xác định trạng thái thực tế của toàn bộ hệ thống.
-2. Phát hiện các chức năng thiếu, chưa hoàn chỉnh, bị lỗi hoặc thiếu an toàn.
-3. Xây dựng implementation plan.
-4. Cập nhật feature matrix.
-5. Trực tiếp triển khai từng phase.
-6. Tích hợp các chức năng với UI thật.
-7. Kiểm thử liên tục.
-8. Sửa toàn bộ lỗi được phát hiện.
-9. Tối ưu kiến trúc và performance.
-10. Hoàn thiện tài liệu.
-11. Chuẩn bị production build.
-12. Cung cấp final delivery report.
+1. Identify the actual state of the entire system.
+2. Identify missing, incomplete, broken, or unsafe features.
+3. Create an implementation plan.
+4. Update the feature matrix.
+5. Implement each phase directly.
+6. Integrate the features with the real UI.
+7. Test continuously.
+8. Fix all discovered issues.
+9. Optimize architecture and performance.
+10. Complete the documentation.
+11. Prepare the production build.
+12. Provide the final delivery report.
 
-Không dừng lại sau khi tạo kế hoạch.
+Do not stop after planning.
 
-Không chỉ tập trung vào UI.
+Do not focus exclusively on the UI.
 
-Không chỉ xây dựng prototype.
+Do not build only a prototype.
 
-Không tạo chức năng giả.
+Do not create fake functionality.
 
-Không triển khai các thành phần ngoài phạm vi Extension-only.
+Do not implement components outside the Extension-only scope.
 
-Hãy hoàn thiện Aeglo thành một Browser Extension quản lý mật khẩu và dữ liệu bảo mật chuyên nghiệp, có kiến trúc rõ ràng, ưu tiên bảo mật, giao diện sáng tạo, trải nghiệm sử dụng tốt và khả năng bảo trì lâu dài.
+Complete Aeglo as a professional Browser Extension for password and sensitive-data management, with clear architecture, security as a priority, distinctive design, a good user experience, and long-term maintainability.
 
 **Aeglo — Privacy is golden.**

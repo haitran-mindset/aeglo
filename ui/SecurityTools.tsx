@@ -1,3 +1,4 @@
+import { formatDateTime, type DateDisplayFormat } from "./format-date";
 import { useEffect, useRef, useState } from "react";
 import { Activity, ShieldCheck, ScanLine, CheckCircle2 } from "lucide-react";
 import type { SecurityActivity } from "../core/schema";
@@ -21,8 +22,10 @@ const labels: Record<SecurityActivity["kind"], string> = {
 export function SecurityTools({
   activity,
   refresh,
+  dateFormat = "locale",
 }: {
   activity: SecurityActivity[];
+  dateFormat?: DateDisplayFormat;
   refresh: () => Promise<void>;
 }) {
   const [result, setResult] = useState<{
@@ -86,7 +89,7 @@ export function SecurityTools({
           <p className="success" role="status">
             <CheckCircle2 size={16} /> Authenticated {result.items} items ·
             Revision {result.revision} ·{" "}
-            {new Date(result.checkedAt).toLocaleString()}
+            {formatDateTime(result.checkedAt, dateFormat)}
           </p>
         )}
         {error && (
@@ -120,7 +123,7 @@ export function SecurityTools({
                 <li key={`${entry.at}-${index}`}>
                   <span>{labels[entry.kind]}</span>
                   <time dateTime={new Date(entry.at).toISOString()}>
-                    {new Date(entry.at).toLocaleString()}
+                    {formatDateTime(entry.at, dateFormat)}
                   </time>
                 </li>
               ))}

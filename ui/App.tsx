@@ -1454,6 +1454,7 @@ export function App({ compact }: { compact: boolean }) {
                     </span>
                   </div>
                   <SecurityTools
+                    dateFormat={data.preferences.dateFormat}
                     activity={data.activity ?? []}
                     refresh={refresh}
                   />

@@ -1,3 +1,4 @@
+import { formatDateTime, type DateDisplayFormat } from "./format-date";
 import { useState } from "react";
 import {
   History,
@@ -26,8 +27,10 @@ const labels: Record<ItemVersion["changes"][number], string> = {
 export function ItemTimeline({
   item,
   onRestored,
+  dateFormat = "locale",
 }: {
   item: Item;
+  dateFormat?: DateDisplayFormat;
   onRestored: () => Promise<void>;
 }) {
   const [selected, setSelected] = useState<ItemVersion | null>(null),
@@ -67,11 +70,11 @@ export function ItemTimeline({
                       .join(" · ")}
                   </strong>
                   <time dateTime={new Date(version.at).toISOString()}>
-                    {new Date(version.at).toLocaleString()}
+                    {formatDateTime(version.at, dateFormat)}
                   </time>
                   <small>
                     Previous version:{" "}
-                    {new Date(version.snapshot.updatedAt).toLocaleString()}
+                    {formatDateTime(version.snapshot.updatedAt, dateFormat)}
                   </small>
                   <button
                     type="button"
@@ -96,7 +99,7 @@ export function ItemTimeline({
             </span>
             <div>
               <strong>Item created</strong>
-              <time>{new Date(item.createdAt).toLocaleString()}</time>
+              <time>{formatDateTime(item.createdAt, dateFormat)}</time>
               {!versions.length && (
                 <small>Changes saved from now on will appear here.</small>
               )}
@@ -148,7 +151,7 @@ export function ItemTimeline({
           >
             <p className="muted">
               Restore the content saved on{" "}
-              {new Date(selected.snapshot.updatedAt).toLocaleString()}. The
+              {formatDateTime(selected.snapshot.updatedAt, dateFormat)}. The
               current content will become a saved version. Item identity and
               Trash status will not be changed.
             </p>

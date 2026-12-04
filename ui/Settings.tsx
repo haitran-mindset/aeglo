@@ -1,3 +1,4 @@
+import { formatDateTime } from "./format-date";
 import { TemplateManager } from "./TemplateManager";
 import { AppSelect } from "./AppSelect";
 import { useEffect, useState } from "react";
@@ -238,7 +239,7 @@ export function Settings({
                 });
               }}
             >
-              <option value="locale">Browser locale</option>
+              <option value="locale">English (local time)</option>
               <option value="iso">ISO 8601</option>
             </AppSelect>
           </label>
@@ -514,9 +515,10 @@ export function Settings({
             <p>Last backup requested</p>
             <p>
               {data.preferences.lastBackupRequestedAt
-                ? new Date(
+                ? formatDateTime(
                     data.preferences.lastBackupRequestedAt,
-                  ).toLocaleString()
+                    data.preferences.dateFormat,
+                  )
                 : "No backup requested yet"}
             </p>
             <button className="primary" onClick={() => onData("backup")}>

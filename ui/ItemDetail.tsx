@@ -1,3 +1,4 @@
+import { formatDateTime, formatCalendarDate } from "./format-date";
 import { ItemTimeline } from "./ItemTimeline";
 import { DAY, TRASH_DAYS } from "../core/item-lifecycle";
 import { FillButton } from "./FillButton";
@@ -46,10 +47,7 @@ export function ItemDetail({
   onBack: () => void;
   onFill?: (kind: "login" | "otp" | "personal") => Promise<void>;
 }) {
-  const formatDate = (time: number) =>
-    dateFormat === "iso"
-      ? new Date(time).toISOString()
-      : new Date(time).toLocaleString();
+  const formatDate = (time: number) => formatDateTime(time, dateFormat);
   const [otp, setOtp] = useState<{
     code: string;
     remaining: number;
@@ -118,7 +116,7 @@ export function ItemDetail({
       {item.status !== "active" && (
         <p className="info-box">
           {item.status === "trash"
-            ? `In Trash. Scheduled for cleanup on ${new Date((item.trashedAt ?? item.updatedAt) + TRASH_DAYS * DAY).toLocaleDateString()}. Restore it before then to keep it.`
+            ? `In Trash. Scheduled for cleanup on ${formatCalendarDate((item.trashedAt ?? item.updatedAt) + TRASH_DAYS * DAY, dateFormat)}. Restore it before then to keep it.`
             : "This item is archived."}
         </p>
       )}
@@ -285,7 +283,12 @@ export function ItemDetail({
           )}
         </div>
       </details>
-      <ItemTimeline key={item.id} item={item} onRestored={onRestored} />
+      <ItemTimeline
+        key={item.id}
+        item={item}
+        dateFormat={dateFormat}
+        onRestored={onRestored}
+      />
       <div className="detail-actions">
         <button className="text-button" onClick={() => onAction("duplicate")}>
           <CopyPlus size={16} />

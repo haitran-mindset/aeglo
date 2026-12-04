@@ -1,131 +1,139 @@
-# Aeglo — Báo cáo bàn giao 0.2.0
+# Aeglo — Delivery Report 0.2.0
 
-Ngày 03/12/2026. Theo yêu cầu mới, loại phần triển khai đa ngôn ngữ khỏi phạm vi; giao diện dùng English. Không thêm i18n hoặc locale switcher.
+December 3, 2026. As requested, multilingual implementation is excluded from scope; the UI uses English. No i18n framework or locale switcher is added.
 
-## Những phần đã triển khai tiếp
+## Additional implementation
 
-- Import CSV nghiêm ngặt, giới hạn kích thước/số dòng, từ chối UTF-8 hỏng; hỗ trợ header vendor và mapping. Bitwarden JSON nhận login/note/card/identity, custom fields, folder/tag và thời gian nguồn; preview nêu dữ liệu không hỗ trợ. Linked fields giữ ID tham chiếu, không giả lập giá trị động. KDBX/1PUX vẫn ngoài định dạng được hỗ trợ.
-- Bảo toàn dữ liệu khi quota/write/transaction/rewrap/restore thất bại; kiểm tra revision và wrapped key trước ghi/xóa, tránh phiên cũ ghi đè sau đổi master password. Giữ format mã hóa và schema v1.
-- Autofill gắn với document ID do browser cấp sau probe không chứa secret; kiểm tra lại tab/origin/session. Từ chối trường ẩn/offscreen/mơ hồ; kiểm thử React, SPA, username-only, open Shadow DOM và iframe khác origin.
-- Chặn response nhạy cảm trả muộn sau khóa phiên; xóa capture tạm khi thu hồi quyền/tắt autosave/ignore site. Cấp quyền thật qua hộp thoại native vẫn cần kiểm tra thủ công.
-- Sửa chọn Vault sau xóa, trạng thái import bất đồng bộ và thông báo thu hồi quyền. Bổ sung nhãn truy cập và semantic main. Vault/security list phân trang 100 dòng; search/bulk vẫn áp dụng toàn bộ kết quả.
-- Thêm test UI cho tám editor, đổi master password, nhiều Vault/move/delete, import/export, ba restore mode, preference qua browser restart và bulk qua nhiều trang.
-- Thêm benchmark và CI manual cho Ubuntu/Windows/macOS với Chromium/Chrome/Edge tùy chọn. Chưa upload source hoặc chạy workflow từ xa.
+- Strict CSV import with size/row limits, malformed UTF-8 rejection, vendor headers, and field mapping. Bitwarden JSON accepts login/note/card/identity records, custom fields, folders/tags, and source timestamps; previews identify unsupported data. Linked fields retain reference IDs without simulating dynamic values. KDBX/1PUX remain unsupported.
+- Data is preserved on quota/write/transaction/rewrap/restore failure. Revision and wrapped-key checks prevent stale sessions from overwriting data after a master-password change. Encryption format and schema remain v1.
+- Autofill is bound to a browser-issued document ID after a secret-free probe, with tab/origin/session rechecks. Hidden/offscreen/ambiguous fields are refused; tests cover React, SPA, username-only flows, open Shadow DOM, and cross-origin iframes.
+- Late sensitive responses after session lock are rejected. Temporary captures are cleared on permission revocation, autosave disablement, or ignored sites. Actual native permission dialogs still require manual verification.
+- Fixed vault selection after deletion, asynchronous import state, and permission-revocation errors. Added accessible labels and semantic main content. Vault/security lists paginate at 100 rows; search and bulk operations still cover all matching results.
+- Added UI tests for eight editors, master-password changes, multiple vaults/move/delete, import/export, three restore modes, preferences across browser restarts, and bulk operations across pages.
+- Added a benchmark and manually triggered CI for Ubuntu/Windows/macOS with selectable Chromium/Chrome/Edge. Source had not been uploaded and remote workflows had not been run at this stage.
 
-## Bằng chứng kiểm tra
+## Verification evidence
 
-- TypeScript, ESLint và project source formatting: đạt.
-- Vitest: **79/79 test**, sáu file; gồm crypto, RFC 6238, import, storage faults, transport và document-bound fill.
-- Kết quả E2E và phiên bản trình duyệt thực tế: [BROWSER_RESULTS.json](BROWSER_RESULTS.json). Mỗi channel chạy 30 scenario bằng profile tạm và dữ liệu tổng hợp trên macOS arm64.
-- Production build, manifest/bundle check và ZIP inspection: đạt; 23 file, 1.419.523 byte unpacked, ZIP khoảng 556 KiB. Không đóng gói test source/credential.
-- Full dependency audit tại lần kiểm tra cuối: **0 advisory** ở mọi mức. Đây không phải kiểm toán provenance/malware.
-- Benchmark 10.000 item: create 251 ms, unlock 348 ms, mutation 109 ms, audit 11 ms; ciphertext 4.743.011 byte. Đây là một lượt synthetic trên Node/macOS arm64, không chứng nhận thiết bị yếu hoặc hiệu năng browser. Xem [PERFORMANCE_RESULTS.json](PERFORMANCE_RESULTS.json).
-- Review mã nội bộ bổ sung đã sửa việc mất linked-field ID; lượt rà soát cuối không phát hiện P1/P2 mới trong phạm vi thay đổi. Không thay thế security review độc lập.
+- TypeScript, ESLint, and project source formatting: passed.
+- Vitest: **79/79 tests**, six files, covering crypto, RFC 6238, import, storage faults, transport, and document-bound fill.
+- Actual E2E results and browser versions: [BROWSER_RESULTS.json](BROWSER_RESULTS.json). Each channel ran 30 scenarios using temporary profiles and synthetic data on macOS arm64.
+- Production build, manifest/bundle checks, and ZIP inspection: passed; 23 files, 1,419,523 unpacked bytes, ZIP approximately 556 KiB. Test source/credentials are not packaged.
+- Full dependency audit at the last check: **0 advisories** at all severities. This is not a provenance or malware audit.
+- 10,000-item benchmark: create 251 ms, unlock 348 ms, mutation 109 ms, audit 11 ms; ciphertext 4,743,011 bytes. This is one synthetic Node/macOS arm64 run, not certification of low-end devices or browser performance. See [PERFORMANCE_RESULTS.json](PERFORMANCE_RESULTS.json).
+- Additional internal code review fixed lost linked-field IDs; the final review found no new P1/P2 issues within the change scope. This does not replace independent security review.
 
-## Artifact và cài đặt
+## Artifact and installation
 
 ZIP: `.output/aeglo-0.2.0-chrome.zip`.
 
 SHA-256: `3250a8d3e5e3c43aa7fb7c619b46f0144bf8185667cdafcaac151fed6e6914bf`.
 
-Mở `chrome://extensions`, bật Developer mode, chọn Load unpacked và thư mục `.output/chrome-mv3`. Hướng dẫn chi tiết ở README và USER_GUIDE.md.
+Open `chrome://extensions`, enable Developer mode, choose Load unpacked, and select `.output/chrome-mv3`. See README and USER_GUIDE.md for details.
 
-## Giới hạn và điều kiện phát hành
+## Limitations and release gates
 
-Các phần có thể triển khai/kiểm tra cục bộ trong đợt này đã thực hiện. **Chưa duyệt public release**: còn review bảo mật độc lập, Windows/Linux/Edge/Brave thực tế, real-site và export vendor thật, native permission consent/revocation, full screen-reader/WCAG, low-memory/physical disk failure và quyết định license/publisher/privacy URL của chủ dự án. CI được chuẩn bị không đồng nghĩa các nền tảng đó đã pass.
+Locally implementable/verifiable work for this iteration was completed. **Public release was not approved at this stage**: independent security review, actual Windows/Linux/Edge/Brave testing, real-site and actual vendor-export testing, native permission consent/revocation, full screen-reader/WCAG audit, low-memory/physical-disk failure checks, and owner decisions on license/publisher/privacy URL remained. Prepared CI does not establish that those platforms passed.
 
-Passkeys, closed Shadow DOM/cross-origin iframe filling, lịch sử secret, clipboard auto-clear và container KDBX/1PUX không được quảng bá là hỗ trợ. Những khả năng nền tảng chưa có giải pháp được kiểm chứng không được thay bằng placeholder hoặc bypass bảo mật. Không có schema lịch sử để chạy migration nâng cấp.
+At this stage, Passkeys, closed Shadow DOM/cross-origin iframe filling, secret history, clipboard auto-clearing, and KDBX/1PUX containers were not advertised as supported. Unverified platform capabilities were not replaced with placeholders or security bypasses. No history schema existed for an upgrade migration.
 
-Không commit, push, khởi tạo Git hay publish. Không dùng dữ liệu người dùng thật trong test. Danh sách đầy đủ: [FEATURE_MATRIX.md](FEATURE_MATRIX.md), [TESTING.md](TESTING.md), [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+At this stage, no commit, push, Git initialization, or publishing had been performed. Tests used no real user data. Full lists: [FEATURE_MATRIX.md](FEATURE_MATRIX.md), [TESTING.md](TESTING.md), [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
 
-## Cập nhật form và selectors
+## Form and selector update
 
-Các select trong editor, Settings, import/restore, filter/sort và chọn Vault đã chuyển sang shadcn/Radix. Form gọn với URL từng dòng, nút Add another website, phần TOTP/Custom fields/Notes/Organization thu gọn, nút QR riêng, folder selector/tạo folder, tag chips và favorite star. Phần đã có dữ liệu tự mở khi edit; đóng phần không xóa dữ liệu. Test mới xác minh ở popup 400×600, keyboard/Escape focus, dropdown bounds và lưu/mở lại dữ liệu.
+Selects in the editor, Settings, import/restore, filters/sorting, and vault selection now use shadcn/Radix. Compact forms provide separate URL rows, Add another website, collapsible TOTP/Custom fields/Notes/Organization sections, a dedicated QR button, folder selection/creation, tag chips, and a favorite star. Populated sections open automatically when editing; collapsing them preserves data. New tests verify the 400×600 popup, keyboard/Escape focus return, dropdown bounds, and persistence on reopening.
 
-Ảnh mới: [compact editor](screenshots/compact-editor.png), [dropdown](screenshots/compact-dropdown.png). Các dependency UI mới: radix-ui, cn và class-variance-authority; inventory/license notices đã được tạo lại. Chrome stable và Chromium đều đạt 23/23 E2E, không skip.
+New screenshots: [compact editor](screenshots/compact-editor.png), [dropdown](screenshots/compact-dropdown.png). New UI dependencies: radix-ui, cn, and class-variance-authority; inventory/license notices were regenerated. Chrome stable and Chromium both passed 23/23 E2E, with none skipped.
 
-## Header và scrollbar
+## Header and scrollbar
 
-Header cố định khi cuộn trong popup/dashboard, cụm logo/tên Vault/chuyển Vault gọn hơn, các nút Search/Open full vault/Lock có nền và viền đồng bộ theme. Scrollbar mảnh, bo tròn, màu theo theme cho các vùng cuộn. Đã sửa flex sizing popup để sticky không bị giới hạn trong khung 600px. Bộ E2E Chromium mới nhất đạt 24/24, gồm cuộn sâu ở hai theme và xác minh Search/Switch/Lock.
+The header remains visible when scrolling popup/dashboard. Logo/vault-name/switch controls are more compact; Search/Open full vault/Lock buttons use theme-matched surfaces and borders. Scrollbars are thin, rounded, and themed. Fixed popup flex sizing so sticky positioning is not constrained to a 600px box. The latest Chromium suite at this stage passed 24/24, including deep scrolling in both themes and Search/Switch/Lock verification.
 
 Chrome stable: dedicated header-scroll scenario passed (1/1) in popup/dashboard and both themes. Screenshots: `screenshots/header-popup-light.png`, `screenshots/header-popup-dark.png`.
 
-## Detail, action menu, footer và autofill
+## Detail, action menu, footer and autofill
 
-Detail mới có identity card, nhóm thông tin, các nút copy/reveal, metadata thu gọn và vùng autofill hiển thị website đích. Mỗi dòng item có menu shadcn Edit/Delete; Trash dùng Delete forever và modal xác nhận. Footer cong ôm nút + theo ảnh mẫu; padding/scroll detail được điều chỉnh để không che action cuối. Autofill có nút riêng, website context và marker shield không chứa secret trên trang.
+Redesigned details include an identity card, grouped information, copy/reveal buttons, collapsible metadata, and an autofill area identifying the target website. Each item row has a shadcn Edit/Delete menu; Trash provides Delete forever and a confirmation modal. The curved footer cradles the + button from the reference; detail padding/scrolling keeps the last action accessible. Autofill has a dedicated button, website context, and a secret-free shield marker on the page.
 
-Core 79/79; full E2E 26/26 trên Chromium và Chrome stable; build/bundle, typecheck, lint, formatting và ZIP integrity đạt. Ảnh: `screenshots/item-detail-popup.png`, `screenshots/item-detail-popup-dark.png`, `screenshots/autofill-list.png`, `screenshots/autofill-detail.png`, `screenshots/item-actions.png`.
+Core 79/79; full E2E 26/26 on Chromium and Chrome stable; build/bundle, typecheck, lint, formatting, and ZIP integrity passed. Screenshots: `screenshots/item-detail-popup.png`, `screenshots/item-detail-popup-dark.png`, `screenshots/autofill-list.png`, `screenshots/autofill-detail.png`, `screenshots/item-actions.png`.
 
-## Tách vùng cuộn khỏi header/footer
+## Separate scrolling content from the header/footer
 
-Thay cách cuộn root/sticky trước đó bằng layout ba phần: header, `.workspace-content` cuộn độc lập, footer. Root/window không cuộn khi Vault mở; scrollbar chỉ nằm trong vùng giữa, màu vàng trầm theo theme. Detail giữ vùng cuộn riêng. Select bỏ border, dùng shadow và focus ring. Hai cung bên footer được hạ thấp; vùng lõm giữa vẫn ôm nút +. Cả Chromium và Chrome stable đạt 26/26 E2E; typecheck, lint, formatting, build/bundle và ZIP integrity đạt.
+Replaced root/sticky scrolling with three independent regions: header, scrolling `.workspace-content`, and footer. The root/window does not scroll while a vault is open; only the middle pane has a muted gold themed scrollbar. Details keep their own scroll pane. Selects use shadows/focus rings without borders. Footer side arcs are lower while the center still cradles the + button. Chromium and Chrome stable both passed 26/26 E2E; typecheck, lint, formatting, build/bundle, and ZIP integrity passed.
 
-## Tinh chỉnh footer, action menu và form
+## Footer, action menu and form refinements
 
-Bỏ vạch active ở footer, hạ hàng menu, giữ aria-current và focus indicator trung tính khi dùng bàn phím. Dropdown Menu của item đã bỏ border riêng, không chỉ Select. Count của danh sách dùng badge vàng rõ hơn. Form tạo item có input đồng bộ và custom fields thành các khối hai hàng: name/type/remove trên, value dưới, với label và validation giữ nguyên. Cả Chromium và Chrome stable đạt 26/26 E2E; typecheck, lint, formatting, build/bundle và ZIP integrity đạt. Ảnh mới: `screenshots/create-card-fields.png`, `screenshots/item-actions.png`.
+Removed the footer active underline and lowered navigation, preserving aria-current and a neutral keyboard focus indicator. Item DropdownMenu borders were removed separately from Select. List counts use clearer gold badges. Item forms have consistent inputs and two-row custom-field blocks: name/type/remove above, value below, preserving labels and validation. Chromium and Chrome stable both passed 26/26 E2E; typecheck, lint, formatting, build/bundle, and ZIP integrity passed. New screenshots: `screenshots/create-card-fields.png`, `screenshots/item-actions.png`.
 
-## Copy, Generator, Security và thanh master password
+## Copy, Generator, Security and master-password meter
 
-Toàn bộ nút copy dùng chung CopyButton: Check khoảng 2 giây rồi trở lại Copy, không hiện text thành công; có xử lý lỗi, hủy timer và bỏ kết quả async cũ khi unmount/đổi value. Screen reader vẫn có thông báo ẩn. Generator có thẻ kết quả và bộ chọn ba chế độ shadcn; autofill không bị nhầm thành copy. Security có tổng quan và counts thật theo severity. Người dùng đã xác nhận thanh master password chia nấc; triển khai 5 nấc hướng dẫn chiều dài, không giả định entropy.
+All copy actions use CopyButton: Check for approximately two seconds, then Copy again, without visible success text. Errors, timer cleanup, and stale async results on unmount/value changes are handled; screen readers retain a hidden announcement. Generator has a result card and a shadcn three-mode selector; autofill is distinct from copying. Security shows real counts by severity. The user confirmed a segmented master-password meter: five length-guidance steps, without claiming entropy.
 
-Core 79/79, full E2E 29/29 trên cả Chromium và Chrome stable, không skip/flaky; typecheck, lint, format, build/bundle và ZIP integrity đạt. Ảnh: `screenshots/generator-redesign.png`, `screenshots/security-redesign.png`, `screenshots/master-password-segments.png`.
+Core 79/79 and full E2E 29/29 on both Chromium and Chrome stable, zero skipped/flaky; typecheck, lint, format, build/bundle, and ZIP integrity passed. Screenshots: `screenshots/generator-redesign.png`, `screenshots/security-redesign.png`, `screenshots/master-password-segments.png`.
 
-## Favorites và hiển thị danh sách
+## Favorites and list presentation
 
-Popup có All items/Favorites ngay trên danh sách, kèm số item đang gắn sao. Title lớn/đậm hơn, dòng phụ chỉ hiển thị loại item; username vẫn giữ trong detail và tìm kiếm. Empty state Favorites hướng dẫn gắn sao. Test kiểm tra star/unstar, count, lọc, mở lại và không lộ username trong danh sách. 30/30 E2E đạt trên Chromium và Chrome stable; typecheck, lint, formatting, build/bundle và ZIP integrity đạt. Ảnh: `screenshots/favorites-popup.png`.
+Popup All items/Favorites shortcuts include a starred-item count. Titles are larger/bolder; subtitles show only item types, while usernames remain in details and search. The Favorites empty state explains starring. Tests cover star/unstar, counts, filtering, reopening, and usernames staying out of list rows. Chromium and Chrome stable passed 30/30 E2E; typecheck, lint, formatting, build/bundle, and ZIP integrity passed. Screenshot: `screenshots/favorites-popup.png`.
 
-## Autofill — chỉ mục ưu tiên 1, 2 và 4
+## Autofill — priorities 1, 2 and 4 only
 
-Popup trên website HTTPS ưu tiên login active khớp chính xác origin, có All items và trạng thái không có kết quả, username vẫn ẩn. Nút Enable Aeglo on this site quản lý quyền/đăng ký script; không sửa tùy chọn autosave. Manage autosave mở Settings. FillButton dùng chung hiển thị pending/disabled, Check + Filled khoảng 2 giây rồi trở lại, hoặc lỗi cụ thể. Login, OTP, card/identity đã xác nhận và mật khẩu Generator đều có phản hồi; không tự submit. Khi đổi tab/origin, hộp thoại chia sẻ cũ được đóng.
+On HTTPS sites the popup prioritizes exact-origin active logins, with All items and an empty state; usernames stay hidden. Enable Aeglo on this site manages permissions/script registration without changing autosave. Manage autosave opens Settings. Shared FillButton handles pending/disabled, Check + Filled for approximately two seconds, reset, and specific errors. Login, OTP, confirmed card/identity, and generated-password fills provide feedback without submitting. Changing tab/origin dismisses the stale sharing dialog.
 
-Không khôi phục dropdown iframe, protocol mới, phím chọn tài khoản hoặc ngữ cảnh launch từ đợt đã hủy. Manifest/CSP, message schema và core autofill guards được giữ nguyên. Core 79/79; Chromium full suite 33 đạt rồi test bổ sung và final-focused 4/4 đạt; Chrome full suite 34/34 và final-focused 4/4 đạt sau guard UI cuối. Typecheck/lint/format/build/bundle/ZIP integrity đạt. Kết quả đầy đủ trong BROWSER_RESULTS.json. Ảnh: `screenshots/autofill-matches.png`, `screenshots/autofill-success.png`, `screenshots/autofill-error.png`.
+This iteration did not restore the cancelled iframe dropdown, new protocol, keyboard account selection, or launch context. Manifest/CSP, message schema, and core guards were unchanged. Core 79/79; Chromium full 33 passed, followed by an added test and final-focused 4/4; Chrome full 34/34 and final-focused 4/4 passed after the last UI guard. Typecheck/lint/format/build/bundle/ZIP integrity passed. Exact results: BROWSER_RESULTS.json. Screenshots: `screenshots/autofill-matches.png`, `screenshots/autofill-success.png`, `screenshots/autofill-error.png`.
 
 ## Advanced autofill — manual ID/name mapping
 
-Đã thêm Advanced autofill cho Login: chọn origin HTTPS từ Website URLs, cấu hình Username/Password bằng ID hoặc Name, hoặc giữ Automatic cho trường còn lại. Test mapping chỉ highlight trong khoảng 2.5 giây, không gửi credentials hay thay đổi input. Rule sai, trùng, input ẩn/readonly/sai loại, khác form hoặc scan vượt giới hạn đều bị từ chối trước khi fill. Mapping được lưu trong encrypted snapshot và giữ qua Aeglo JSON/backup; CSV không giữ mapping. Không thêm direct input picker hay khôi phục inline dropdown đã hủy.
+Added Advanced autofill for Login: select an HTTPS origin from Website URLs, configure Username/Password by ID or Name, or leave the counterpart Automatic. Test mapping highlights for approximately 2.5 seconds without credentials or input changes. Invalid/duplicate/hidden/readonly/wrong-type/cross-form targets or truncated scans are refused before filling. Mappings remain encrypted and survive Aeglo JSON/backup; CSV does not preserve them. No direct input picker or previously cancelled inline dropdown was added in this iteration.
 
-Các phần thay đổi: schema/messages/autofill/browser-fill/background, ItemEditor và AutofillMappings mới, styles, core/E2E tests. Review không phát hiện lỗi P1/P2 cụ thể. 87/87 core tests; full 38/38 E2E trên Chromium và Chrome stable, zero skipped/flaky. TypeScript, ESLint, formatting, build/bundle và ZIP integrity đạt. Fixture UI tắt host OS-idle locking; production defaults giữ nguyên, native idle vẫn thuộc manual release gate.
+Changed schema/messages/autofill/browser-fill/background, ItemEditor, new AutofillMappings, styles, and core/E2E tests. Review found no concrete P1/P2. Core 87/87; full 38/38 E2E on Chromium and Chrome stable, zero skipped/flaky. TypeScript, ESLint, formatting, build/bundle, and ZIP integrity passed. UI fixtures disable host OS-idle locking; production defaults are unchanged and native idle remains a manual gate.
 
-Ảnh: `screenshots/advanced-autofill-mapping.png`. Gói `.output/aeglo-0.2.0-chrome.zip`: 571816 bytes; tổng kích thước giải nén 1429163 bytes. SHA-256: `695e0027f3b226f28d0779a7261dfa3fe29fdc4608d22e7003bba0089b9cd1a8`. Hướng dẫn: USER_GUIDE.md, mục Advanced autofill. Kết quả browser hiện tại: BROWSER_RESULTS.json.
+Screenshot: `screenshots/advanced-autofill-mapping.png`. Package `.output/aeglo-0.2.0-chrome.zip`: 571816 bytes; unpacked 1429163 bytes. SHA-256: `695e0027f3b226f28d0779a7261dfa3fe29fdc4608d22e7003bba0089b9cd1a8`. Instructions: USER_GUIDE.md, Advanced autofill. Browser results: BROWSER_RESULTS.json.
 
-## Settings và chọn file — 2026-12-04
+## Settings and file selection — 2026-12-04
 
-Settings có summary vault, nhóm cài đặt kèm icon/mô tả, công tắc checkbox giữ nguyên ngữ nghĩa và select hiện có. Dashboard hai cột, popup một cột; hỗ trợ theme sáng/tối. FilePicker dùng chung cho Import, Restore và TOTP QR, nút chọn file bằng bàn phím, tên file rút gọn, hint định dạng, trạng thái đang đọc và chọn lại cùng file. Input file ẩn bằng hidden để CSS input chung không gây tràn ngang. Không đổi core, schema hay dependencies.
+Settings includes a vault summary, icon/description groups, native-checkbox switches preserving semantics, and existing selects. Dashboard uses two columns, popup one, with light/dark themes. Shared FilePicker covers Import, Restore, and TOTP QR: keyboard operation, truncated filenames, format hints, reading state, and same-file retry. The native file input uses hidden so global input CSS cannot cause horizontal overflow. No core, schema, or dependency changes.
 
-Thay đổi tại ui/Settings.tsx, ui/FilePicker.tsx, ui/DataManager.tsx, ui/ItemEditor.tsx, ui/styles.css; test mới tests/e2e/settings-design.spec.ts. 16/16 E2E liên quan đạt trên Chromium: Settings, Import/Restore/export, QR, CRUD và regression liên quan. Typecheck, ESLint, formatting, build/bundle và ZIP integrity đạt. Không chạy lại toàn bộ suite hoặc Chrome stable trong đợt UI này. Review tĩnh không phát hiện P1/P2.
+Changed ui/Settings.tsx, ui/FilePicker.tsx, ui/DataManager.tsx, ui/ItemEditor.tsx, ui/styles.css; added tests/e2e/settings-design.spec.ts. Chromium passed 16/16 relevant E2E for Settings, Import/Restore/export, QR, CRUD, and related regression. Typecheck, ESLint, formatting, build/bundle, and ZIP integrity passed. Full suite/Chrome stable were not rerun in this UI iteration. Static review found no P1/P2.
 
-Ảnh: screenshots/settings-popup-light.png, settings-popup-dark.png, settings-dashboard-light.png, settings-dashboard-dark.png và file-picker-import.png. ZIP mới .output/aeglo-0.2.0-chrome.zip: 573811 bytes, SHA-256 fed9cd71920a7fd1a000c57387c9fce36d6000ba91f9c0a0d7fd6adfb9b86921; thay thế artifact của các đợt trước.
+Screenshots: screenshots/settings-popup-light.png, settings-popup-dark.png, settings-dashboard-light.png, settings-dashboard-dark.png, and file-picker-import.png. New ZIP .output/aeglo-0.2.0-chrome.zip: 573811 bytes, SHA-256 fed9cd71920a7fd1a000c57387c9fce36d6000ba91f9c0a0d7fd6adfb9b86921; supersedes earlier artifacts.
 
 ## Vault expansion — 2026-12-04
 
-Settings theo cấu trúc ảnh tham khảo: section heading, action rows có mô tả, Data & Backup summary và Back up now. Inline Autofill dùng iframe extension riêng, menu tối đa 8 tài khoản, Alt+ArrowDown/Up/Down/Home/End/Enter/Escape; context gắn tab/origin/document/session và hết hạn sau hai phút. Chỉ titles/IDs vào iframe; password chỉ đi qua guarded injection sau lựa chọn. Menu ẩn/che, context cũ và session khóa không được fill. OTP/new-password giữ popup workflow.
+Settings follows the reference: section headings, descriptive action rows, Data & Backup summary, and Back up now. Inline Autofill uses an extension iframe with up to eight accounts and Alt+ArrowDown/Up/Down/Home/End/Enter/Escape. Context binds tab/origin/document/session and expires after two minutes. Only titles/IDs reach the iframe; passwords enter guarded injection only after selection. Hidden/obscured menus, stale contexts, and locked sessions cannot fill. OTP/new-password fields retain popup workflows.
 
-Browser Side Panel dùng private entrypoint và mở từ Settings. Xóa item vĩnh viễn kiểm tra master password ở background; Developer view/edit/quick-copy xác minh lại cho từng view. Export/change giữ verification hiện có. Security Activity có tối đa 200 enum/timestamp, mã hóa trong vault, không ghi secrets, titles, URLs hay usernames; không phải audit log bất biến. Integrity Check xác thực ciphertext đã lưu và schema của active vault, không tự sửa hay phát hiện rollback sang backup cũ hợp lệ.
+Browser Side Panel uses a private entrypoint opened from Settings. Permanent deletion checks the master password in background; Developer view/edit/quick-copy reverifies each view. Export/change retain verification. Security Activity stores up to 200 encrypted enum/timestamp entries without secrets, titles, URLs, or usernames; it is not immutable. Integrity Check authenticates stored ciphertext and the active vault schema, without repair or detection of rollback to an older valid backup.
 
-Developer Vault có sáu template (API Key, Access Token, Database Credentials, Environment Variables, JSON Secrets, Recovery Codes), Project/Environment filters, expiry labels, nút tạo trực tiếp và copy có xác minh. Fields cũ được giữ khi đổi template. Không thêm dependency, shell execution, cloud sync hoặc quản lý provider.
+Developer Vault includes six templates (API Key, Access Token, Database Credentials, Environment Variables, JSON Secrets, Recovery Codes), Project/Environment filters, expiry labels, direct creation, and verified copying. Switching templates preserves previous fields. No dependencies, shell execution, cloud sync, or provider management were added.
 
-97/97 core tests (9 files), full 44/44 E2E trên Chromium và Chrome stable đạt. Sau tinh chỉnh riêng UI Developer cuối, 5/5 scenario mở rộng đạt lại trên cả hai browser. Type/lint/format/build/bundle/ZIP integrity đạt. Review tĩnh không phát hiện P1/P2 cụ thể. Một lượt Chrome trước đó gặp race giữa WXT zip rebuild và fixture copy; chạy lại riêng sau đóng gói đạt đầy đủ, không thêm retry. Native Side Panel chrome/open gesture, native permissions và OS-idle vẫn là manual gate. Developer verification là bước xác minh người dùng bên trong trusted UI đã unlock, không phải encryption boundary riêng.
+Core 97/97 in nine files; full 44/44 E2E on Chromium and Chrome stable passed. After the final scoped Developer UI refinement, five expansion scenarios passed again on both channels. Type/lint/format/build/bundle/ZIP integrity passed. Static review found no concrete P1/P2. An earlier Chrome run hit a WXT ZIP rebuild/fixture-copy race; a separate rerun after packaging passed fully without adding retries. Native Side Panel chrome/open gestures, native permissions, and OS idle remain manual gates. Developer verification is a user-verification step inside an already unlocked trusted UI, not a separate encryption boundary.
 
-Files chính: core/{schema,crypto,database,vault-service,messages,developer,inline-background,inline-controller,autofill,browser-fill}; entrypoints/{background,capture.content,inline,sidepanel}; UI Settings, SecurityTools, VerifyDeveloper, DeveloperFields/Filters/QuickCopy, App/ItemEditor/FilePicker và styles; config/check-bundle và focused tests. Ảnh: data-backup-reference.png, developer-vault.png, security-integrity-activity.png, browser-sidepanel.png, inline-autofill-menu.png trong docs/screenshots.
+Main files: core/{schema,crypto,database,vault-service,messages,developer,inline-background,inline-controller,autofill,browser-fill}; entrypoints/{background,capture.content,inline,sidepanel}; Settings, SecurityTools, VerifyDeveloper, DeveloperFields/Filters/QuickCopy, App/ItemEditor/FilePicker, styles, config/check-bundle, and focused tests. Screenshots in docs/screenshots: data-backup-reference.png, developer-vault.png, security-integrity-activity.png, browser-sidepanel.png, inline-autofill-menu.png.
 
-Artifact mới: `.output/aeglo-0.2.0-chrome.zip`, 584548 bytes; giải nén 1470407 bytes. SHA-256 `41e2707aa8bb0401878d1d498ae590aade5a4109342747a93b23ad99039ed845`. Thay thế checksum của các artifact trước; không publish/commit. Hướng dẫn: USER_GUIDE.md; bằng chứng: BROWSER_RESULTS.json.
+New artifact: `.output/aeglo-0.2.0-chrome.zip`, 584548 bytes; unpacked 1470407 bytes. SHA-256 `41e2707aa8bb0401878d1d498ae590aade5a4109342747a93b23ad99039ed845`. Supersedes earlier artifact checksums; no publishing/commit at this stage. Instructions: USER_GUIDE.md; evidence: BROWSER_RESULTS.json.
 
 ## Item lifecycle — 2026-12-04
 
-Đã bỏ riêng Developer khỏi hàng shortcut popup; sidebar/category filter giữ nguyên. Vault Timeline lưu snapshot phiên bản không lồng nhau trong encrypted item, mô tả loại thay đổi/thời gian, không render secrets cũ trong danh sách. Restore version xác minh master password, giữ ID/createdAt/lifecycle hiện tại và lưu nội dung hiện tại thành phiên bản trước khi thay thế. Last-used-only không tạo phiên bản. Mặc định 10 phiên bản/90 ngày; Settings có 5/10/20 và 30/90/180 ngày. Không khôi phục được các thay đổi trước khi có feature.
+Removed only the popup Developer shortcut; sidebar/category access remains. Vault Timeline keeps nonrecursive version snapshots inside encrypted items, describing change types/times without rendering old secrets in lists. Restore version verifies the master password, preserves ID/createdAt/current lifecycle, and snapshots current content before replacement. Last-used-only updates create no version. Defaults: 10 versions/90 days; Settings offers 5/10/20 and 30/90/180 days. Changes predating this feature cannot be recovered.
 
-Custom Item Templates lưu cấu trúc tên/loại trường mã hóa; tạo/sửa/xóa trong Settings, áp dụng khi tạo Custom secret. Không lưu default secret values; áp dụng giữ giá trị đã nhập; sửa/xóa definition không tự đổi instances. Backup/move giữ version/definition; merge xử lý trùng template ID/name. JSON item export giữ history/instance fields, không giữ vault-wide definitions; CSV không giữ history/templates. JSON plaintext export đã được cảnh báo bao gồm secrets cũ.
+Custom Item Templates store encrypted field names/types, with Settings CRUD and selection when creating a Custom secret. No default secret values; applying keeps entered values, and editing/deleting definitions does not change instances automatically. Backup/move preserve versions/definitions; merge handles template ID/name collisions. JSON item export retains history/instance fields, not vault-wide definitions; CSV retains neither history nor templates. Plaintext JSON warnings include old secrets.
 
-Trash có mốc backend-owned, không gia hạn khi favorite/edit/repeated Trash. Restore trong 30 ngày hoặc Delete permanently có verification. Sau 30 ngày, cleanup chạy khi unlock/đang unlocked qua serialized alarm queue/writes; xóa kèm history. Legacy Trash dùng updatedAt ban đầu. Data vẫn mã hóa; locked vault chờ unlock; old backups/journals/media không bị xóa bởi logical delete. Ghi lỗi không tự bỏ state cũ.
+Trash uses a backend-owned timestamp, unchanged by favorite/edit/repeated Trash actions. Restore within 30 days or verified Delete permanently. At 30 days, cleanup runs on unlock/while unlocked through serialized alarm maintenance/writes, removing history too. Legacy Trash uses original updatedAt. Data stays encrypted; locked vaults wait for unlock. Logical deletion does not erase old backups/journals/media. Write failures do not discard prior in-memory state.
 
-Files chính: core/schema.ts, item-lifecycle.ts, vault-service.ts, messages.ts; background maintenance/actions; ItemTimeline, TemplateManager, ItemEditor, ItemDetail, Settings, App, DataManager, styles; lifecycle tests và cập nhật test truy cập Developer qua filter. Không thêm dependency hay thay cryptographic envelope/IndexedDB version. Read-only review không phát hiện P1/P2 cụ thể.
+Main files: core/schema.ts, item-lifecycle.ts, vault-service.ts, messages.ts; background maintenance/actions; ItemTimeline, TemplateManager, ItemEditor, ItemDetail, Settings, App, DataManager, styles; lifecycle tests and Developer-filter access tests. No dependencies or cryptographic envelope/IndexedDB version changes. Read-only review found no concrete P1/P2.
 
-105/105 core tests (10 files), full 47/47 E2E trên cả Chromium và Chrome stable, zero skipped/flaky/global errors. Type/lint/format/build/bundle/ZIP integrity đạt. Một test mới ban đầu giả định Save từ Settings tự mở detail; đã sửa test để điều hướng qua All items đúng flow hiện có. Native release gates trước đó giữ nguyên. Ảnh: item-timeline.png, custom-item-templates.png, trash-retention.png trong docs/screenshots.
+Core 105/105 in ten files; full 47/47 E2E on Chromium and Chrome stable, zero skipped/flaky/global errors. Type/lint/format/build/bundle/ZIP integrity passed. One new test initially assumed Save from Settings opened details; it was corrected to navigate through All items, matching existing behavior. Previous native release gates remain. Screenshots in docs/screenshots: item-timeline.png, custom-item-templates.png, trash-retention.png.
 
-Artifact cuối `.output/aeglo-0.2.0-chrome.zip`: 589067 bytes; SHA-256 `33f1b23cd73a754a6c5e7e77af5b121d23635cf3f3fb96a77a7e3f0609aa5a49`. Thay thế các checksum trước. Chưa commit/publish. Hướng dẫn: USER_GUIDE.md; exact browser runs: BROWSER_RESULTS.json.
+Final artifact `.output/aeglo-0.2.0-chrome.zip`: 589067 bytes; SHA-256 `33f1b23cd73a754a6c5e7e77af5b121d23635cf3f3fb96a77a7e3f0609aa5a49`. Supersedes earlier checksums. No commit/publishing at this stage. Instructions: USER_GUIDE.md; exact runs: BROWSER_RESULTS.json.
 
-## Custom tile và Item type icons
+## Custom tile and Item type icons
 
-Thêm tile + Custom cạnh bốn category trên Vault, mở thẳng emptyItem(custom) với Item template. AppSelect nhận optionIcons tùy chọn; ItemEditor cấp icon Lucide cho cả tám Item types, giữ nguyên text labels/value/typeahead. Menu và selected value đều có icon màu vàng, aria-hidden; CSS 5 cột phù hợp popup 400px và panel 360px. Files: ui/App.tsx, AppSelect.tsx, ItemEditor.tsx, styles.css; test mới tests/e2e/custom-tile.spec.ts.
+Added + Custom beside the four Vault categories, opening emptyItem(custom) with Item template. AppSelect accepts optional optionIcons; ItemEditor supplies Lucide icons for all eight types, preserving text labels/values/typeahead. Menu/selected-value icons are gold and aria-hidden; five columns fit 400px popup and 360px panel layouts. Files: ui/App.tsx, AppSelect.tsx, ItemEditor.tsx, styles.css; new tests/e2e/custom-tile.spec.ts.
 
-4/4 E2E liên quan trên Chromium đạt: layout bounds, icon cả tám type và selected value, keyboard focus/Home/Enter/Escape, tạo Custom item, compact editor, templates và persistence cả tám categories. Type/lint/format/build/bundle/ZIP integrity đạt. Review tĩnh không phát hiện P1/P2. Không chạy lại core/full suite/Chrome trong đợt UI nhỏ này. Ảnh: custom-tile-light.png, custom-tile-dark.png, item-type-icons.png trong docs/screenshots. ZIP mới 589306 bytes, SHA-256 `238239f100658d810f9b1988838e3c8471ac19a663088b44b2c1b8377f755972`; thay artifact checksum trước.
+Chromium passed 4/4 relevant E2E: layout bounds, icons for all eight types/selected value, keyboard focus/Home/Enter/Escape, Custom creation, compact editor, templates, and eight-category persistence. Type/lint/format/build/bundle/ZIP integrity passed. Static review found no P1/P2. Core/full suite/Chrome were not rerun in this small UI iteration. Screenshots in docs/screenshots: custom-tile-light.png, custom-tile-dark.png, item-type-icons.png. New ZIP: 589306 bytes, SHA-256 `238239f100658d810f9b1988838e3c8471ac19a663088b44b2c1b8377f755972`; supersedes the previous artifact.
+
+## English-only release — 0.2.1
+
+Translated the Product Specification and this report into English while preserving their requirements and historical verification records. The application already used English UI text; date/time displays now explicitly use English with the local timezone, with the existing ISO option and stored preferences preserved. User-entered content is unchanged.
+
+Verification: 108/108 core tests; 5/5 targeted E2E on Chromium and 5/5 on Chrome, including an English UI scenario with browser locale vi-VN. The targeted runs cover timeline, Trash, Settings, and default view/category preferences; the entire E2E suite was not rerun for this release. TypeScript, ESLint, Prettier, production build, bundle checks, and ZIP integrity passed.
+
+Artifact: `.output/aeglo-0.2.1-chrome.zip`. SHA-256: `ae2d222473fd556f04f59f5779b9916c3299292546d53ffa1fffb8ea9f1b0aa8`. Upload this package as version 0.2.1 in the Chrome Web Store dashboard. Store submission remains manual.

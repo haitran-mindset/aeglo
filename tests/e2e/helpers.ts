@@ -10,7 +10,7 @@ import { join, resolve } from "node:path";
 import type { Request, Response } from "../../core/messages";
 import type { Snapshot } from "../../core/vault-service";
 export const master = "synthetic-flow-master-42!";
-export async function launchExtension(grantFixtures = true) {
+export async function launchExtension(grantFixtures = true, locale?: string) {
   const profile = await mkdtemp(join(tmpdir(), "aeglo-flows-")),
     extension = join(profile, "extension");
   await cp(resolve(".output/chrome-mv3"), extension, { recursive: true });
@@ -29,6 +29,7 @@ export async function launchExtension(grantFixtures = true) {
       throw new Error("Unsupported test browser channel");
     context = await chromium.launchPersistentContext(profile, {
       channel,
+      locale,
       headless: true,
       ignoreDefaultArgs: ["--disable-extensions"],
       args:
@@ -80,6 +81,7 @@ export async function launchExtension(grantFixtures = true) {
       const channel = process.env.AEGLO_BROWSER_CHANNEL ?? "chromium";
       activeContext = await chromium.launchPersistentContext(profile, {
         channel,
+        locale,
         headless: true,
         ignoreDefaultArgs: ["--disable-extensions"],
         args:

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-04
+
+English-only presentation: translate the remaining Vietnamese product specification and delivery report; display dates consistently in English using the local timezone, with ISO 8601 retained across item details, timeline, security tools and backup status. Keep the stored dateFormat preference compatible and preserve vault data. Add English-format unit checks and a Vietnamese-browser-locale regression scenario.
+
 ## 0.2.0 — 2026-12-03
 
 Custom discovery: added a + Custom category tile that opens the Custom item editor, plus category icons in the Item type menu and selected value. Five tiles fit popup/panel layouts; accessible text and keyboard navigation are preserved.
