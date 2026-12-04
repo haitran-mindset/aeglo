@@ -1,0 +1,428 @@
+{
+  "date": "2026-12-04",
+  "platform": "macOS arm64",
+  "syntheticFixtures": true,
+  "scope": "Item history/restoration, Custom Item Templates, 30-day encrypted Trash and regression suite. Worker clock advanced only in isolated retention fixture. Native permissions/OS-idle/side-panel chrome remain manual.",
+  "channels": [
+    {
+      "channel": "chromium",
+      "versions": [
+        "159.0.8154.6"
+      ],
+      "stats": {
+        "startTime": "2026-12-04T03:33:56.446Z",
+        "duration": 86062.108,
+        "expected": 47,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "title": "updates a real React controlled form without submitting it",
+          "status": "expected"
+        },
+        {
+          "title": "fills an open shadow-root form and a username-only step",
+          "status": "expected"
+        },
+        {
+          "title": "fills a dynamically created SPA form",
+          "status": "expected"
+        },
+        {
+          "title": "refuses transparent, offscreen and ambiguous form targets",
+          "status": "expected"
+        },
+        {
+          "title": "never enters credentials into a cross-origin iframe",
+          "status": "expected"
+        },
+        {
+          "title": "ignored sites cannot create a new pending capture",
+          "status": "expected"
+        },
+        {
+          "title": "popup defaults to exact website matches, keeps usernames hidden and offers All items",
+          "status": "expected"
+        },
+        {
+          "title": "website enablement leaves autosave off and submissions are not offered for saving",
+          "status": "expected"
+        },
+        {
+          "title": "autofill shows pending, success/reset and an actionable failure without submitting",
+          "status": "expected"
+        },
+        {
+          "title": "OTP, confirmed card and generated-password controls acknowledge only completed fills",
+          "status": "expected"
+        },
+        {
+          "title": "compact popup editor keeps URL rows, chips, folder, favorite and optional data when collapsed",
+          "status": "expected"
+        },
+        {
+          "title": "row action menu offers edit/delete, detail retains masking and footer remains usable",
+          "status": "expected"
+        },
+        {
+          "title": "redesigned autofill shows website context and fills from the list without submitting",
+          "status": "expected"
+        },
+        {
+          "title": "onboarding, encrypted CRUD, search, trash, generator, settings, export and relock",
+          "status": "expected"
+        },
+        {
+          "title": "explicit exact-origin autofill and locked/foreign-origin denial",
+          "status": "expected"
+        },
+        {
+          "title": "autosave captures only a submission and requires trusted user confirmation",
+          "status": "expected"
+        },
+        {
+          "title": "multistep submissions retain the username temporarily and password updates require approval",
+          "status": "expected"
+        },
+        {
+          "title": "personal autofill needs confirmation, and OTP/new-password fill use explicit fields",
+          "status": "expected"
+        },
+        {
+          "title": "stale UI session tokens are rejected and lock propagates across views",
+          "status": "expected"
+        },
+        {
+          "title": "background worker restart loses the in-memory session and fails closed",
+          "status": "expected"
+        },
+        {
+          "title": "popup exposes starred items and list rows emphasize titles without usernames",
+          "status": "expected"
+        },
+        {
+          "title": "header stays visible while scrolling popup/dashboard with themed scrollbars and working actions",
+          "status": "expected"
+        },
+        {
+          "title": "encrypted timeline restores prior content after verification and history settings persist",
+          "status": "expected"
+        },
+        {
+          "title": "custom templates can be created, applied and deleted without changing existing items",
+          "status": "expected"
+        },
+        {
+          "title": "trash restores before its deadline and is automatically cleaned at next unlock after 30 days",
+          "status": "expected"
+        },
+        {
+          "title": "editor saves literal Identity mapping; preview highlights without changing values; fill and reopen preserve it",
+          "status": "expected"
+        },
+        {
+          "title": "invalid mappings refuse before touching any field, including selector-looking values",
+          "status": "expected"
+        },
+        {
+          "title": "username-only mapping can use automatic password detection but a stale mapping never falls back",
+          "status": "expected"
+        },
+        {
+          "title": "manual mapping fails closed if the bounded DOM scan cannot establish uniqueness",
+          "status": "expected"
+        },
+        {
+          "title": "requires an actual host grant before registering a website content script",
+          "status": "expected"
+        },
+        {
+          "title": "all eight editor categories persist custom fields, tags and folders; dialogs support keyboard search",
+          "status": "expected"
+        },
+        {
+          "title": "password change authenticates, relocks every view, and the new password preserves records",
+          "status": "expected"
+        },
+        {
+          "title": "CSV mapping, duplicate decisions, reauthenticated JSON/CSV export and invalid encoding",
+          "status": "expected"
+        },
+        {
+          "title": "encrypted restore previews and confirms merge, replace and new-vault modes",
+          "status": "expected"
+        },
+        {
+          "title": "independent vault selection, bulk move and authenticated deletion leave the other vault accessible",
+          "status": "expected"
+        },
+        {
+          "title": "default view/category, date format and system theme persist across lock and reopen",
+          "status": "expected"
+        },
+        {
+          "title": "browser restart keeps encrypted records and preferences but discards the unlocked session",
+          "status": "expected"
+        },
+        {
+          "title": "large lists render at most 100 rows while search and bulk operations cover every result",
+          "status": "expected"
+        },
+        {
+          "title": "settings adapts to popup and dashboard; file buttons retain selection and retry behavior",
+          "status": "expected"
+        },
+        {
+          "title": "copy buttons show a temporary check independently and report clipboard failure without success prose",
+          "status": "expected"
+        },
+        {
+          "title": "generator modes keep options working and copy feedback expires or clears on regeneration",
+          "status": "expected"
+        },
+        {
+          "title": "segmented master guidance and security metrics reflect local item findings",
+          "status": "expected"
+        },
+        {
+          "title": "developer templates, project/environment filtering and password-gated reveal/copy/edit",
+          "status": "expected"
+        },
+        {
+          "title": "integrity check, encrypted local activity, descriptive settings and sidepanel entrypoint",
+          "status": "expected"
+        },
+        {
+          "title": "inline menu exposes titles only and keyboard fills the focused form without submit",
+          "status": "expected"
+        },
+        {
+          "title": "inline menu refuses an obscured host and clears accounts after vault lock",
+          "status": "expected"
+        },
+        {
+          "title": "all six developer templates persist multiline secrets and reject malformed JSON",
+          "status": "expected"
+        }
+      ]
+    },
+    {
+      "channel": "chrome",
+      "versions": [
+        "158.0.8127.108"
+      ],
+      "stats": {
+        "startTime": "2026-12-04T03:35:22.797Z",
+        "duration": 91205.944,
+        "expected": 47,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "title": "updates a real React controlled form without submitting it",
+          "status": "expected"
+        },
+        {
+          "title": "fills an open shadow-root form and a username-only step",
+          "status": "expected"
+        },
+        {
+          "title": "fills a dynamically created SPA form",
+          "status": "expected"
+        },
+        {
+          "title": "refuses transparent, offscreen and ambiguous form targets",
+          "status": "expected"
+        },
+        {
+          "title": "never enters credentials into a cross-origin iframe",
+          "status": "expected"
+        },
+        {
+          "title": "ignored sites cannot create a new pending capture",
+          "status": "expected"
+        },
+        {
+          "title": "popup defaults to exact website matches, keeps usernames hidden and offers All items",
+          "status": "expected"
+        },
+        {
+          "title": "website enablement leaves autosave off and submissions are not offered for saving",
+          "status": "expected"
+        },
+        {
+          "title": "autofill shows pending, success/reset and an actionable failure without submitting",
+          "status": "expected"
+        },
+        {
+          "title": "OTP, confirmed card and generated-password controls acknowledge only completed fills",
+          "status": "expected"
+        },
+        {
+          "title": "compact popup editor keeps URL rows, chips, folder, favorite and optional data when collapsed",
+          "status": "expected"
+        },
+        {
+          "title": "row action menu offers edit/delete, detail retains masking and footer remains usable",
+          "status": "expected"
+        },
+        {
+          "title": "redesigned autofill shows website context and fills from the list without submitting",
+          "status": "expected"
+        },
+        {
+          "title": "onboarding, encrypted CRUD, search, trash, generator, settings, export and relock",
+          "status": "expected"
+        },
+        {
+          "title": "explicit exact-origin autofill and locked/foreign-origin denial",
+          "status": "expected"
+        },
+        {
+          "title": "autosave captures only a submission and requires trusted user confirmation",
+          "status": "expected"
+        },
+        {
+          "title": "multistep submissions retain the username temporarily and password updates require approval",
+          "status": "expected"
+        },
+        {
+          "title": "personal autofill needs confirmation, and OTP/new-password fill use explicit fields",
+          "status": "expected"
+        },
+        {
+          "title": "stale UI session tokens are rejected and lock propagates across views",
+          "status": "expected"
+        },
+        {
+          "title": "background worker restart loses the in-memory session and fails closed",
+          "status": "expected"
+        },
+        {
+          "title": "popup exposes starred items and list rows emphasize titles without usernames",
+          "status": "expected"
+        },
+        {
+          "title": "header stays visible while scrolling popup/dashboard with themed scrollbars and working actions",
+          "status": "expected"
+        },
+        {
+          "title": "encrypted timeline restores prior content after verification and history settings persist",
+          "status": "expected"
+        },
+        {
+          "title": "custom templates can be created, applied and deleted without changing existing items",
+          "status": "expected"
+        },
+        {
+          "title": "trash restores before its deadline and is automatically cleaned at next unlock after 30 days",
+          "status": "expected"
+        },
+        {
+          "title": "editor saves literal Identity mapping; preview highlights without changing values; fill and reopen preserve it",
+          "status": "expected"
+        },
+        {
+          "title": "invalid mappings refuse before touching any field, including selector-looking values",
+          "status": "expected"
+        },
+        {
+          "title": "username-only mapping can use automatic password detection but a stale mapping never falls back",
+          "status": "expected"
+        },
+        {
+          "title": "manual mapping fails closed if the bounded DOM scan cannot establish uniqueness",
+          "status": "expected"
+        },
+        {
+          "title": "requires an actual host grant before registering a website content script",
+          "status": "expected"
+        },
+        {
+          "title": "all eight editor categories persist custom fields, tags and folders; dialogs support keyboard search",
+          "status": "expected"
+        },
+        {
+          "title": "password change authenticates, relocks every view, and the new password preserves records",
+          "status": "expected"
+        },
+        {
+          "title": "CSV mapping, duplicate decisions, reauthenticated JSON/CSV export and invalid encoding",
+          "status": "expected"
+        },
+        {
+          "title": "encrypted restore previews and confirms merge, replace and new-vault modes",
+          "status": "expected"
+        },
+        {
+          "title": "independent vault selection, bulk move and authenticated deletion leave the other vault accessible",
+          "status": "expected"
+        },
+        {
+          "title": "default view/category, date format and system theme persist across lock and reopen",
+          "status": "expected"
+        },
+        {
+          "title": "browser restart keeps encrypted records and preferences but discards the unlocked session",
+          "status": "expected"
+        },
+        {
+          "title": "large lists render at most 100 rows while search and bulk operations cover every result",
+          "status": "expected"
+        },
+        {
+          "title": "settings adapts to popup and dashboard; file buttons retain selection and retry behavior",
+          "status": "expected"
+        },
+        {
+          "title": "copy buttons show a temporary check independently and report clipboard failure without success prose",
+          "status": "expected"
+        },
+        {
+          "title": "generator modes keep options working and copy feedback expires or clears on regeneration",
+          "status": "expected"
+        },
+        {
+          "title": "segmented master guidance and security metrics reflect local item findings",
+          "status": "expected"
+        },
+        {
+          "title": "developer templates, project/environment filtering and password-gated reveal/copy/edit",
+          "status": "expected"
+        },
+        {
+          "title": "integrity check, encrypted local activity, descriptive settings and sidepanel entrypoint",
+          "status": "expected"
+        },
+        {
+          "title": "inline menu exposes titles only and keyboard fills the focused form without submit",
+          "status": "expected"
+        },
+        {
+          "title": "inline menu refuses an obscured host and clears accounts after vault lock",
+          "status": "expected"
+        },
+        {
+          "title": "all six developer templates persist multiline secrets and reject malformed JSON",
+          "status": "expected"
+        }
+      ]
+    }
+  ],
+  "latestTargetedUiVerification": {
+    "scope": "Custom tile and Item type icons; no business logic changes",
+    "channel": "chromium",
+    "passed": 4,
+    "failed": 0,
+    "coverage": [
+      "400px popup and 360px panel bounds",
+      "icons for all eight types, selected icon, keyboard Home/Enter/Escape",
+      "compact editor and template flow",
+      "all eight category editor persistence"
+    ]
+  }
+}

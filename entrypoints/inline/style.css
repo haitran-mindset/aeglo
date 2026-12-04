@@ -1,0 +1,161 @@
+:root {
+  font:
+    13px system-ui,
+    sans-serif;
+  color: #23231f;
+  background: #fffcf7;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+#menu {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  overflow: hidden;
+}
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+  padding: 0 3px 10px;
+  border-bottom: 1px solid #eae4d8;
+}
+header strong {
+  font-size: 15px;
+  color: #926000;
+}
+header span,
+header small {
+  font-size: 11px;
+  color: #6f6b60;
+}
+header small {
+  grid-column: 1/-1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #c6ad71 transparent;
+  padding: 6px 0;
+}
+.content p {
+  line-height: 1.6;
+  margin: 15px 4px;
+  color: #6f6b60;
+}
+.accounts {
+  display: grid;
+  gap: 4px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+  padding: 10px;
+  width: 100%;
+  color: inherit;
+}
+.account strong {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account-icon {
+  display: grid;
+  place-items: center;
+  background: #fff2c4;
+  color: #926000;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+}
+.account:hover,
+.account:focus {
+  background: #fff2c4;
+}
+.account:focus-visible,
+.open-vault:focus-visible {
+  outline: 2px solid #926000;
+  outline-offset: -2px;
+}
+.open-vault {
+  background: #fff2c4;
+  border: 0;
+  border-radius: 9px;
+  padding: 9px;
+  color: #795000;
+  font-weight: 600;
+}
+.status {
+  font-size: 11px;
+  color: #6f6b60;
+  margin: 4px 0;
+  line-height: 1.5;
+}
+.status:empty {
+  display: none;
+}
+.status[role="alert"] {
+  color: #b42318;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    background: #20211e;
+    color: #f3efe4;
+    color-scheme: dark;
+  }
+  header {
+    border-color: #37382f;
+  }
+  header strong {
+    color: #f3c555;
+  }
+  header span,
+  header small,
+  .content p,
+  .status {
+    color: #b2ad9e;
+  }
+  .account-icon,
+  .account:hover,
+  .account:focus,
+  .open-vault {
+    background: #42371c;
+    color: #f3c555;
+  }
+  .status[role="alert"] {
+    color: #ff9a8c;
+  }
+  .account:focus-visible,
+  .open-vault:focus-visible {
+    outline-color: #f3c555;
+  }
+  .content {
+    scrollbar-color: #7e7048 transparent;
+  }
+}

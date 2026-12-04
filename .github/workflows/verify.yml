@@ -1,0 +1,55 @@
+name: Verify Aeglo
+# Manual only: no source upload or remote workflow is triggered by local work.
+on:
+  workflow_dispatch:
+    inputs:
+      browser:
+        description: Browser channel to verify
+        type: choice
+        default: chromium
+        options: [chromium, chrome, msedge]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      AEGLO_BROWSER_CHANNEL: ${{ inputs.browser }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "24"
+      - run: npm install --global pnpm@12.5.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm check:bundle
+      - run: node -e "if (!['chromium', 'chrome', 'msedge'].includes(process.env.AEGLO_BROWSER_CHANNEL)) process.exit(1)"
+      - run: pnpm exec playwright install --with-deps "$AEGLO_BROWSER_CHANNEL"
+      - run: pnpm test:e2e
+      - run: pnpm audit
+      - run: pnpm zip
+      - name: Retain synthetic test evidence and extension package
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: aeglo-${{ matrix.os }}-${{ inputs.browser }}
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            test-results/
+            .output/*.zip
