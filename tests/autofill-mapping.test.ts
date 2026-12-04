@@ -35,6 +35,23 @@ describe("manual autofill mapping contracts", () => {
       }).username?.value,
     ).toBe('identity"],input');
   });
+  it("preserves omitted login fields in encrypted item snapshots and rejects unknown roles", () => {
+    const saved = itemSchema.parse({
+      ...item(),
+      disabledLoginFields: ["username"],
+    });
+    expect(saved.disabledLoginFields).toEqual(["username"]);
+    expect(
+      itemSchema.safeParse({ ...item(), disabledLoginFields: ["email"] })
+        .success,
+    ).toBe(false);
+    expect(
+      itemSchema.safeParse({
+        ...item(),
+        disabledLoginFields: ["username", "password", "username"],
+      }).success,
+    ).toBe(false);
+  });
   it("rejects non-HTTPS, non-origin and credential-bearing targets", () => {
     for (const target of [
       "http://example.invalid",

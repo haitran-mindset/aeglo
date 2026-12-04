@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.3
+
+- Keep login inputs full width with compact field matching controls in the label row and one contextual HTTPS hint.
+- Add per-website Auto/Name/ID matching to custom fields on Login, Card, Identity and Custom items; validate explicit targets before filling and preserve encrypted history.
+
+## 0.2.2
+
+- Fix horizontal overflow in onboarding popup artwork.
+- Move Auto/Name/ID matching beside login fields and support removing/readding Username or Password. Removed fields are skipped by toolbar and inline autofill.
+- Refresh inline account rows with larger SVG icons and improve This website item icons.
+
 ## 0.2.1 — 2026-12-04
 
 English-only presentation: translate the remaining Vietnamese product specification and delivery report; display dates consistently in English using the local timezone, with ISO 8601 retained across item details, timeline, security tools and backup status. Keep the stored dateFormat preference compatible and preserve vault data. Add English-format unit checks and a Vietnamese-browser-locale regression scenario.

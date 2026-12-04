@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Globe, Plus, Trash2, ScanLine } from "lucide-react";
-import { autofillMappingSchema, type AutofillMapping } from "../core/schema";
+import { ScanLine, X } from "lucide-react";
+import {
+  autofillMappingSchema,
+  type AutofillMapping,
+  type Item,
+} from "../core/schema";
 import { AppSelect } from "./AppSelect";
 import { request } from "./api";
 
@@ -78,15 +82,20 @@ function MappingTest({ mapping }: { mapping: AutofillMapping }) {
     </div>
   );
 }
-export function AutofillMappings({
+export function AutofillFieldTarget({
+  role,
   urls,
   mappings,
   onChange,
+  labelPrefix,
 }: {
+  labelPrefix?: string;
+  role: "username" | "password";
   urls: string[];
   mappings: AutofillMapping[];
   onChange: (mappings: AutofillMapping[]) => void;
 }) {
+  const label = labelPrefix ?? role;
   const origins = [
     ...new Set(
       urls.flatMap((value) => {
@@ -101,134 +110,181 @@ export function AutofillMappings({
       }),
     ),
   ];
-  const available = origins.filter(
-    (origin) => !mappings.some((mapping) => mapping.origin === origin),
-  );
   const [chosen, setChosen] = useState("");
-  const selected = available.includes(chosen) ? chosen : (available[0] ?? "");
-  const patch = (index: number, value: Partial<AutofillMapping>) =>
-    onChange(
-      mappings.map((mapping, i) =>
-        i === index ? { ...mapping, ...value } : mapping,
-      ),
-    );
+  const origin = origins.includes(chosen) ? chosen : (origins[0] ?? "");
+  const mapping = mappings.find((entry) => entry.origin === origin);
+  const rule = mapping?.[role];
+  function update(next: AutofillMapping["username"]) {
+    if (!origin) return;
+    const changed = { ...mapping, origin, [role]: next };
+    const rest = mappings.filter((entry) => entry.origin !== origin);
+    onChange(changed.username || changed.password ? [...rest, changed] : rest);
+  }
   return (
-    <div className="mapping-editor">
-      <p className="footnote">
-        Use exact input names or IDs when automatic detection is not enough.
-        Mappings apply only to the HTTPS website shown. Values are
-        case-sensitive. To test, open the website and use the Aeglo toolbar
-        popup.
-      </p>
-      {mappings.map((mapping, index) => (
-        <div className="mapping-card" key={mapping.origin}>
-          <div className="mapping-heading">
-            <Globe size={15} />
-            <strong>{mapping.origin}</strong>
-            <button
-              type="button"
-              className="icon-button"
-              aria-label={`Remove mapping for ${mapping.origin}`}
-              onClick={() => onChange(mappings.filter((_, i) => i !== index))}
-            >
-              <Trash2 size={15} />
-            </button>
-          </div>
-          {!origins.includes(mapping.origin) && (
-            <small className="error" role="alert">
-              Add this website URL above or remove its mapping.
-            </small>
-          )}
-          {(["username", "password"] as const).map((role) => (
-            <div className="mapping-input-row" key={role}>
-              <label>
-                <span>
-                  {role === "username" ? "Username input" : "Password input"}
-                </span>
-                <AppSelect
-                  aria-label={`Mapping ${index + 1} ${role} attribute`}
-                  value={mapping[role]?.by ?? "auto"}
-                  onValueChange={(value) =>
-                    patch(index, {
-                      [role]:
-                        value === "auto"
-                          ? undefined
-                          : {
-                              by: value as "id" | "name",
-                              value: mapping[role]?.value ?? "",
-                            },
-                    })
-                  }
-                >
-                  <option value="auto">Automatic</option>
-                  <option value="id">ID</option>
-                  <option value="name">Name</option>
-                </AppSelect>
-              </label>
-              {mapping[role] && (
-                <label>
-                  <span>Exact {mapping[role]!.by}</span>
-                  <input
-                    aria-label={`Mapping ${index + 1} ${role} value`}
-                    autoComplete="off"
-                    spellCheck={false}
-                    maxLength={200}
-                    value={mapping[role]!.value}
-                    placeholder={role === "username" ? "identity" : "password"}
-                    onChange={(event) =>
-                      patch(index, {
-                        [role]: {
-                          ...mapping[role]!,
-                          value: event.target.value,
-                        },
-                      })
-                    }
-                  />
-                </label>
-              )}
-            </div>
+    <div className="field-target">
+      {origins.length > 1 && (
+        <AppSelect
+          aria-label={`${label} target website`}
+          value={origin}
+          onValueChange={setChosen}
+        >
+          {origins.map((value) => (
+            <option key={value} value={value}>
+              {new URL(value).host}
+            </option>
           ))}
-          <MappingTest mapping={mapping} />
+        </AppSelect>
+      )}
+      <div className="field-target-controls">
+        <AppSelect
+          aria-label={`${label} input match`}
+          value={rule?.by ?? "auto"}
+          disabled={!origin}
+          onValueChange={(value) =>
+            update(
+              value === "auto"
+                ? undefined
+                : { by: value as "name" | "id", value: rule?.value ?? "" },
+            )
+          }
+        >
+          <option value="auto">Auto</option>
+          <option value="name">Name</option>
+          <option value="id">ID</option>
+        </AppSelect>
+        {rule && (
+          <input
+            aria-label={`${label} exact ${rule.by}`}
+            placeholder={`Exact input ${rule.by}`}
+            autoComplete="off"
+            spellCheck={false}
+            maxLength={200}
+            value={rule.value}
+            onChange={(event) => update({ ...rule, value: event.target.value })}
+          />
+        )}
+      </div>
+    </div>
+  );
+}
+export function AutofillMappingTests({
+  mappings,
+  urls,
+  onChange,
+}: {
+  mappings: AutofillMapping[];
+  urls: string[];
+  onChange: (mappings: AutofillMapping[]) => void;
+}) {
+  const origins = new Set(
+    urls.flatMap((value) => {
+      try {
+        return [new URL(value).origin];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  return (
+    <>
+      {mappings.map((mapping) => (
+        <div className="field-target-test" key={mapping.origin}>
+          <small className="muted">{mapping.origin}</small>
+          {origins.has(mapping.origin) ? (
+            <MappingTest mapping={mapping} />
+          ) : (
+            <>
+              <small className="error" role="alert">
+                This website was removed. Add its URL again or remove its field
+                matching rules.
+              </small>
+              <button
+                type="button"
+                className="text-button"
+                onClick={() =>
+                  onChange(
+                    mappings.filter((entry) => entry.origin !== mapping.origin),
+                  )
+                }
+              >
+                <X size={15} />
+                Remove matching rules
+              </button>
+            </>
+          )}
         </div>
       ))}
-      {available.length > 0 ? (
-        <div className="mapping-add">
-          <label>
-            <span>Website</span>
-            <AppSelect
-              aria-label="Mapping website"
-              value={selected}
-              onValueChange={setChosen}
-            >
-              {available.map((origin) => (
-                <option key={origin} value={origin}>
-                  {origin}
-                </option>
-              ))}
-            </AppSelect>
-          </label>
+    </>
+  );
+}
+
+export function CustomFieldTarget({
+  field,
+  index,
+  urls,
+  onChange,
+}: {
+  field: Item["fields"][number];
+  index: number;
+  urls: string[];
+  onChange: (
+    rules: NonNullable<Item["fields"][number]["autofillMappings"]>,
+  ) => void;
+}) {
+  const origins = new Set(
+    urls.flatMap((value) => {
+      try {
+        return [new URL(value).origin];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  const orphaned = (field.autofillMappings ?? []).filter(
+    (rule) => !origins.has(rule.origin),
+  );
+  return (
+    <>
+      <AutofillFieldTarget
+        role="username"
+        labelPrefix={`Field ${index + 1}`}
+        urls={urls}
+        mappings={(field.autofillMappings ?? []).map(
+          ({ origin, by, value }) => ({
+            origin,
+            username: { by, value },
+          }),
+        )}
+        onChange={(mappings) =>
+          onChange(
+            mappings.flatMap((mapping) =>
+              mapping.username
+                ? [{ origin: mapping.origin, ...mapping.username }]
+                : [],
+            ),
+          )
+        }
+      />
+      {orphaned.length > 0 && (
+        <div className="custom-target-warning">
+          <small className="error">
+            A matching rule belongs to a removed website.
+          </small>
           <button
             type="button"
             className="text-button"
-            onClick={() => {
-              if (selected)
-                onChange([
-                  ...mappings,
-                  { origin: selected, username: { by: "id", value: "" } },
-                ]);
-            }}
+            onClick={() =>
+              onChange(
+                (field.autofillMappings ?? []).filter((rule) =>
+                  origins.has(rule.origin),
+                ),
+              )
+            }
           >
-            <Plus size={15} />
-            Add mapping
+            Remove unused rules
           </button>
         </div>
-      ) : (
-        <small className="muted">
-          {origins.length
-            ? "All HTTPS websites above have a mapping."
-            : "Add an HTTPS Website URL above to configure a mapping."}
-        </small>
       )}
-    </div>
+    </>
   );
 }

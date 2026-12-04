@@ -1,3 +1,4 @@
+import { customFillFields } from "./field-targets";
 import { z } from "zod";
 import { browser } from "wxt/browser";
 import { VaultError, type VaultService } from "./vault-service";
@@ -147,6 +148,8 @@ export function createInlineHandler(service: VaultService) {
         context.origin,
         {
           mode: "login",
+          customFields: customFillFields(item, context.origin),
+          disabledLoginFields: item.disabledLoginFields,
           username: item.username,
           password: item.password,
           mapping: item.autofillMappings?.find(
@@ -159,7 +162,7 @@ export function createInlineHandler(service: VaultService) {
       );
       if (!count)
         throw new VaultError(
-          "No unambiguous login fields found. Open Aeglo to configure Advanced autofill.",
+          "No unambiguous login fields found. Open Aeglo to choose a field’s Name or ID.",
         );
       assertSession();
       contexts.delete(req.context);

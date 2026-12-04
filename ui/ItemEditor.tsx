@@ -1,7 +1,11 @@
 import { DeveloperFields } from "./DeveloperFields";
 import { developerKind, managedDeveloperFields } from "../core/developer";
 import { FilePicker } from "./FilePicker";
-import { AutofillMappings } from "./AutofillMappings";
+import {
+  AutofillFieldTarget,
+  AutofillMappingTests,
+  CustomFieldTarget,
+} from "./AutofillMappings";
 import { AppSelect } from "./AppSelect";
 import {
   useState,
@@ -200,6 +204,39 @@ export function ItemEditor({
     };
   }, []);
   const patch = (value: Partial<Item>) => setDraft((d) => ({ ...d, ...value }));
+  const removed = (role: "username" | "password") =>
+    draft.disabledLoginFields?.includes(role);
+  const removeLoginField = (role: "username" | "password") => {
+    const mappings = (draft.autofillMappings ?? []).flatMap((mapping) => {
+      const next = { ...mapping, [role]: undefined };
+      return next.username || next.password ? [next] : [];
+    });
+    patch({
+      [role]: "",
+      disabledLoginFields: [
+        ...new Set([...(draft.disabledLoginFields ?? []), role]),
+      ],
+      autofillMappings: mappings,
+    });
+  };
+  const target = (role: "username" | "password") => (
+    <div className="login-field-options">
+      <AutofillFieldTarget
+        role={role}
+        urls={urls}
+        mappings={draft.autofillMappings ?? []}
+        onChange={(autofillMappings) => patch({ autofillMappings })}
+      />
+      <button
+        type="button"
+        className="icon-button"
+        aria-label={`Remove ${role} field`}
+        onClick={() => removeLoginField(role)}
+      >
+        <X size={16} />
+      </button>
+    </div>
+  );
   const collectTags = () => [
     ...new Set([
       ...draft.tags,
@@ -277,6 +314,10 @@ export function ItemEditor({
                         type === "custom" ? draft.templateId : undefined,
                       templateName:
                         type === "custom" ? draft.templateName : undefined,
+                      disabledLoginFields:
+                        type === "login"
+                          ? draft.disabledLoginFields
+                          : undefined,
                       autofillMappings:
                         type === "login" ? draft.autofillMappings : undefined,
                       fields: presets[type].map(([name, kind]) => ({
@@ -369,45 +410,76 @@ export function ItemEditor({
                 placeholder="Give this item a name"
               />
             </EditorField>
-            {draft.type === "login" && (
-              <EditorField label="Username or email">
-                <input
-                  value={draft.username}
-                  onChange={(e) => patch({ username: e.target.value })}
-                  autoComplete="off"
-                />
-              </EditorField>
-            )}
-            {["login", "wifi"].includes(draft.type) && (
-              <EditorField label="Password">
-                <div className="input-actions">
+            {draft.type === "login" && !removed("username") && (
+              <div className="login-field">
+                <EditorField label="Username or email">
                   <input
-                    aria-label="Password"
-                    type={reveal ? "text" : "password"}
-                    value={draft.password}
-                    onChange={(e) => patch({ password: e.target.value })}
-                    autoComplete="new-password"
+                    value={draft.username}
+                    onChange={(e) => patch({ username: e.target.value })}
+                    autoComplete="off"
                   />
-                  <button
-                    type="button"
-                    className="icon-button"
-                    aria-label="Toggle password visibility"
-                    onClick={() => setReveal(!reveal)}
-                  >
-                    {reveal ? <EyeOff size={17} /> : <Eye size={17} />}
-                  </button>
-                  <button
-                    type="button"
-                    className="icon-button"
-                    aria-label="Generate password"
-                    onClick={() =>
-                      patch({ password: generate(defaultGenerator).value })
-                    }
-                  >
-                    <RefreshCw size={17} />
-                  </button>
+                </EditorField>
+                {target("username")}
+              </div>
+            )}
+            {["login", "wifi"].includes(draft.type) &&
+              (draft.type !== "login" || !removed("password")) && (
+                <div className="login-field">
+                  <EditorField label="Password">
+                    <div className="input-actions">
+                      <input
+                        aria-label="Password"
+                        type={reveal ? "text" : "password"}
+                        value={draft.password}
+                        onChange={(e) => patch({ password: e.target.value })}
+                        autoComplete="new-password"
+                      />
+                      <button
+                        type="button"
+                        className="icon-button"
+                        aria-label="Toggle password visibility"
+                        onClick={() => setReveal(!reveal)}
+                      >
+                        {reveal ? <EyeOff size={17} /> : <Eye size={17} />}
+                      </button>
+                      <button
+                        type="button"
+                        className="icon-button"
+                        aria-label="Generate password"
+                        onClick={() =>
+                          patch({ password: generate(defaultGenerator).value })
+                        }
+                      >
+                        <RefreshCw size={17} />
+                      </button>
+                    </div>
+                  </EditorField>
+                  {draft.type === "login" && target("password")}
                 </div>
-              </EditorField>
+              )}
+            {draft.type === "login" && (
+              <div className="login-add-fields">
+                {(["username", "password"] as const)
+                  .filter(removed)
+                  .map((role) => (
+                    <button
+                      key={role}
+                      type="button"
+                      className="text-button"
+                      onClick={() =>
+                        patch({
+                          disabledLoginFields:
+                            draft.disabledLoginFields?.filter(
+                              (value) => value !== role,
+                            ),
+                        })
+                      }
+                    >
+                      <Plus size={15} />
+                      Add {role}
+                    </button>
+                  ))}
+              </div>
             )}
             {draft.type === "developer" && (
               <DeveloperFields
@@ -415,11 +487,32 @@ export function ItemEditor({
                 onChange={(fields) => patch({ fields })}
               />
             )}
-            {["login", "license", "developer", "custom"].includes(
-              draft.type,
-            ) && (
+            {[
+              "login",
+              "license",
+              "developer",
+              "custom",
+              "card",
+              "identity",
+            ].includes(draft.type) && (
               <Field>
                 <span className="editor-field-title">Websites</span>
+                {!urls.some((value) => {
+                  try {
+                    const url = new URL(value);
+                    return (
+                      url.protocol === "https:" &&
+                      !url.username &&
+                      !url.password
+                    );
+                  } catch {
+                    return false;
+                  }
+                }) && (
+                  <small className="muted">
+                    Add an HTTPS website to use Name or ID matching.
+                  </small>
+                )}
                 <div className="website-list">
                   {urls.map((url, index) => (
                     <div className="website-row" key={index}>
@@ -472,21 +565,11 @@ export function ItemEditor({
             )}
           </FieldGroup>
           {draft.type === "login" && (
-            <OptionalSection
-              title="Advanced autofill"
-              initialOpen={!!item.autofillMappings?.length}
-              summary={
-                draft.autofillMappings?.length
-                  ? `${draft.autofillMappings.length} websites`
-                  : "Optional"
-              }
-            >
-              <AutofillMappings
-                urls={urls}
-                mappings={draft.autofillMappings ?? []}
-                onChange={(autofillMappings) => patch({ autofillMappings })}
-              />
-            </OptionalSection>
+            <AutofillMappingTests
+              mappings={draft.autofillMappings ?? []}
+              urls={urls}
+              onChange={(autofillMappings) => patch({ autofillMappings })}
+            />
           )}
           {draft.type === "login" && (
             <OptionalSection
@@ -602,34 +685,54 @@ export function ItemEditor({
                       <Trash2 size={15} />
                     </button>
                   </div>
-                  <label className="custom-field-value">
-                    <span>Value</span>
-                    <input
-                      aria-label={field.name + " value"}
-                      type={
-                        field.kind === "secret"
-                          ? "password"
-                          : field.kind === "date"
-                            ? "date"
-                            : "text"
-                      }
-                      placeholder={
-                        field.kind === "secret"
-                          ? "Enter a secret value"
-                          : field.kind === "url"
-                            ? "https://example.com"
-                            : "Enter a value"
-                      }
-                      value={field.value}
-                      onChange={(e) =>
-                        patch({
-                          fields: draft.fields.map((f, i) =>
-                            i === index ? { ...f, value: e.target.value } : f,
-                          ),
-                        })
-                      }
-                    />
-                  </label>
+                  <div className="custom-field-value-block">
+                    <label className="custom-field-value">
+                      <span>Value</span>
+                      <input
+                        aria-label={field.name + " value"}
+                        type={
+                          field.kind === "secret"
+                            ? "password"
+                            : field.kind === "date"
+                              ? "date"
+                              : "text"
+                        }
+                        placeholder={
+                          field.kind === "secret"
+                            ? "Enter a secret value"
+                            : field.kind === "url"
+                              ? "https://example.com"
+                              : "Enter a value"
+                        }
+                        value={field.value}
+                        onChange={(e) =>
+                          patch({
+                            fields: draft.fields.map((f, i) =>
+                              i === index ? { ...f, value: e.target.value } : f,
+                            ),
+                          })
+                        }
+                      />
+                    </label>
+                    {["login", "card", "identity", "custom"].includes(
+                      draft.type,
+                    ) && (
+                      <CustomFieldTarget
+                        field={field}
+                        index={index}
+                        urls={urls}
+                        onChange={(autofillMappings) =>
+                          patch({
+                            fields: draft.fields.map((entry, i) =>
+                              i === index
+                                ? { ...entry, autofillMappings }
+                                : entry,
+                            ),
+                          })
+                        }
+                      />
+                    )}
+                  </div>
                 </div>
               ),
             )}

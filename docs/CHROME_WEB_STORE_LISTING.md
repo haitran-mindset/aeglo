@@ -1,4 +1,4 @@
-# Chrome Web Store submission — Aeglo 0.2.1
+# Chrome Web Store submission — Aeglo 0.2.3
 
 Prepared 2026-12-04. Submission requires the owner's signed-in publisher account. This document is a ready-to-review listing draft, not a claim of approval or independent security certification.
 
@@ -70,7 +70,7 @@ No remotely hosted executable code is used. Fonts, WASM, icons and scripts are b
 
 ## Assets and package
 
-Package: `.output/aeglo-0.2.1-chrome.zip` (upload ZIP contents with manifest.json at root, not a ZIP of the project).
+Package: `.output/aeglo-0.2.3-chrome.zip` (upload ZIP contents with manifest.json at root, not a ZIP of the project).
 
 Store icon: `public/icon/128.png`.
 

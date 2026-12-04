@@ -3,10 +3,17 @@ export type FillPayload = {
   mode: "login" | "otp" | "generated" | "fields" | "preview";
   mapping?: AutofillMapping;
   inlineContext?: string;
+  disabledLoginFields?: ("username" | "password")[];
   username?: string;
   password?: string;
   otp?: string;
   fields?: Record<string, string>;
+  customFields?: {
+    name: string;
+    value: string;
+    token?: string;
+    mapping?: { origin: string; by: "name" | "id"; value: string };
+  }[];
 };
 // Self-contained: Chrome serializes this function into the isolated main frame.
 export function fillDocument(
@@ -139,14 +146,14 @@ export function fillDocument(
       return { error: "Mapping belongs to another website." };
     for (const role of ["username", "password"] as const) {
       const rule = mapping[role];
-      if (!rule) continue;
+      if (!rule || payload.disabledLoginFields?.includes(role)) continue;
       const candidates = visible.filter(
         (input) => input.getAttribute(rule.by) === rule.value,
       );
       const input = candidates[0];
       if (candidates.length !== 1 || !input)
         return {
-          error: `Mapped ${role} input is missing, hidden or ambiguous. Update Advanced autofill.`,
+          error: `Mapped ${role} input is missing, hidden or ambiguous. Update the field’s Name or ID in Aeglo.`,
         };
       if (role === "username" && !["text", "email", "tel"].includes(input.type))
         return {
@@ -221,22 +228,62 @@ export function fillDocument(
     set(fields[0]!, payload.otp ?? "");
     return 1;
   }
+  const customTargets: { input: HTMLInputElement; value: string }[] = [];
+  for (const field of payload.customFields ?? []) {
+    if (!field.value) continue;
+    if (truncated)
+      return { error: "Page is too complex to safely match custom fields." };
+    if (field.mapping && field.mapping.origin !== origin)
+      return { error: "Custom field mapping belongs to another website." };
+    const candidates = visible.filter(
+      (input) =>
+        [
+          "text",
+          "email",
+          "tel",
+          "url",
+          "number",
+          "date",
+          "month",
+          "password",
+        ].includes(input.type) &&
+        (field.mapping
+          ? input.getAttribute(field.mapping.by) === field.mapping.value
+          : input.autocomplete.split(" ").at(-1) ===
+              (field.token ?? field.name.toLowerCase()) ||
+            input.name === field.name ||
+            input.id === field.name),
+    );
+    if (field.mapping && candidates.length !== 1)
+      return {
+        error:
+          "A custom field input is missing, hidden or ambiguous. Check its Name or ID.",
+      };
+    if (candidates.length !== 1) continue;
+    const input = candidates[0]!;
+    if (customTargets.some((target) => target.input === input))
+      return { error: "Multiple custom fields target the same input." };
+    customTargets.push({ input, value: field.value });
+  }
   if (payload.mode === "fields") {
-    let count = 0;
+    const targets = [...customTargets];
     for (const [token, value] of Object.entries(payload.fields ?? {})) {
       const fields = visible.filter(
         (i) => i.autocomplete.split(" ").at(-1) === token,
       );
       if (fields.length === 1 && value) {
-        set(fields[0]!, value);
-        count++;
+        if (targets.some((target) => target.input === fields[0]))
+          return { error: "Multiple fields target the same input." };
+        targets.push({ input: fields[0]!, value });
       }
     }
-    return count;
+    for (const target of targets) set(target.input, target.value);
+    return targets.length;
   }
   const passwords = visible.filter(
     (i) =>
       i.type === "password" &&
+      !customTargets.some((target) => target.input === i) &&
       (!mappedUser ||
         (i.form === mappedUser.form &&
           i.getRootNode() === mappedUser.getRootNode())),
@@ -244,25 +291,29 @@ export function fillDocument(
   const current = passwords.filter(
     (i) => i.autocomplete === "current-password",
   );
-  const pass =
-    mappedPass ??
-    (current.length === 1
-      ? current[0]
-      : passwords.length === 1 && passwords[0]!.autocomplete !== "new-password"
-        ? passwords[0]
-        : undefined);
+  const pass = payload.disabledLoginFields?.includes("password")
+    ? undefined
+    : (mappedPass ??
+      (current.length === 1
+        ? current[0]
+        : passwords.length === 1 &&
+            passwords[0]!.autocomplete !== "new-password"
+          ? passwords[0]
+          : undefined));
   const users = visible.filter(
     (i) =>
       ["text", "email"].includes(i.type) &&
+      !customTargets.some((target) => target.input === i) &&
       (i.autocomplete === "username" ||
         i.type === "email" ||
         /user|email|login/i.test(i.name + i.id)) &&
       (!pass?.form || i.form === pass.form),
   );
-  const user =
-    mappedUser ??
-    users.find((i) => i.autocomplete === "username") ??
-    (users.length === 1 ? users[0] : undefined);
+  const user = payload.disabledLoginFields?.includes("username")
+    ? undefined
+    : (mappedUser ??
+      users.find((i) => i.autocomplete === "username") ??
+      (users.length === 1 ? users[0] : undefined));
   if (
     mapping &&
     user &&
@@ -272,14 +323,41 @@ export function fillDocument(
     return {
       error: "Mapped and detected inputs do not belong to the same form.",
     };
-  if (!pass) {
-    if (passwords.length === 0 && user) {
-      set(user, payload.username ?? "");
-      return 1;
-    }
+  const anchor = user ?? pass ?? customTargets[0]?.input;
+  if (
+    customTargets.some(
+      (target) =>
+        target.input === user ||
+        target.input === pass ||
+        (anchor &&
+          (target.input.form !== anchor.form ||
+            target.input.getRootNode() !== anchor.getRootNode())),
+    )
+  )
+    return {
+      error:
+        "Custom fields must target distinct inputs in the same login form.",
+    };
+  const fillUser = !!user && !payload.disabledLoginFields?.includes("username");
+  const fillPass = !!pass && !payload.disabledLoginFields?.includes("password");
+  if (
+    !pass &&
+    passwords.length > 0 &&
+    !payload.disabledLoginFields?.includes("password")
+  )
     return 0;
+  let count = 0;
+  if (fillUser) {
+    set(user!, payload.username ?? "");
+    count++;
   }
-  if (user) set(user, payload.username ?? "");
-  set(pass, payload.password ?? "");
-  return user ? 2 : 1;
+  if (fillPass) {
+    set(pass!, payload.password ?? "");
+    count++;
+  }
+  for (const target of customTargets) {
+    set(target.input, target.value);
+    count++;
+  }
+  return count;
 }

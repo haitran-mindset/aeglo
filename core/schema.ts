@@ -12,37 +12,31 @@ export const itemTypes = [
 ] as const;
 export type ItemType = (typeof itemTypes)[number];
 const text = z.string().max(100_000);
-export const fieldSchema = z
-  .object({
-    name: z.string().min(1).max(100),
-    value: text,
-    kind: z.enum(["text", "secret", "url", "date"]).default("text"),
-  })
-  .strict();
 export const inputMappingSchema = z
   .object({
     by: z.enum(["id", "name"]),
     value: z.string().min(1, "Enter the exact input name or id.").max(200),
   })
   .strict();
+const httpsOriginSchema = z
+  .string()
+  .max(2000)
+  .refine((value) => {
+    try {
+      const url = new URL(value);
+      return (
+        url.protocol === "https:" &&
+        url.origin === value &&
+        !url.username &&
+        !url.password
+      );
+    } catch {
+      return false;
+    }
+  }, "Mapping requires an exact HTTPS origin without a path.");
 export const autofillMappingSchema = z
   .object({
-    origin: z
-      .string()
-      .max(2000)
-      .refine((value) => {
-        try {
-          const url = new URL(value);
-          return (
-            url.protocol === "https:" &&
-            url.origin === value &&
-            !url.username &&
-            !url.password
-          );
-        } catch {
-          return false;
-        }
-      }, "Mapping requires an exact HTTPS origin without a path."),
+    origin: httpsOriginSchema,
     username: inputMappingSchema.optional(),
     password: inputMappingSchema.optional(),
   })
@@ -51,6 +45,17 @@ export const autofillMappingSchema = z
     (value) => !!value.username || !!value.password,
     "Configure at least one input or remove this mapping.",
   );
+export const fieldSchema = z
+  .object({
+    name: z.string().min(1).max(100),
+    value: text,
+    autofillMappings: z
+      .array(inputMappingSchema.extend({ origin: httpsOriginSchema }).strict())
+      .max(30)
+      .optional(),
+    kind: z.enum(["text", "secret", "url", "date"]).default("text"),
+  })
+  .strict();
 export type AutofillMapping = z.infer<typeof autofillMappingSchema>;
 const itemBaseSchema = z
   .object({
@@ -75,6 +80,10 @@ const itemBaseSchema = z
       )
       .max(30)
       .default([]),
+    disabledLoginFields: z
+      .array(z.enum(["username", "password"]))
+      .max(2)
+      .optional(),
     autofillMappings: z.array(autofillMappingSchema).max(30).optional(),
     notes: text.default(""),
     fields: z.array(fieldSchema).max(100).default([]),
@@ -135,6 +144,19 @@ function validateItem(
       }
     }),
   );
+  for (const field of item.fields) {
+    const rules = field.autofillMappings ?? [];
+    if (
+      new Set(rules.map((rule) => rule.origin)).size !== rules.length ||
+      rules.some((rule) => !origins.has(rule.origin))
+    )
+      ctx.addIssue({
+        code: "custom",
+        path: ["fields"],
+        message:
+          "Each custom field requires unique matching rules for saved HTTPS websites.",
+      });
+  }
   if (mappings.some((mapping) => !origins.has(mapping.origin)))
     ctx.addIssue({
       code: "custom",

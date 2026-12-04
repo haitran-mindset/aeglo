@@ -18,7 +18,7 @@ export function changesBetween(
   if (different(["password"])) changes.push("password");
   if (different(["totp"])) changes.push("totp");
   if (different(["urls", "autofillMappings"])) changes.push("websites");
-  if (different(["fields"])) changes.push("fields");
+  if (different(["fields", "disabledLoginFields"])) changes.push("fields");
   if (different(["folder", "tags"])) changes.push("organization");
   if (different(["title", "username"])) changes.push("title");
   if (different(["notes"])) changes.push("notes");

@@ -237,6 +237,7 @@ test("inline menu exposes titles only and keyboard fills the focused form withou
       }),
     );
     const site = await context.newPage();
+    await site.emulateMedia({ colorScheme: "dark" });
     await site.goto(origin + "/login");
     await site.bringToFront();
     await site.getByLabel("Password", { exact: true }).focus();
@@ -250,6 +251,18 @@ test("inline menu exposes titles only and keyboard fills the focused form withou
       .frames()
       .find((frame) => frame.url().includes("/inline.html"))!;
     await expect(menu.getByRole("option")).toHaveCount(2);
+    expect(
+      await menu
+        .locator(".account-icon")
+        .first()
+        .evaluate((el) => el.getBoundingClientRect().width),
+    ).toBeGreaterThanOrEqual(40);
+    await expect(menu.locator(".account-icon svg")).toHaveCount(2);
+    expect(
+      await menu
+        .locator("body")
+        .evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true);
     await expect(menu.locator("body")).not.toContainText("private-first");
     expect(
       await site.evaluate(() =>

@@ -70,19 +70,19 @@ test("editor saves literal Identity mapping; preview highlights without changing
   await dialog
     .getByLabel("Website URL", { exact: true })
     .fill(origin + "/login");
-  await dialog.getByRole("button", { name: /^Advanced autofill/ }).click();
+  await chooseSelect(
+    dialog.getByLabel("username input match", { exact: true }),
+    "id",
+  );
   await dialog
-    .getByRole("button", { name: "Add mapping", exact: true })
-    .click();
-  await dialog
-    .getByLabel("Mapping 1 username value", { exact: true })
+    .getByLabel("username exact id", { exact: true })
     .fill("identity");
   await chooseSelect(
-    dialog.getByLabel("Mapping 1 password attribute", { exact: true }),
+    dialog.getByLabel("password input match", { exact: true }),
     "name",
   );
   await dialog
-    .getByLabel("Mapping 1 password value", { exact: true })
+    .getByLabel("password exact name", { exact: true })
     .fill("Secret");
   await site.evaluate(() => {
     document.body.dataset.inputs = "0";
@@ -149,10 +149,10 @@ test("editor saves literal Identity mapping; preview highlights without changing
   await page.locator(".item-select").click();
   await page.getByRole("button", { name: "Edit", exact: true }).click();
   await expect(
-    page.getByLabel("Mapping 1 username value", { exact: true }),
+    page.getByLabel("username exact id", { exact: true }),
   ).toHaveValue("identity");
   await expect(
-    page.getByLabel("Mapping 1 password value", { exact: true }),
+    page.getByLabel("password exact name", { exact: true }),
   ).toHaveValue("Secret");
 });
 

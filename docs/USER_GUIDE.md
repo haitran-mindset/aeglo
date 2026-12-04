@@ -56,13 +56,19 @@ In the popup, choose Favorites above the item list to see active starred items; 
 
 On a supported HTTPS tab, the popup initially selects This website and lists active logins whose saved origin matches exactly. All items returns to the full list; no-match messaging explains the empty state. Website access and autosave are separate: Manage autosave opens the existing Settings control. Autofill temporarily disables its button while pending, shows a Filled check for two seconds after success, and shows a specific error on failure. Filled describes form input only, never a successful login. Card/Identity confirmation remains required; close its confirmation dialog after reviewing the result. No new inline dropdown or keyboard-selection workflow was added in this scope.
 
-## Advanced autofill
+## Field matching for autofill
 
-For a login page Aeglo cannot detect, open the target HTTPS website, open Aeglo from the browser toolbar, and create or edit a Login item. Add the website URL, expand **Advanced autofill**, select its origin and choose **Add mapping**. For Username and Password, choose **ID**, **Name**, or **Automatic**. For `<input name="Identity" id="identity">`, choose Username → ID → `identity` (or Name → `Identity`). Values are literal and case-sensitive, not CSS selectors.
+For a login page Aeglo cannot detect, open the target HTTPS website, open Aeglo from the browser toolbar, and create or edit a Login item. Add the website URL. In the label row above Username and Password, choose **Auto** (the default), **Name**, or **ID**. When using Name or ID, enter the exact attribute value below the selector. With multiple HTTPS websites, choose the target website beside each field. Remove an unused Username or Password with its × button, and use **Add username** or **Add password** to bring it back. Removed fields are not autofilled, and removing a field clears its current value and manual mappings in the saved item; earlier encrypted history is retained. For `<input name="Identity" id="identity">`, choose Username → ID → `identity` (or Name → `Identity`). Values are literal and case-sensitive, not CSS selectors.
 
 Choose **Test mapping** to highlight configured inputs for about 2.5 seconds without filling values, then save the item. Testing requires the target website to be the active tab; use the toolbar popup rather than the full-page dashboard. Normal Autofill then applies the saved rule only on that exact HTTPS origin. An Automatic field retains detection within the matching form.
 
 Missing or ambiguous fields, hidden/readonly inputs, invalid field types and fields in different forms are refused before filling. Password rules cannot target new-password fields. Rules are stored in the encrypted vault and retained in Aeglo JSON exports and encrypted backups; CSV does not preserve them. Direct on-page input picking is not included.
+
+### Custom field matching
+
+Custom fields on Login, Card, Identity and Custom items provide the same compact Auto/Name/ID selector above a full-width value input. Name and ID rules are scoped to an exact saved HTTPS website. Auto matches a unique input using its exact field name or a recognized autocomplete token; ambiguous automatic matches are skipped. An invalid explicit rule blocks the fill before any values change. Custom fields in a login must target distinct inputs in the same form; mapped PIN/password fields are excluded from standard password detection.
+
+Login autofill includes custom fields after the user selects an account. Card, Identity and Custom item filling requires confirmation; Custom items must match a saved HTTPS website. The preview button above applies to Username/Password mappings. Custom matching rules are preserved in encrypted items, version history, JSON exports and encrypted backups. CSV omits them.
 
 ## Inline account menu and Side Panel
 

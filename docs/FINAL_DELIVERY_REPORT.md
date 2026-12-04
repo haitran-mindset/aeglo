@@ -137,3 +137,23 @@ Translated the Product Specification and this report into English while preservi
 Verification: 108/108 core tests; 5/5 targeted E2E on Chromium and 5/5 on Chrome, including an English UI scenario with browser locale vi-VN. The targeted runs cover timeline, Trash, Settings, and default view/category preferences; the entire E2E suite was not rerun for this release. TypeScript, ESLint, Prettier, production build, bundle checks, and ZIP integrity passed.
 
 Artifact: `.output/aeglo-0.2.1-chrome.zip`. SHA-256: `ae2d222473fd556f04f59f5779b9916c3299292546d53ffa1fffb8ea9f1b0aa8`. Upload this package as version 0.2.1 in the Chrome Web Store dashboard. Store submission remains manual.
+
+## Field matching and compact autofill — 0.2.2
+
+Fixed onboarding artwork margins for the 400px popup and 320px side panel, preventing horizontal overflow. Login fields now expose Auto/Name/ID controls directly; manual rules remain scoped to exact saved HTTPS origins. Removed login fields can be added again and are skipped by both toolbar and inline autofill. Their state is stored in encrypted item snapshots and participates in version history. Existing items retain their previous behavior. Mapping preview and removal of rules for deleted website URLs remain available.
+
+Inline account rows now use larger SVG key icons, stronger titles and a lighter focus treatment; keyboard navigation and no-submit behavior are preserved. This website item icons are also larger.
+
+Verification: 109/109 core tests and 13/13 targeted E2E on each of Chromium and Chrome, including popup/side-panel overflow, literal mappings, per-origin rules, removing/readding fields, disabled-field toolbar/inline fills, ambiguous password inputs, and keyboard account selection. TypeScript, ESLint, Prettier, production build, bundle checks and ZIP integrity passed. The complete E2E suite was not rerun.
+
+Artifact: `.output/aeglo-0.2.2-chrome.zip`. SHA-256: `74c4e76b413d0f33a6a05eb08e382c17a888313adba1c3541ece0df41223856c`.
+
+## Compact field matching and custom targets — 0.2.3
+
+Moved Auto/Name/ID selectors into the label row while keeping the value input full width. Exact identifiers occupy a separate full-width row only when needed. Replaced repeated per-field HTTPS notes with one contextual Websites hint, hidden once a valid HTTPS website is present.
+
+Added optional exact-origin rules to custom fields on Login, Card, Identity and Custom items. Rules are validated against saved URLs, retained in encrypted snapshots/history and JSON backups, and remain optional for existing records. Login toolbar/inline fills include custom fields; Custom items use the existing confirmed-sharing flow and require a matching saved HTTPS URL. Auto resolves unique literal name/ID or recognized autocomplete targets. Explicit missing/ambiguous targets and conflicting targets fail before writes. Mapped custom PIN/password inputs are excluded from standard password inference; card month inputs remain supported. Orphaned custom rules can be removed in the editor. No dependencies or IndexedDB/cryptographic envelope version changes.
+
+Verification: 112/112 core tests; full Chromium E2E initially 52/54 passed, with the unlock/default-view and Settings layout tests failing. Both passed on a focused 2/2 rerun without code changes. New custom-field and compact-form scenarios passed in the full run. A separate Chrome run passed 18/18 related E2E with zero skipped/flaky tests. TypeScript, ESLint, Prettier, production build, bundle checks and ZIP integrity passed. Static review found two issues (month inputs and custom password candidates), both fixed and covered by E2E.
+
+Artifact: `.output/aeglo-0.2.3-chrome.zip`. SHA-256: `66157f6b82fa24a5494033b3471377ea2b1e42b3485ded74d93bb98a8a16f60e`. Store submission remains manual.

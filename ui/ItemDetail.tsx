@@ -122,7 +122,7 @@ export function ItemDetail({
       )}
       {onFill &&
         item.status === "active" &&
-        ["login", "card", "identity"].includes(item.type) && (
+        ["login", "card", "identity", "custom"].includes(item.type) && (
           <section className="detail-autofill" aria-label="Autofill">
             <div className="detail-autofill-heading">
               <span className="site-autofill-icon">

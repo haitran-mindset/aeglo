@@ -32,6 +32,21 @@ function text(tag: string, value: string, className?: string) {
   if (className) node.className = className;
   return node;
 }
+function icon(path: string, className: string) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.8");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("class", className);
+  const shape = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  shape.setAttribute("d", path);
+  svg.append(shape);
+  return svg;
+}
 const header = text("header", "");
 header.append(text("strong", "Aeglo"), text("span", "Choose an account"));
 const content = text("div", "Loading accounts…", "content");
@@ -78,10 +93,16 @@ void send<Listing>("inline-list")
       button.setAttribute("role", "option");
       button.setAttribute("aria-selected", "false");
       button.tabIndex = index === 0 ? 0 : -1;
-      button.append(
-        text("span", "⚿", "account-icon"),
-        text("strong", item.title),
+      const badge = text("span", "", "account-icon");
+      badge.append(
+        icon(
+          "M15.5 7.5h.01M21 7.5a5.5 5.5 0 0 1-8.7 4.5L5 19.3H2v-3l7.3-7.3A5.5 5.5 0 1 1 21 7.5Z",
+          "key-icon",
+        ),
       );
+      const copy = text("span", "", "account-copy");
+      copy.append(text("strong", item.title), text("small", "Fill login"));
+      button.append(badge, copy, icon("M7 17 17 7M7 7h10v10", "account-arrow"));
       button.addEventListener("focus", () => {
         for (const option of list.querySelectorAll<HTMLButtonElement>(
           "button",

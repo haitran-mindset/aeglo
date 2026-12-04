@@ -1,3 +1,4 @@
+import { customFillFields } from "../core/field-targets";
 import { createInlineHandler } from "../core/inline-background";
 import { defineBackground } from "wxt/utils/define-background";
 import { browser } from "wxt/browser";
@@ -510,30 +511,24 @@ export default defineBackground(() => {
                 throw new VaultError("Website or session changed.");
               let payload: FillPayload;
               if (req.kind === "personal") {
-                if (!req.confirmed || !["card", "identity"].includes(item.type))
+                if (
+                  !req.confirmed ||
+                  !["card", "identity", "custom"].includes(item.type)
+                )
                   throw new VaultError(
                     "Confirm sharing this item with the website first.",
                   );
-                const names: Record<string, string> = {
-                  cardholder: "cc-name",
-                  "card number": "cc-number",
-                  "expiration month (yyyy-mm)": "cc-exp",
-                  cvv: "cc-csc",
-                  "full name": "name",
-                  email: "email",
-                  phone: "tel",
-                  address: "street-address",
-                  company: "organization",
-                  "date of birth": "bday",
+                if (
+                  item.type === "custom" &&
+                  !item.urls.some((url) => matchesOrigin(url, req.origin))
+                )
+                  throw new VaultError(
+                    "Custom autofill requires an exact saved HTTPS website.",
+                  );
+                payload = {
+                  mode: "fields",
+                  customFields: customFillFields(item, req.origin),
                 };
-                const fields: Record<string, string> = Object.create(
-                  null,
-                ) as Record<string, string>;
-                for (const field of item.fields) {
-                  const token = names[field.name.toLowerCase()];
-                  if (token) fields[token] = field.value;
-                }
-                payload = { mode: "fields", fields };
               } else {
                 if (
                   item.type !== "login" ||
@@ -550,6 +545,8 @@ export default defineBackground(() => {
                         mapping: item.autofillMappings?.find(
                           (mapping) => mapping.origin === req.origin,
                         ),
+                        customFields: customFillFields(item, req.origin),
+                        disabledLoginFields: item.disabledLoginFields,
                         username: item.username,
                         password: item.password,
                       };

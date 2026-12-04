@@ -56,7 +56,7 @@ header small {
 }
 .accounts {
   display: grid;
-  gap: 4px;
+  gap: 8px;
 }
 button {
   font: inherit;
@@ -70,7 +70,7 @@ button {
   border-radius: 10px;
   background: transparent;
   text-align: left;
-  padding: 10px;
+  padding: 12px;
   width: 100%;
   color: inherit;
 }
@@ -86,8 +86,8 @@ button {
   background: #fff2c4;
   color: #926000;
   border-radius: 8px;
-  width: 30px;
-  height: 30px;
+  width: 42px;
+  height: 42px;
   flex-shrink: 0;
 }
 .account:hover,
@@ -157,5 +157,54 @@ button:disabled {
   }
   .content {
     scrollbar-color: #7e7048 transparent;
+  }
+}
+
+.account {
+  min-width: 0;
+  box-shadow: inset 0 0 0 1px #92600010;
+}
+.account-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.account strong {
+  font-size: 13px;
+}
+.account-copy small {
+  font-size: 11px;
+  color: #6f6b60;
+}
+.key-icon {
+  width: 23px;
+  height: 23px;
+}
+.account-arrow {
+  width: 17px;
+  height: 17px;
+  color: #926000;
+  flex-shrink: 0;
+}
+.account-icon {
+  border-radius: 12px;
+}
+.account:focus-visible {
+  outline-width: 1px;
+  outline-offset: -1px;
+}
+.content {
+  overflow-x: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  .account {
+    box-shadow: inset 0 0 0 1px #f3c55516;
+  }
+  .account-copy small {
+    color: #b2ad9e;
+  }
+  .account-arrow {
+    color: #f3c555;
   }
 }
