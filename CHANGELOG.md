@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0 — 2026-12-06
+
+- Set the extension release version to 1.0.0. Functionality is unchanged from 0.2.3.
+
 ## 0.2.3
 
 - Keep login inputs full width with compact field matching controls in the label row and one contextual HTTPS hint.

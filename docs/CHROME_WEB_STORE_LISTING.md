@@ -1,4 +1,4 @@
-# Chrome Web Store submission — Aeglo 0.2.3
+# Chrome Web Store submission — Aeglo 1.0.0
 
 Prepared 2026-12-04. Submission requires the owner's signed-in publisher account. This document is a ready-to-review listing draft, not a claim of approval or independent security certification.
 
@@ -70,10 +70,10 @@ No remotely hosted executable code is used. Fonts, WASM, icons and scripts are b
 
 ## Assets and package
 
-Package: `.output/aeglo-0.2.3-chrome.zip` (upload ZIP contents with manifest.json at root, not a ZIP of the project).
+Package: `.output/aeglo-1.0.0-chrome.zip` (upload ZIP contents with manifest.json at root, not a ZIP of the project).
 
 Store icon: `public/icon/128.png`.
 
-Ready-to-upload screenshots will be placed in `docs/store/screenshots/` at 1280×800. Screenshots show synthetic demonstration data, never real credentials.
+Ready-to-upload screenshots are in `docs/store/screenshots/`: five 1280×800 RGB JPEGs showing actual light/dark popup UI side by side. Screens: Vault, item editor, Generator, Security and Settings. Original 400×600 popup PNGs are in `raw/`. Screenshots use synthetic demonstration data, never real credentials.
 
 No fee payment, legal account registration, identity verification or developer-agreement acceptance is performed on the owner's behalf. Submit-for-review and public distribution are authorized by the user's request once the publisher account is available; Store review controls actual publication timing.
