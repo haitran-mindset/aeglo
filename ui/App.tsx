@@ -40,7 +40,10 @@ import {
   AlertTriangle,
   MoreHorizontal,
   Pencil,
+  PanelRightOpen,
+  QrCode,
 } from "lucide-react";
+import { Authenticator } from "./Authenticator";
 import type { Snapshot } from "../core/vault-service";
 import type { Item, ItemType } from "../core/schema";
 import { auditItems, matchesOrigin } from "../core/security";
@@ -61,7 +64,7 @@ const initial: Snapshot = {
   sessionToken: null,
   revision: null,
 };
-type Page = "vault" | "generator" | "security" | "settings";
+type Page = "vault" | "authenticator" | "generator" | "security" | "settings";
 type Filter =
   | "all"
   | "site"
@@ -108,7 +111,18 @@ export function App({ compact }: { compact: boolean }) {
     [targetPassword, setTargetPassword] = useState(""),
     [filtersOpen, setFiltersOpen] = useState(false),
     [switching, setSwitching] = useState(false),
-    [share, setShare] = useState<Item | null>(null);
+    [share, setShare] = useState<Item | null>(null),
+    [windowId, setWindowId] = useState<number | undefined>(undefined);
+  const isSidePanel =
+    typeof document !== "undefined" &&
+    document.body.classList.contains("sidepanel-body");
+  useEffect(() => {
+    if (!compact || isSidePanel) return;
+    void browser.windows
+      .getCurrent()
+      .then((win) => setWindowId(win.id))
+      .catch(() => {});
+  }, [compact, isSidePanel]);
   useEffect(() => {
     setDeletePassword("");
   }, [confirmDelete]);
@@ -592,6 +606,13 @@ export function App({ compact }: { compact: boolean }) {
               </nav>
               <div className="sidebar-bottom">
                 <button
+                  onClick={() => navigate("authenticator")}
+                  className={page === "authenticator" ? "active" : ""}
+                >
+                  <QrCode size={18} />
+                  Authenticator
+                </button>
+                <button
                   onClick={() => navigate("generator")}
                   className={page === "generator" ? "active" : ""}
                 >
@@ -662,6 +683,20 @@ export function App({ compact }: { compact: boolean }) {
                 >
                   <Search size={19} />
                 </button>
+                <button
+                  className={
+                    "icon-button" + (page === "authenticator" ? " active" : "")
+                  }
+                  aria-label="Authenticator"
+                  title="Authenticator"
+                  onClick={() =>
+                    navigate(
+                      page === "authenticator" ? "vault" : "authenticator",
+                    )
+                  }
+                >
+                  <QrCode size={18} />
+                </button>
                 {compact && (
                   <button
                     className="icon-button"
@@ -684,6 +719,26 @@ export function App({ compact }: { compact: boolean }) {
                 >
                   <LockKeyhole size={18} />
                 </button>
+                {compact && !isSidePanel && (
+                  <button
+                    className="icon-button"
+                    aria-label="Open browser side panel"
+                    title="Open browser side panel"
+                    disabled={windowId === undefined}
+                    onClick={() => {
+                      if (windowId !== undefined)
+                        void browser.sidePanel
+                          .open({ windowId })
+                          .catch(() =>
+                            setError(
+                              "Could not open the side panel. Try again from the browser toolbar.",
+                            ),
+                          );
+                    }}
+                  >
+                    <PanelRightOpen size={17} />
+                  </button>
+                )}
                 {!compact && (
                   <button
                     className="primary small"
@@ -1417,6 +1472,38 @@ export function App({ compact }: { compact: boolean }) {
                     )
                   )}
                 </div>
+              ) : page === "authenticator" ? (
+                <Authenticator
+                  items={data.items}
+                  siteOrigin={tab?.origin}
+                  canFill={compact && !!tab && data.preferences.autofill}
+                  fillContext={String(siteRevision)}
+                  onFillOtp={async (id) => {
+                    if (!tab)
+                      throw new Error(
+                        "Open the intended HTTPS website and retry.",
+                      );
+                    await request({
+                      action: "fill",
+                      kind: "otp",
+                      confirmed: true,
+                      id,
+                      tabId: tab.id,
+                      origin: tab.origin,
+                    });
+                    await refresh();
+                  }}
+                  onSaveItems={async (newItems) => {
+                    for (const item of newItems) {
+                      await request({ action: "save", item });
+                    }
+                    await refresh();
+                  }}
+                  onOpenItem={(id) => {
+                    navigate("vault");
+                    setSelected(id);
+                  }}
+                />
               ) : page === "generator" ? (
                 <Generator
                   onUse={(password) => setEditor(emptyItem("login", password))}

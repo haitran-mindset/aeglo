@@ -403,6 +403,39 @@ export default defineBackground(() => {
               await service.recordActivity("verification-succeeded");
               break;
             }
+            case "verify-totp-export": {
+              service.getSession();
+              await service.verify(req.password);
+              await service.recordActivity("verification-succeeded");
+              break;
+            }
+            case "capture-tab-qr": {
+              service.getSession();
+              const [tab] = await browser.tabs.query({
+                active: true,
+                lastFocusedWindow: true,
+              });
+              if (!tab?.id || tab.windowId === undefined) {
+                throw new VaultError(
+                  "Open a webpage with a visible QR code and retry.",
+                );
+              }
+              if (tab.url && !tab.url.startsWith("http")) {
+                throw new VaultError(
+                  "Switch to a webpage tab with a visible QR code, or open Aeglo from the toolbar popup on that page.",
+                );
+              }
+              try {
+                value = await browser.tabs.captureVisibleTab(tab.windowId, {
+                  format: "png",
+                });
+              } catch {
+                throw new VaultError(
+                  "Could not capture this tab. Open Aeglo from the toolbar popup on the webpage, or enable Aeglo on this site first.",
+                );
+              }
+              break;
+            }
             case "current-tab": {
               service.getSession();
               const [tab] = await browser.tabs.query({

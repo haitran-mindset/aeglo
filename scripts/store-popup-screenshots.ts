@@ -29,6 +29,10 @@ try {
         title,
         username,
         password: `Synthetic-${title}-demo-password-42!`,
+        totp:
+          title === "GitHub" || title === "Google"
+            ? "JBSWY3DPEHPK3PXP"
+            : undefined,
         urls: [url],
         favorite: title === "GitHub",
         createdAt: Date.now(),
@@ -77,6 +81,7 @@ try {
       ["Generator", "03-generator", "Password generator"],
       ["Security", "04-security", "Security overview"],
       ["Settings", "05-settings", "Settings"],
+      ["Authenticator", "06-authenticator", "Authenticator"],
     ] as const) {
       await page.getByRole("button", { name: menu, exact: true }).click();
       await expect(

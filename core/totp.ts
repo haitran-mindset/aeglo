@@ -3,17 +3,33 @@ export type TotpConfig = {
   algorithm: "SHA-1" | "SHA-256" | "SHA-512";
   digits: 6 | 8;
   period: number;
+  issuer?: string;
+  label?: string;
 };
 export function parseTotp(input: string): TotpConfig {
   let secret = input,
     algorithm: TotpConfig["algorithm"] = "SHA-1",
     digits: 6 | 8 = 6,
-    period = 30;
+    period = 30,
+    issuer: string | undefined,
+    label: string | undefined;
   if (input.startsWith("otpauth://")) {
     const uri = new URL(input);
     if (uri.protocol !== "otpauth:" || uri.hostname !== "totp")
       throw new Error("Only TOTP URIs are supported.");
     secret = uri.searchParams.get("secret") ?? "";
+    const rawPath = decodeURIComponent(uri.pathname.replace(/^\/+/, "")).trim();
+    const paramIssuer = uri.searchParams.get("issuer")?.trim();
+    if (rawPath.includes(":")) {
+      const idx = rawPath.indexOf(":");
+      const prefix = rawPath.slice(0, idx).trim();
+      const rest = rawPath.slice(idx + 1).trim();
+      issuer = paramIssuer || prefix || undefined;
+      label = rest || rawPath;
+    } else {
+      issuer = paramIssuer || undefined;
+      label = rawPath || undefined;
+    }
     const algo = (uri.searchParams.get("algorithm") ?? "SHA1")
       .toUpperCase()
       .replace("-", "");
@@ -34,7 +50,25 @@ export function parseTotp(input: string): TotpConfig {
     period > 120
   )
     throw new Error("Invalid TOTP secret or period");
-  return { secret, algorithm, digits, period };
+  return { secret, algorithm, digits, period, issuer, label };
+}
+export function buildOtpAuthUri(
+  input: string,
+  options?: { issuer?: string; label?: string },
+): string {
+  const config = parseTotp(input);
+  const issuer = (options?.issuer ?? config.issuer ?? "").trim();
+  const label = (options?.label ?? config.label ?? "Account").trim();
+  const path =
+    issuer && !label.startsWith(`${issuer}:`) ? `${issuer}:${label}` : label;
+  const params = new URLSearchParams({
+    secret: config.secret,
+    algorithm: config.algorithm.replace("-", ""),
+    digits: String(config.digits),
+    period: String(config.period),
+  });
+  if (issuer) params.set("issuer", issuer);
+  return `otpauth://totp/${encodeURIComponent(path)}?${params.toString()}`;
 }
 export function decodeBase32(value: string): Uint8Array<ArrayBuffer> {
   let bits = 0,

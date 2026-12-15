@@ -24,7 +24,15 @@ Card/identity filling requires selecting the item and confirming the target webs
 
 Generator supports random passwords, PINs, and passphrases from a local wordlist. Enable desired character sets, ambiguity exclusions and optional extra characters. The random-bit estimate applies only to generated output. The local wordlist is intentionally displayed; use enough words for the strength you need.
 
-Save a Base32 TOTP secret or otpauth TOTP URI on a login, or import a PNG/JPEG/WebP QR image up to 5 MiB and 4096 pixels. TOTP supports SHA-1/256/512, six/eight digits and 15–120 second periods. Keep your device clock accurate. Storing a password and its TOTP secret together weakens factor independence.
+Save a Base32 TOTP secret or `otpauth://` TOTP URI on a login, or open the **Authenticator** view (from the header QR icon or dashboard sidebar) to manage all live 2FA codes in one place. Authenticator supports:
+
+- **Live codes and countdown**: real-time 6/8-digit codes with expiration warnings, one-click copy, and OTP autofill on matching HTTPS sites.
+- **Scan tab QR**: capture and decode a visible `otpauth://` or `otpauth-migration://` QR code on the active webpage using a user-triggered `activeTab` capture (pixel buffers are cleared immediately after decoding).
+- **Import QR image**: decode PNG, JPEG, or WebP QR images up to 5 MiB and 4096 pixels, including **Google Authenticator batch exports** (`otpauth-migration://offline?data=...`) with an account selection preview.
+- **Add manually**: create a standalone authenticator entry (service title, optional account, and secret/URI) without requiring a password.
+- **Export QR**: reveal a single `otpauth://` QR code or multi-account Google Authenticator migration QR batches from Authenticator or Item Details after verifying your master password.
+
+TOTP supports SHA-1/256/512, six/eight digits and 15–120 second periods. Keep your device clock accurate. Storing a password and its TOTP secret together weakens factor independence.
 
 ## Backup and restore
 
@@ -74,7 +82,7 @@ Login autofill includes custom fields after the user selects an account. Card, I
 
 Enable Aeglo on the HTTPS website from the popup first. Focus a login field and click the gold Aeglo launcher, or press Alt+ArrowDown. Use Up/Down (or Home/End) to select an account, Enter to fill, and Escape to close. Aeglo fills only the current form after your selection and never submits it. Only exact-origin active logins appear, up to eight; use Open Aeglo for more accounts or to unlock. Expired/changed menus must be reopened. For OTP and new-password fields, the launcher opens the popup.
 
-Settings → Browser integration → Open Browser Side Panel keeps Aeglo beside the page. Website access and autofill preferences still apply. Closing a view does not bypass automatic locking.
+Use the **Open browser side panel** button in the popup header (or Settings → Browser integration → Open Browser Side Panel) to keep Aeglo beside the page. Website access and autofill preferences still apply. Closing a view does not bypass automatic locking.
 
 ## Security Activity and Integrity Check
 

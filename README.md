@@ -35,7 +35,7 @@ pnpm format:check
 - Encrypted IndexedDB, typed item CRUD, eight secret types, custom fields, favorites, folders, tags, archive/trash, bulk operations, and atomic moves between vaults.
 - 400×600 popup and full-page vault; onboarding, unlock, local search, generator, local security checks, settings, light/dark/system themes.
 - Explicit top-frame autofill, OTP and new-password filling; optional per-site submission capture and trusted save/update confirmation.
-- Random password/PIN/passphrase generator; RFC 6238 TOTP and local QR-image import.
+- Random password/PIN/passphrase generator; dedicated Authenticator view with RFC 6238 TOTP, live countdown, active-tab QR scanning, Google Authenticator `otpauth-migration://` batch import, and password-verified QR export.
 - Authenticated encrypted backups, preview/new/merge/replace restore, bounded JSON/CSV imports, reauthenticated plaintext exports with CSV formula protection.
 
 Feature-specific verification and limitations are listed in the matrix. In particular, passkeys, advanced import containers and broad real-site/browser compatibility are not claimed.
@@ -64,7 +64,7 @@ Login items support **Advanced autofill** rules for unusual field names. See [th
 
 Developer Vault provides API Key, Access Token, Database Credentials, Environment Variables, JSON Secrets and Recovery Codes templates, with Project/Environment filters and expiry labels. Reveal, copy and existing-item edit require master-password verification for that view. Permanent item deletion requires a master password in background.
 
-Security contains a persisted Vault Integrity Check and up to 200 encrypted Security Activity entries containing only action enums and timestamps. These do not provide rollback detection, repair, or a tamper-proof audit trail. Settings → Browser integration opens Browser Side Panel. On enabled HTTPS login pages, click the field launcher or press Alt+ArrowDown for inline account selection; use arrow keys, Enter and Escape. No automatic submit is performed. See [the user guide](docs/USER_GUIDE.md) for scope and usage.
+Security contains a persisted Vault Integrity Check and up to 200 encrypted Security Activity entries containing only action enums and timestamps. These do not provide rollback detection, repair, or a tamper-proof audit trail. Open Browser Side Panel directly from the popup header or Settings → Browser integration. On enabled HTTPS login pages, click the field launcher or press Alt+ArrowDown for inline account selection; use arrow keys, Enter and Escape. No automatic submit is performed. See [the user guide](docs/USER_GUIDE.md) for scope and usage.
 
 ## Item history, templates and Trash
 

@@ -16,10 +16,12 @@ import {
   Folder,
   ShieldCheck,
   WandSparkles,
+  QrCode,
 } from "lucide-react";
 import type { Item } from "../core/schema";
 import { totp } from "../core/totp";
 import { matchesOrigin, safeWebsite } from "../core/security";
+import { QrExportModal } from "./QrExportModal";
 import { categories, Secret } from "./shared";
 export function ItemDetail({
   item,
@@ -53,6 +55,7 @@ export function ItemDetail({
     remaining: number;
     period: number;
   } | null>(null);
+  const [exportQr, setExportQr] = useState(false);
   useEffect(() => {
     let active = true;
     const update = () => {
@@ -222,6 +225,15 @@ export function ItemDetail({
               <code>
                 {otp.code.slice(0, 3)} {otp.code.slice(3)}
               </code>
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Export authenticator QR"
+                title="Export authenticator QR"
+                onClick={() => setExportQr(true)}
+              >
+                <QrCode size={16} />
+              </button>
               <CopyButton value={otp.code} label="Copy authenticator code" />
             </div>
             <progress
@@ -230,6 +242,13 @@ export function ItemDetail({
               max={otp.period}
             />
           </div>
+        )}
+        {exportQr && (
+          <QrExportModal
+            items={[item]}
+            initialIds={[item.id]}
+            onClose={() => setExportQr(false)}
+          />
         )}
         {item.fields.map((field, index) =>
           field.kind === "secret" ? (

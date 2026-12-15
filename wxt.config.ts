@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   modules: ["@wxt-dev/module-react"],
   manifest: {
-    name: "Aeglo — Privacy is golden",
+    name: "Aeglo — Password Manager & 2FA",
     description:
       "Local-first encrypted passwords and secrets. No account, cloud, or tracking.",
     minimum_chrome_version: "127",

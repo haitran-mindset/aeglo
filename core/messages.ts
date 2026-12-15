@@ -91,6 +91,8 @@ export const requestSchema = z.discriminatedUnion("action", [
   z
     .object({ action: z.literal("verify-developer"), id: z.uuid(), password })
     .strict(),
+  z.object({ action: z.literal("verify-totp-export"), password }).strict(),
+  z.object({ action: z.literal("capture-tab-qr") }).strict(),
   z.object({ action: z.literal("integrity-check") }).strict(),
   z
     .object({

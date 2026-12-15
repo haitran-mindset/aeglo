@@ -54,7 +54,9 @@ Vendor decoding lives in core/imports with a shared validation/preview builder; 
 
 ## Side panel and inline menu boundaries
 
-`sidepanel.html` is a top-level trusted view sharing the normal session and compact UI, with viewport height/width instead of popup dimensions. Open it with the Settings user-gesture action; the toolbar keeps its popup. Chrome's [Side Panel API](https://developer.chrome.com/docs/extensions/reference/api/sidePanel) requires the `sidePanel` permission.
+`sidepanel.html` is a top-level trusted view sharing the normal session and compact UI, with viewport height/width instead of popup dimensions. Open it with the popup header or Settings user-gesture action; the toolbar keeps its popup. Chrome's [Side Panel API](https://developer.chrome.com/docs/extensions/reference/api/sidePanel) requires the `sidePanel` permission.
+
+Active-tab QR scanning (`capture-tab-qr`) captures the visible tab image only on explicit user click using `activeTab`, decodes the QR locally via `jsqr`, and zeroes the pixel buffer immediately. Exporting 2FA secrets as QR codes (`verify-totp-export`) requires master-password reauthentication before rendering `otpauth://` or `otpauth-migration://` payloads.
 
 Only `inline.html` is web-accessible on HTTPS sites. Extension CSP permits HTTPS frame ancestors for this menu; private views remain outside web-accessible resources and reject non-top-frame senders. The inline handler is a separate strict protocol, not an authenticated private-view endpoint. Contexts bind exact URL/origin, tab, top-document identity, session, the first inline-frame document and a two-minute expiry. Up to eight title/ID records are shown; no secret values are returned. Before filling, the anchor must still be visible and in the same form/root, the menu must be visible/unobscured, and the browser-issued document ID must match. Lock/context change removes cached account metadata.
 

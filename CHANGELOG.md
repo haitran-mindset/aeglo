@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-15
+
+- Add dedicated Authenticator view with live TOTP codes, countdown, click-to-copy, OTP autofill, manual entry, active-tab QR scanning, and Google Authenticator `otpauth-migration://` batch import.
+- Add password-verified QR export for single `otpauth://` accounts and Google Authenticator migration batches from both Authenticator and Item Detail.
+- Surface the Open browser side panel button in the popup header for quicker access.
+
 ## 1.0.0 — 2026-12-06
 
 - Set the extension release version to 1.0.0. Functionality is unchanged from 0.2.3.

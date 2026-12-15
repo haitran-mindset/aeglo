@@ -2,7 +2,8 @@
 
 | Permission | Existing feature | Scope |
 |---|---|---|
-| activeTab | User-triggered autofill from popup/context menu/shortcut | Browser grants temporary access after a user gesture |
+| activeTab | User-triggered autofill and active-tab QR scanning (`captureVisibleTab`) | Browser grants temporary access after a user gesture |
+| sidePanel | Open Aeglo in the browser side panel from popup header or Settings | Top-level extension view only |
 | scripting | Isolated top-frame fill and per-site runtime script registration | Explicit fill, or separately granted HTTPS site |
 | alarms | Idle/expiry and pending-capture cleanup checks across MV3 lifecycle | No keepalive hack |
 | idle | Configurable lock on system idle/locked state | Does not inspect user content |

@@ -1,10 +1,10 @@
-# Chrome Web Store submission — Aeglo 1.0.0
+# Chrome Web Store submission — Aeglo 1.1.0
 
 Prepared 2026-12-04. Submission requires the owner's signed-in publisher account. This document is a ready-to-review listing draft, not a claim of approval or independent security certification.
 
 ## Listing
 
-Name: Aeglo — Privacy is golden
+Name: Aeglo — Password Manager & 2FA
 
 Short description: Local-first encrypted passwords and secrets. No account, cloud, or tracking.
 
@@ -28,7 +28,8 @@ Aeglo includes:
 - Password/passphrase/PIN generation and saved authenticator codes.
 - User-selected autofill for exact HTTPS websites, with a keyboard-accessible inline account menu. Filling never submits the form.
 - Optional, per-website offers to save submitted logins, always requiring confirmation.
-- Browser Side Panel, encrypted backup/restore and JSON/CSV import/export.
+- Built-in Authenticator with live TOTP codes, active-tab QR scanning, Google Authenticator batch import (`otpauth-migration://`), and password-verified QR export.
+- Browser Side Panel (accessible from the popup header or Settings), encrypted backup/restore and JSON/CSV import/export.
 - Encrypted item versions with verified restore, configurable retention and a 30-day Trash lifecycle.
 - Local Security Activity metadata and an encrypted vault integrity check.
 
@@ -65,12 +66,12 @@ No remotely hosted executable code is used. Fonts, WASM, icons and scripts are b
 2. Add a synthetic Login with a tester-controlled HTTPS website URL.
 3. On that website, open the popup, enable Aeglo for that origin, then focus a login input inside a form.
 4. Use the gold launcher or Alt+ArrowDown; arrows select an account, Enter fills and Escape closes. The form does not submit automatically.
-5. Settings contains encrypted backup/restore, templates, retention settings and the Side Panel action. Developer access and destructive operations ask for the vault's master password.
+5. Settings contains encrypted backup/restore, templates and retention settings; Browser Side Panel can be opened from the popup header or Settings. Developer access, QR secret export and destructive operations ask for the vault's master password.
 6. Item details → Vault Timeline displays subsequent saved versions; restoration asks for the test vault's master password.
 
 ## Assets and package
 
-Package: `.output/aeglo-1.0.0-chrome.zip` (upload ZIP contents with manifest.json at root, not a ZIP of the project).
+Package: `.output/aeglo-1.1.0-chrome.zip` (upload ZIP contents with manifest.json at root, not a ZIP of the project).
 
 Store icon: `public/icon/128.png`.
 
