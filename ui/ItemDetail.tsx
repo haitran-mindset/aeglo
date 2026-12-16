@@ -236,11 +236,6 @@ export function ItemDetail({
               </button>
               <CopyButton value={otp.code} label="Copy authenticator code" />
             </div>
-            <progress
-              aria-label="Authenticator code lifetime"
-              value={otp.remaining}
-              max={otp.period}
-            />
           </div>
         )}
         {exportQr && (

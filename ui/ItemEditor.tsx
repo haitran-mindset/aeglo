@@ -89,6 +89,7 @@ const presets: Record<
     ["Expiration date", "date"],
   ],
   custom: [],
+  authenticator: [],
 };
 export function emptyItem(type: ItemType = "login", password = ""): Item {
   return {

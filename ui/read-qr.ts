@@ -12,7 +12,9 @@ type BarcodeDetectorCtor = new (options?: { formats?: string[] }) => {
   detect(image: ImageBitmapSource): Promise<Array<{ rawValue?: string }>>;
 };
 
-async function detectWithBarcodeApi(bitmap: ImageBitmap): Promise<string | null> {
+async function detectWithBarcodeApi(
+  bitmap: ImageBitmap,
+): Promise<string | null> {
   const Detector = (
     globalThis as unknown as { BarcodeDetector?: BarcodeDetectorCtor }
   ).BarcodeDetector;
@@ -34,7 +36,9 @@ function decodeCanvasRegion(
     data: Uint8ClampedArray,
     width: number,
     height: number,
-    options?: { inversionAttempts?: "dontInvert" | "onlyInvert" | "attemptBoth" },
+    options?: {
+      inversionAttempts?: "dontInvert" | "onlyInvert" | "attemptBoth";
+    },
   ) => { data: string } | null,
   bitmap: ImageBitmap,
   width: number,
@@ -64,7 +68,12 @@ async function decodeBitmap(bitmap: ImageBitmap): Promise<string> {
     if (nativeResult) return nativeResult;
 
     const { default: decode } = await import("jsqr");
-    const full = decodeCanvasRegion(decode, bitmap, bitmap.width, bitmap.height);
+    const full = decodeCanvasRegion(
+      decode,
+      bitmap,
+      bitmap.width,
+      bitmap.height,
+    );
     if (full) return full;
 
     if (bitmap.width > 1200 || bitmap.height > 1200) {
@@ -103,7 +112,9 @@ export function interpretQrPayload(raw: string): QrDecodeResult {
       },
     };
   }
-  throw new Error("QR code found, but it is not a TOTP or Google Authenticator QR.");
+  throw new Error(
+    "QR code found, but it is not a TOTP or Google Authenticator QR.",
+  );
 }
 
 export async function readTotpQr(file: File): Promise<string> {

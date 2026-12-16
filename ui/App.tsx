@@ -404,14 +404,18 @@ export function App({ compact }: { compact: boolean }) {
     });
   };
   const data = state.data,
-    active = data?.items.filter((i) => i.status === "active") ?? [],
+    active =
+      data?.items.filter(
+        (i) => i.status === "active" && i.type !== "authenticator",
+      ) ?? [],
     issues = data ? auditItems(data.items) : [];
   const displayed = (data?.items ?? [])
     .filter((i) => {
       if (filter === "trash" || filter === "archived") {
         if (i.status !== (filter === "trash" ? "trash" : "archived"))
           return false;
-      } else if (i.status !== "active") return false;
+      } else if (i.status !== "active" || i.type === "authenticator")
+        return false;
       if (
         filter === "site" &&
         (!tab ||
@@ -697,6 +701,14 @@ export function App({ compact }: { compact: boolean }) {
                 >
                   <QrCode size={18} />
                 </button>
+                <button
+                  className="icon-button"
+                  aria-label="Lock vault"
+                  title="Lock vault"
+                  onClick={lock}
+                >
+                  <LockKeyhole size={18} />
+                </button>
                 {compact && (
                   <button
                     className="icon-button"
@@ -711,14 +723,6 @@ export function App({ compact }: { compact: boolean }) {
                     <ExternalLink size={17} />
                   </button>
                 )}
-                <button
-                  className="icon-button"
-                  aria-label="Lock vault"
-                  title="Lock vault"
-                  onClick={lock}
-                >
-                  <LockKeyhole size={18} />
-                </button>
                 {compact && !isSidePanel && (
                   <button
                     className="icon-button"
@@ -1025,6 +1029,11 @@ export function App({ compact }: { compact: boolean }) {
                         </span>
                         <button
                           className="text-button"
+                          aria-label={
+                            siteEnabled
+                              ? "Website enabled"
+                              : "Enable Aeglo on this site"
+                          }
                           disabled={busy || siteEnabled}
                           onClick={() => {
                             void run(async () => {
@@ -1049,9 +1058,7 @@ export function App({ compact }: { compact: boolean }) {
                             });
                           }}
                         >
-                          {siteEnabled
-                            ? "Website enabled"
-                            : "Enable Aeglo on this site"}
+                          {siteEnabled ? "Enabled" : "Enable site"}
                         </button>
                         <div className="site-autosave-status">
                           <span>
@@ -1060,9 +1067,10 @@ export function App({ compact }: { compact: boolean }) {
                           <button
                             type="button"
                             className="text-button"
+                            aria-label="Manage autosave"
                             onClick={() => navigate("settings")}
                           >
-                            Manage autosave
+                            Manage
                           </button>
                         </div>
                       </div>
@@ -1476,26 +1484,24 @@ export function App({ compact }: { compact: boolean }) {
                 <Authenticator
                   items={data.items}
                   siteOrigin={tab?.origin}
-                  canFill={compact && !!tab && data.preferences.autofill}
-                  fillContext={String(siteRevision)}
-                  onFillOtp={async (id) => {
-                    if (!tab)
-                      throw new Error(
-                        "Open the intended HTTPS website and retry.",
-                      );
-                    await request({
-                      action: "fill",
-                      kind: "otp",
-                      confirmed: true,
-                      id,
-                      tabId: tab.id,
-                      origin: tab.origin,
-                    });
-                    await refresh();
-                  }}
                   onSaveItems={async (newItems) => {
                     for (const item of newItems) {
                       await request({ action: "save", item });
+                    }
+                    await refresh();
+                  }}
+                  onDeleteTotp={async (item) => {
+                    if (item.type === "authenticator") {
+                      await request({
+                        action: "bulk",
+                        ids: [item.id],
+                        operation: "trash",
+                      });
+                    } else {
+                      await request({
+                        action: "save",
+                        item: { ...item, totp: "" },
+                      });
                     }
                     await refresh();
                   }}

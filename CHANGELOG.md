@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 — 2026-12-16
+
+- Store standalone Authenticator entries with dedicated `authenticator` type so they stay separate from Home / Passwords.
+- Add Edit and Delete actions directly on Authenticator cards, remove OTP progress bars and card Fill button, and compact the toolbar into a single 4-tile row.
+- Compact the current-website autofill status card and place Open full vault right before Open browser side panel in the popup header.
+
 ## 1.1.0 — 2026-12-15
 
 - Add dedicated Authenticator view with live TOTP codes, countdown, click-to-copy, OTP autofill, manual entry, active-tab QR scanning, and Google Authenticator `otpauth-migration://` batch import.

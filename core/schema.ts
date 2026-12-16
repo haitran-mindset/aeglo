@@ -9,6 +9,7 @@ export const itemTypes = [
   "wifi",
   "license",
   "custom",
+  "authenticator",
 ] as const;
 export type ItemType = (typeof itemTypes)[number];
 const text = z.string().max(100_000);

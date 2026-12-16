@@ -1,13 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Check,
   ExternalLink,
+  ImagePlus,
+  Pencil,
   Plus,
   QrCode,
   ScanLine,
   Search,
   ShieldCheck,
   Star,
+  Trash2,
   Upload,
 } from "lucide-react";
 import type { Item } from "../core/schema";
@@ -17,8 +20,6 @@ import { parseTotp, totp } from "../core/totp";
 import type { MigratedTotpAccount } from "../core/totp-migration";
 import { request } from "./api";
 import { CopyButton } from "./CopyButton";
-import { FilePicker } from "./FilePicker";
-import { FillButton } from "./FillButton";
 import { QrExportModal } from "./QrExportModal";
 import { decodeTotpQrDataUrl, readAnyTotpQr } from "./read-qr";
 import { Modal } from "./shared";
@@ -34,18 +35,14 @@ function formatOtp(code: string): string {
 export function Authenticator({
   items,
   siteOrigin,
-  canFill = false,
-  fillContext = "",
-  onFillOtp,
   onSaveItems,
+  onDeleteTotp,
   onOpenItem,
 }: {
   items: Item[];
   siteOrigin?: string;
-  canFill?: boolean;
-  fillContext?: string;
-  onFillOtp: (id: string) => Promise<void>;
   onSaveItems: (items: Item[]) => Promise<void>;
+  onDeleteTotp: (item: Item) => Promise<void>;
   onOpenItem: (id: string) => void;
 }) {
   const [query, setQuery] = useState("");
@@ -54,6 +51,7 @@ export function Authenticator({
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [manualOpen, setManualOpen] = useState(false);
+  const [editingItem, setEditingItem] = useState<Item | null>(null);
   const [manualTitle, setManualTitle] = useState("");
   const [manualAccount, setManualAccount] = useState("");
   const [manualSecret, setManualSecret] = useState("");
@@ -63,6 +61,8 @@ export function Authenticator({
     selected: boolean[];
   } | null>(null);
   const [exportIds, setExportIds] = useState<string[] | null>(null);
+  const [confirmRemove, setConfirmRemove] = useState<Item | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
 
   const totpItems = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -156,19 +156,34 @@ export function Authenticator({
     setBusy(true);
     try {
       parseTotp(manualSecret.trim());
-      const next = emptyItem("login");
-      next.title = manualTitle.trim() || "Authenticator";
-      next.username = manualAccount.trim();
-      next.totp = manualSecret.trim();
-      if (siteOrigin && siteOrigin.startsWith("https://")) {
-        next.urls = [siteOrigin];
-      }
+      const next: Item = editingItem
+        ? {
+            ...editingItem,
+            title: manualTitle.trim() || "Authenticator",
+            username: manualAccount.trim(),
+            totp: manualSecret.trim(),
+          }
+        : (() => {
+            const created = emptyItem("authenticator");
+            created.title = manualTitle.trim() || "Authenticator";
+            created.username = manualAccount.trim();
+            created.totp = manualSecret.trim();
+            if (siteOrigin && siteOrigin.startsWith("https://")) {
+              created.urls = [siteOrigin];
+            }
+            return created;
+          })();
       await onSaveItems([next]);
       setManualOpen(false);
+      setEditingItem(null);
       setManualTitle("");
       setManualAccount("");
       setManualSecret("");
-      setNotice("Authenticator account added.");
+      setNotice(
+        editingItem
+          ? "Authenticator account updated."
+          : "Authenticator account added.",
+      );
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Invalid TOTP secret or URI.",
@@ -191,7 +206,7 @@ export function Authenticator({
     setError("");
     try {
       const created = chosen.map((acc) => {
-        const next = emptyItem("login");
+        const next = emptyItem("authenticator");
         next.title = acc.title;
         next.username = acc.username;
         next.totp = acc.uri;
@@ -227,58 +242,82 @@ export function Authenticator({
       </div>
 
       <div className="auth-toolbar">
+        <input
+          ref={fileInput}
+          type="file"
+          hidden
+          tabIndex={-1}
+          aria-label="Import QR image"
+          accept="image/png,image/jpeg,image/webp"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (!file) return;
+            setBusy(true);
+            void readAnyTotpQr(file)
+              .then((res) => applyDecodedQr(res))
+              .catch((err) => {
+                setError(
+                  err instanceof Error
+                    ? err.message
+                    : "Could not read QR image.",
+                );
+              })
+              .finally(() => setBusy(false));
+          }}
+        />
         <button
           type="button"
-          className="secondary"
+          className="auth-tile"
+          aria-label="Scan tab QR"
+          title="Scan QR code on current tab"
           disabled={busy}
           onClick={() => void handleScanTab()}
         >
-          <ScanLine size={16} />
-          Scan tab QR
+          <ScanLine size={18} />
+          <span>Scan tab</span>
         </button>
         <button
           type="button"
-          className="secondary"
+          className="auth-tile"
+          aria-label="Import QR image"
+          title="Import PNG, JPEG, WebP or Google Auth QR"
+          disabled={busy}
+          onClick={() => fileInput.current?.click()}
+        >
+          <ImagePlus size={18} />
+          <span>Import QR</span>
+        </button>
+        <button
+          type="button"
+          className="auth-tile"
+          aria-label="Add manually"
+          title="Add secret key manually"
           onClick={() => {
             setError("");
+            setEditingItem(null);
             setManualTitle("");
             setManualAccount("");
             setManualSecret("");
             setManualOpen(true);
           }}
         >
-          <Plus size={16} />
-          Add manually
+          <Plus size={18} />
+          <span>Add</span>
         </button>
         {totpItems.length > 0 && (
           <button
             type="button"
-            className="secondary"
+            className="auth-tile"
+            aria-label="Export QR"
+            title="Export QR codes"
             onClick={() => setExportIds(totpItems.map((i) => i.id))}
           >
-            <Upload size={16} />
-            Export QR
+            <Upload size={18} />
+            <span>Export</span>
           </button>
         )}
       </div>
-
-      <FilePicker
-        accept="image/png,image/jpeg,image/webp"
-        label="Import QR image"
-        hint="PNG, JPEG, WebP · otpauth:// or Google Authenticator export"
-        qr
-        onSelect={(file) => {
-          setBusy(true);
-          void readAnyTotpQr(file)
-            .then((res) => applyDecodedQr(res))
-            .catch((err) => {
-              setError(
-                err instanceof Error ? err.message : "Could not read QR image.",
-              );
-            })
-            .finally(() => setBusy(false));
-        }}
-      />
 
       {error && (
         <div className="error-banner" role="alert">
@@ -337,14 +376,45 @@ export function Authenticator({
                     >
                       <QrCode size={16} />
                     </button>
+                    {item.type !== "authenticator" && (
+                      <button
+                        type="button"
+                        className="icon-button"
+                        aria-label={`Open ${item.title}`}
+                        title="Open item"
+                        onClick={() => onOpenItem(item.id)}
+                      >
+                        <ExternalLink size={16} />
+                      </button>
+                    )}
                     <button
                       type="button"
                       className="icon-button"
-                      aria-label={`Open ${item.title}`}
-                      title="Open item"
-                      onClick={() => onOpenItem(item.id)}
+                      aria-label={`Edit ${item.title}`}
+                      title="Edit authenticator"
+                      onClick={() => {
+                        setError("");
+                        setEditingItem(item);
+                        setManualTitle(item.title);
+                        setManualAccount(item.username);
+                        setManualSecret(item.totp);
+                        setManualOpen(true);
+                      }}
                     >
-                      <ExternalLink size={16} />
+                      <Pencil size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-button"
+                      aria-label={`Delete ${item.title}`}
+                      title={
+                        item.type === "authenticator"
+                          ? "Delete authenticator"
+                          : "Remove 2FA code"
+                      }
+                      onClick={() => setConfirmRemove(item)}
+                    >
+                      <Trash2 size={16} />
                     </button>
                   </div>
                 </div>
@@ -369,25 +439,9 @@ export function Authenticator({
                       value={otp.code}
                       label={`Copy code for ${item.title}`}
                     />
-                    {canFill && siteMatch && (
-                      <FillButton
-                        label="Fill"
-                        className="primary small"
-                        resetKey={`${item.id}:auth:${siteOrigin}:${fillContext}`}
-                        onFill={() => onFillOtp(item.id)}
-                      />
-                    )}
                   </div>
                 ) : (
                   <p className="footnote">Invalid TOTP secret</p>
-                )}
-                {otp && (
-                  <progress
-                    className={expiring ? "expiring" : ""}
-                    aria-label={`Code lifetime for ${item.title}`}
-                    value={otp.remaining}
-                    max={otp.period}
-                  />
                 )}
               </article>
             );
@@ -406,8 +460,15 @@ export function Authenticator({
 
       {manualOpen && (
         <Modal
-          title="Add authenticator account"
-          onClose={() => setManualOpen(false)}
+          title={
+            editingItem
+              ? "Edit authenticator account"
+              : "Add authenticator account"
+          }
+          onClose={() => {
+            setManualOpen(false);
+            setEditingItem(null);
+          }}
         >
           <form
             className="form-stack"
@@ -521,6 +582,65 @@ export function Authenticator({
           initialIds={exportIds}
           onClose={() => setExportIds(null)}
         />
+      )}
+
+      {confirmRemove && (
+        <Modal
+          title={
+            confirmRemove.type === "authenticator"
+              ? "Delete authenticator code?"
+              : "Remove 2FA code?"
+          }
+          onClose={() => setConfirmRemove(null)}
+        >
+          <div className="form-stack">
+            <p className="footnote">
+              {confirmRemove.type === "authenticator"
+                ? `Move "${confirmRemove.title}" to Trash? You can restore it from Vault → Trash within 30 days.`
+                : `Remove the TOTP secret from "${confirmRemove.title}"? Your saved username and password will be kept.`}
+            </p>
+            <div className="button-row">
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => setConfirmRemove(null)}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="destructive"
+                disabled={busy}
+                onClick={() => {
+                  const target = confirmRemove;
+                  setBusy(true);
+                  setError("");
+                  void onDeleteTotp(target)
+                    .then(() => {
+                      setConfirmRemove(null);
+                      setNotice(
+                        target.type === "authenticator"
+                          ? "Authenticator code moved to Trash."
+                          : "2FA code removed from login.",
+                      );
+                    })
+                    .catch((err) => {
+                      setError(
+                        err instanceof Error
+                          ? err.message
+                          : "Could not remove authenticator code.",
+                      );
+                    })
+                    .finally(() => setBusy(false));
+                }}
+              >
+                {confirmRemove.type === "authenticator"
+                  ? "Move to Trash"
+                  : "Remove 2FA"}
+              </button>
+            </div>
+          </div>
+        </Modal>
       )}
     </section>
   );

@@ -32,6 +32,25 @@ test("authenticator view, header side panel button, and password-verified QR exp
 
     await expect(popup.getByText("GitHub")).toBeVisible();
     await expect(popup.locator(".auth-otp-code")).toHaveText(/^\d{3} \d{3}$/);
+    await expect(popup.locator(".auth-otp-card progress")).toHaveCount(0);
+    await expect(
+      popup.getByRole("button", { name: "Fill", exact: true }),
+    ).toHaveCount(0);
+
+    await popup.getByRole("button", { name: "Edit GitHub" }).click();
+    await popup.getByLabel("Service / Title").fill("GitHub Work");
+    await popup.getByRole("button", { name: "Save authenticator" }).click();
+    await expect(popup.getByText("GitHub Work")).toBeVisible();
+    await popup.getByRole("button", { name: "Edit GitHub Work" }).click();
+    await popup.getByLabel("Service / Title").fill("GitHub");
+    await popup.getByRole("button", { name: "Save authenticator" }).click();
+    await expect(popup.getByText("GitHub", { exact: true })).toBeVisible();
+
+    // Standalone authenticator entries should not appear in Home / Vault Passwords
+    await popup.getByRole("button", { name: "Vault", exact: true }).click();
+    await expect(popup.getByText("GitHub")).toHaveCount(0);
+    await popup.getByRole("button", { name: "Authenticator" }).click();
+    await expect(popup.getByText("GitHub")).toBeVisible();
 
     await popup.getByRole("button", { name: "Export QR", exact: true }).click();
     await popup.getByLabel("Master password").fill(master);
@@ -65,11 +84,17 @@ test("authenticator view, header side panel button, and password-verified QR exp
       buffer: qrBuffer,
     });
     await expect(
-      popup.getByRole("heading", { name: "Import Google Authenticator accounts" }),
+      popup.getByRole("heading", {
+        name: "Import Google Authenticator accounts",
+      }),
     ).toBeVisible();
     await expect(popup.getByText("Cloudflare")).toBeVisible();
     await popup.getByRole("button", { name: "Import selected" }).click();
     await expect(popup.getByText("Cloudflare")).toBeVisible();
+
+    await popup.getByRole("button", { name: "Delete Cloudflare" }).click();
+    await popup.getByRole("button", { name: "Move to Trash" }).click();
+    await expect(popup.getByText("Cloudflare")).toHaveCount(0);
   } finally {
     await app.close();
   }

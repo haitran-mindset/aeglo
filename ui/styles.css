@@ -2543,17 +2543,18 @@ progress {
 /* Explicit website context and an affirmative, user-triggered autofill action. */
 .compact .current-site {
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 11px;
-  gap: 10px;
-  margin-bottom: 17px;
+  border-radius: 13px;
+  padding: 9px 11px;
+  gap: 7px;
+  margin-bottom: 12px;
   background: var(--raised);
 }
 .site-autofill-icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
   border-radius: 10px;
   color: var(--gold);
   background: var(--soft);
@@ -3305,8 +3306,12 @@ button[data-copied="true"] {
   flex-wrap: wrap;
 }
 .current-site > .text-button {
-  max-width: 118px;
-  font-size: 10px;
+  max-width: none;
+  white-space: nowrap;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--soft);
 }
 .site-autosave-status {
   display: flex;
@@ -3315,13 +3320,13 @@ button[data-copied="true"] {
   gap: 8px;
   width: 100%;
   border-top: 1px solid var(--border);
-  padding-top: 7px;
+  padding-top: 5px;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 10px;
 }
 .site-autosave-status .text-button {
   max-width: none;
-  font-size: 9px;
+  font-size: 10px;
 }
 .vault-shortcuts {
   gap: 6px;
@@ -4236,18 +4241,42 @@ button[data-fill-state="success"] {
   max-width: 650px;
 }
 
+.compact .authenticator-page .search-wrap {
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
 .auth-toolbar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
   gap: 8px;
 }
 
-.auth-toolbar button {
-  justify-content: center;
-  min-height: 38px;
-  padding: 8px;
-  font-size: 12px;
+.auth-tile {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px 6px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--raised);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
   white-space: nowrap;
+  box-shadow: var(--shadow);
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+
+.auth-tile:hover:not(:disabled) {
+  background: var(--soft);
+  border-color: var(--gold);
+}
+
+.auth-tile svg {
+  color: var(--gold);
 }
 
 .auth-otp-list {
